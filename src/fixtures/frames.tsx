@@ -9,6 +9,12 @@ export const frames = {
   "3a-filled": () => (
     <AuthFlow fixture initial={{ step: "entry", email: "aanya@example.com" }} />
   ),
+  "3a-error": () => (
+    <AuthFlow
+      fixture
+      initial={{ step: "entry", email: "aanya.kapoor", invalid: true }}
+    />
+  ),
   "3b": () => (
     <AuthFlow
       fixture

@@ -5,20 +5,24 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
+import { FieldError } from "./FieldError";
 
 export function Entry({
   email,
+  invalid,
   onEmail,
+  onInvalid,
   onContinue,
   onSocial,
 }: {
   email: string;
+  invalid: boolean;
   onEmail: (email: string) => void;
+  onInvalid: () => void;
   onContinue: (email: string) => void;
   onSocial: () => void;
 }) {
   const [phone, setPhone] = useState(false);
-  const [invalid, setInvalid] = useState(false);
   return (
     <>
       <div className={styles.entryBody}>
@@ -38,9 +42,9 @@ export function Entry({
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            if (!phone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            if (!phone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
               onContinue(email.trim());
-            } else setInvalid(true);
+            } else onInvalid();
           }}
         >
           <div className={styles.fieldRow}>
@@ -52,7 +56,6 @@ export function Entry({
               onClick={() => {
                 setPhone(!phone);
                 onEmail("");
-                setInvalid(false);
               }}
             >
               <Icon
@@ -70,17 +73,15 @@ export function Entry({
             placeholder={phone ? "+91 98765 43210" : "you@email.com"}
             value={email}
             aria-invalid={invalid}
-            onChange={(event) => {
-              onEmail(event.target.value);
-              setInvalid(false);
-            }}
+            aria-describedby={invalid ? "identity-error" : undefined}
+            onChange={(event) => onEmail(event.target.value)}
           />
           {invalid && (
-            <p role="alert">
+            <FieldError id="identity-error">
               {phone
                 ? "Mobile verification is unavailable."
                 : "Please enter a valid email address."}
-            </p>
+            </FieldError>
           )}
           <Button disabled={!email.trim()}>
             Continue with {phone ? "Mobile Number" : "Email"}

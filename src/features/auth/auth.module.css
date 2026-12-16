@@ -72,6 +72,14 @@
   display: grid;
   gap: 24px;
 }
+.fieldError {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-danger);
+  font-size: 12px;
+  line-height: 15px;
+}
 .passwordBody {
   padding-bottom: 48px;
 }

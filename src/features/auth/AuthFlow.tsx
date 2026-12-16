@@ -56,7 +56,11 @@ export function AuthFlow({
 
   return (
     <AuthFrame
-      step={state.step === "entry" && state.email ? "entryFilled" : state.step}
+      step={
+        state.step === "entry" && state.email && !state.invalid
+          ? "entryFilled"
+          : state.step
+      }
     >
       {state.step === "password" ? (
         <Password
@@ -67,7 +71,9 @@ export function AuthFlow({
       ) : (
         <Entry
           email={state.email}
+          invalid={state.invalid ?? false}
           onEmail={(email) => dispatch({ type: "editEmail", email })}
+          onInvalid={() => dispatch({ type: "invalidEmail" })}
           onContinue={openPassword}
           onSocial={() => {
             if (signingIn.current || fixture) return;

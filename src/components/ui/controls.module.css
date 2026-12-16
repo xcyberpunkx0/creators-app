@@ -9,6 +9,9 @@
   border: 1.5px solid var(--color-ink);
   outline: none;
 }
+.textField[aria-invalid="true"] {
+  border: 1.5px solid var(--color-danger);
+}
 .textField::placeholder {
   color: var(--color-muted-label);
 }
