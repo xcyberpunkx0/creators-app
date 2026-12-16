@@ -122,6 +122,9 @@ export const frames = {
   "3f-filled": () => (
     <AuthFlow fixture initial={{ step: "profile", preview: "filled" }} />
   ),
+  "3f-taken": () => (
+    <AuthFlow fixture initial={{ step: "profile", preview: "taken" }} />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

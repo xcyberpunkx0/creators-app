@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
@@ -9,6 +9,21 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
   const [first, setFirst] = useState(populated ? "Aanya" : "");
   const [last, setLast] = useState(populated ? "Kapoor" : "");
   const [username, setUsername] = useState(populated ? "aanya" : "");
+  const [checked, setChecked] = useState(preview === "taken" ? "aanya" : "");
+  const unavailable =
+    username.toLowerCase() === "maya" ||
+    (preview === "taken" && username === "aanya");
+  useEffect(() => {
+    const timer = window.setTimeout(() => setChecked(username), 250);
+    return () => window.clearTimeout(timer);
+  }, [username]);
+  const taken = unavailable && checked === username;
+  const given = first.toLowerCase().replace(/\s/g, "");
+  const family = last.toLowerCase().replace(/\s/g, "");
+  const suggestions =
+    given && family
+      ? [given + "." + family, given + "_" + family[0], "its" + given]
+      : [];
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
   return (
@@ -55,15 +70,41 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
           />
         </label>
       </div>
-      <label>
-        Username
-        <TextField
-          autoComplete="username"
-          placeholder="Choose a username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-      </label>
+      <div className={styles.handle}>
+        <label>
+          Username
+          <TextField
+            aria-invalid={taken}
+            aria-describedby={taken ? "taken" : undefined}
+            autoComplete="username"
+            placeholder="Choose a username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+        </label>
+        {taken && (
+          <>
+            <p id="taken" role="alert">
+              <Icon name="warning-email" width={14} />
+              This username is already taken.
+            </p>
+            {suggestions.length > 0 && (
+              <div>
+                Try:{" "}
+                {suggestions.map((name) => (
+                  <button
+                    type="button"
+                    key={name}
+                    onClick={() => setUsername(name)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
       <small>creators.app/{username || "username"}</small>
       <Button disabled={!filled}>Continue</Button>
     </form>

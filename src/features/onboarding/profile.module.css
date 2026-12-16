@@ -76,3 +76,27 @@
     font-size: 24px;
   }
 }
+
+.handle {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 15px;
+}
+.handle p,
+.handle div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.handle p {
+  gap: 6px;
+  color: var(--color-danger);
+}
+.handle button {
+  border-radius: 20px;
+  background: var(--color-disabled);
+  padding: 4px 10px;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
