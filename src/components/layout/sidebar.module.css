@@ -1,0 +1,116 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+  background: var(--color-soft);
+  border: 1px solid var(--color-sidebar-divider);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.wordmark,
+.navItem,
+.websiteBox,
+.accountBox {
+  display: flex;
+  align-items: center;
+}
+.wordmark {
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.wordmark i {
+  width: 24px;
+  height: 24px;
+  background: var(--color-ink);
+  border-radius: 6px;
+}
+.navLabel {
+  font-size: 12px;
+  color: var(--color-muted-label);
+  padding: 4px 10px;
+}
+.sidebar > .navLabel {
+  margin-bottom: -10px;
+  padding-left: 0;
+}
+.websiteBox,
+.accountBox,
+.navItem[aria-current] {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+.websiteBox,
+.accountBox {
+  padding: 10px 11px;
+  gap: 10px;
+  border-radius: 12px;
+  min-height: 56px;
+  font-size: 13px;
+}
+.websiteBox > img,
+.accountArrows {
+  margin-left: auto;
+}
+.initial {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-surface);
+  background: var(--color-avatar-dark);
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.navItem {
+  height: 44px;
+  gap: 10px;
+  padding: 9px 10px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.sidebar section .navLabel {
+  margin-bottom: 3px;
+}
+.navIcon {
+  width: 16px;
+  display: grid;
+  place-items: center;
+}
+.navItem small {
+  background: var(--color-badge);
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--color-surface);
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 12px;
+}
+.accountBox {
+  margin-top: auto;
+  min-height: 63px;
+  font-size: 14px;
+}
+.accountBox small {
+  display: block;
+  font-size: 11px;
+  color: var(--color-secondary);
+  margin-top: 5px;
+}
+.accountArrows {
+  display: grid;
+  gap: 10px;
+}
+
+@media (max-width: 1279px) {
+  .sidebar {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-import styles from "@/features/bookings/bookings.module.css";
+import styles from "./sidebar.module.css";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { navigation } from "./navigation";
