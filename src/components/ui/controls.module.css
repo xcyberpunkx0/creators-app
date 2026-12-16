@@ -32,3 +32,14 @@
   border-radius: 50%;
   object-fit: contain;
 }
+.otpInputs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 56px));
+  justify-content: space-between;
+  gap: 6px;
+}
+.otpInputs input {
+  text-align: center;
+  padding: 0;
+  font-size: 20px;
+}

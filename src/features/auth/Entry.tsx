@@ -25,7 +25,7 @@ export function Entry({
   onPhone: (phone: string) => void;
   onSwitch: () => void;
   onInvalid: () => void;
-  onContinue: (email: string) => void;
+  onContinue: (identity: string) => void;
   onSocial: () => void;
 }) {
   const canSubmit = phone ? value.length === 10 : Boolean(value.trim());
@@ -48,8 +48,8 @@ export function Entry({
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            if (phone || !canSubmit) return;
-            if (isValidEmail(value.trim())) {
+            if (!canSubmit) return;
+            if (phone || isValidEmail(value.trim())) {
               onContinue(value.trim());
             } else onInvalid();
           }}

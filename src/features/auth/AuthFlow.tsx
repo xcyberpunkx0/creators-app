@@ -1,59 +1,30 @@
 "use client";
 
-import { useEffect, useReducer, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { beginSession, readSession } from "@/lib/session";
+import { beginSession } from "@/lib/session";
+import { sessionStart } from "@/lib/clock";
 import styles from "./auth.module.css";
 import { Password } from "./Password";
 import { AuthFrame } from "./AuthFrame";
 import { Entry } from "./Entry";
-import { authReducer, demoEmail, type AuthState } from "./auth-state";
-import { beginProfile, hasPendingProfile, isKnownEmail } from "./auth-service";
+import { OtpStep } from "./OtpStep";
+import { demoEmail, emptyEntry, type AuthState } from "./auth-state";
+import { beginProfile, isKnownEmail } from "./auth-service";
+import { useAuthSteps } from "./useAuthSteps";
 
 export function AuthFlow({
-  fixture,
-  initial = { step: "entry", email: "" },
+  fixture = false,
+  initial = emptyEntry,
 }: {
   fixture?: boolean;
   initial?: AuthState;
 }) {
   const router = useRouter();
-  const [state, dispatch] = useReducer(authReducer, initial);
-  const signingIn = useRef(false);
+  const { state, ready, dispatch, navigate } = useAuthSteps(initial, fixture);
+  const socialTimer = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    if (fixture) return;
-    if (readSession(sessionStorage)) {
-      router.replace("/bookings");
-      return;
-    }
-    if (hasPendingProfile(sessionStorage)) {
-      window.history.replaceState(null, "", "/auth?step=profile");
-      const timer = window.setTimeout(() => {
-        dispatch({ type: "navigate", state: { step: "profile", email: "" } });
-      }, 0);
-      return () => window.clearTimeout(timer);
-    }
-    if (new URLSearchParams(window.location.search).has("step")) {
-      window.history.replaceState(null, "", "/auth");
-    }
-    function restore() {
-      dispatch({
-        type: "restore",
-        step: new URLSearchParams(window.location.search).get("step"),
-      });
-    }
-    window.addEventListener("popstate", restore);
-    return () => window.removeEventListener("popstate", restore);
-  }, [fixture, router]);
-
-  function navigate(next: AuthState, replace = false) {
-    dispatch({ type: "navigate", state: next });
-    if (fixture) return;
-    const url = next.step === "entry" ? "/auth" : "/auth?step=" + next.step;
-    if (replace) window.history.replaceState(null, "", url);
-    else window.history.pushState(null, "", url);
-  }
+  useEffect(() => () => window.clearTimeout(socialTimer.current), []);
 
   function openPassword(identity: string) {
     const email = identity.toLowerCase();
@@ -65,12 +36,11 @@ export function AuthFlow({
 
   function openProfile(identity: string) {
     if (!fixture) beginProfile(identity, localStorage, sessionStorage);
-    navigate({ step: "profile", email: "" }, true);
+    navigate({ step: "profile" }, "replace");
   }
 
-  function backToEntry() {
-    dispatch({ type: "restore", step: null });
-    if (!fixture) window.history.replaceState(null, "", "/auth");
+  function backToEntry(email: string) {
+    navigate({ step: "entry", email }, "back");
   }
 
   function signIn(email: string) {
@@ -78,6 +48,8 @@ export function AuthFlow({
     beginSession(email, sessionStorage);
     router.replace("/bookings");
   }
+
+  if (!ready) return <main aria-busy="true" />;
 
   return (
     <AuthFrame
@@ -93,6 +65,22 @@ export function AuthFlow({
             <h1>Complete your profile</h1>
           </header>
         </div>
+      ) : state.step === "otp" ? (
+        <OtpStep
+          phone={state.phone}
+          sentAt={state.sentAt}
+          fixture={fixture}
+          onBack={() =>
+            navigate(
+              { step: "phone", email: state.email, phone: state.phone },
+              "back",
+            )
+          }
+          onResend={(sentAt) =>
+            dispatch({ type: "navigate", state: { ...state, sentAt } })
+          }
+          onVerified={() => openProfile("+91" + state.phone)}
+        />
       ) : state.step === "password" || state.step === "create-password" ? (
         <Password
           key={state.step}
@@ -100,7 +88,7 @@ export function AuthFlow({
           create={state.step === "create-password"}
           maskLength={state.maskLength}
           invalid={state.invalid}
-          onBack={backToEntry}
+          onBack={() => backToEntry(state.email)}
           onLogin={() => {
             if (state.email === demoEmail) signIn(state.email);
             else openProfile(state.email);
@@ -114,20 +102,28 @@ export function AuthFlow({
           onEmail={(email) => dispatch({ type: "editEmail", email })}
           onPhone={(phone) => dispatch({ type: "editPhone", phone })}
           onSwitch={() => {
-            if (state.step === "phone") {
-              backToEntry();
-              return;
-            }
-            dispatch({ type: "openPhone" });
-            if (!fixture)
-              window.history.pushState(null, "", "/auth?step=phone");
+            if (socialTimer.current !== undefined) return;
+            if (state.step === "phone") backToEntry(state.email);
+            else navigate({ step: "phone", email: state.email, phone: "" });
           }}
           onInvalid={() => dispatch({ type: "invalidEmail" })}
-          onContinue={openPassword}
+          onContinue={(identity) => {
+            if (socialTimer.current !== undefined) return;
+            if (state.step === "phone") {
+              navigate({
+                step: "otp",
+                email: state.email,
+                phone: identity,
+                sentAt: sessionStart(),
+              });
+            } else openPassword(identity);
+          }}
           onSocial={() => {
-            if (signingIn.current || fixture) return;
-            signingIn.current = true;
-            window.setTimeout(() => signIn(demoEmail), 200);
+            if (socialTimer.current !== undefined || fixture) return;
+            socialTimer.current = window.setTimeout(
+              () => signIn(demoEmail),
+              200,
+            );
           }}
         />
       )}

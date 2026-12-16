@@ -6,6 +6,7 @@ import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
 import { FieldError } from "./FieldError";
 import { strongPassword, verifyPassword } from "./auth-service";
+import { StepBack } from "./StepBack";
 
 export function Password({
   email,
@@ -53,14 +54,7 @@ export function Password({
         }
       }}
     >
-      <button
-        type="button"
-        aria-label="Back"
-        onClick={onBack}
-        className={styles.back}
-      >
-        <Icon name="auth-arrow-left" width={16} />
-      </button>
+      <StepBack onBack={onBack} />
       <div className={styles.summaryRow}>
         <span>{email}</span>
         <button type="button" onClick={onBack}>

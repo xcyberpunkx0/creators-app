@@ -36,6 +36,19 @@
 .create-password {
   --step-offset: 213px;
 }
+.otp {
+  --step-offset: 193px;
+}
+.resend {
+  text-align: center;
+  color: var(--color-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+.resend span,
+.resend button {
+  color: var(--color-primary);
+}
 .entryFilled .authPlane {
   padding-top: max(24px, calc(50dvh - 257px));
 }
