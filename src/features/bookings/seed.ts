@@ -4,7 +4,7 @@ export const requests = [
 ] as const;
 export const calls = [
   {name:"Kabir Singh",avatar:"kabir-singh",day:"TODAY",number:5,start:"2026-10-05T16:00:00+05:30",time:"4:00 – 4:30 PM",kind:"Video",minutes:30,price:1500},
-  {name:"Ananya Rao",avatar:"ananya-rao",day:"WED",number:7,start:"2026-10-07T18:00:00+05:30",time:"6:00 – 6:15 PM",kind:"Voice",minutes:15,price:750},
+  {name:"Ananya Rao",avatar:"ananya-rao",day:"WED",number:7,start:"2026-10-07T18:00:00+05:30",time:"6:00 – 6:15 PM",kind:"Voice",minutes:15,price:800},
   {name:"Meera Iyer",avatar:"meera-iyer",day:"SAT",number:10,start:"2026-10-10T12:00:00+05:30",time:"12:00 – 12:30 PM",kind:"Video",minutes:30,price:1500}
 ] as const;
 export const money=(amount:number)=>"₹"+amount.toLocaleString("en-IN");
