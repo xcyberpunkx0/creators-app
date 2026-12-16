@@ -6,13 +6,11 @@ export function AuthFrame({
   step,
 }: {
   children: React.ReactNode;
-  step: "entry" | "password";
+  step: "entry" | "entryFilled" | "password";
 }) {
   return (
     <main
-      className={[styles.authStage, step === "password" && styles.password]
-        .filter(Boolean)
-        .join(" ")}
+      className={[styles.authStage, styles[step]].filter(Boolean).join(" ")}
     >
       <div className={styles.authBackdrop} inert aria-hidden>
         <Landing />

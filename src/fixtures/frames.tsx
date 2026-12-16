@@ -5,8 +5,16 @@ import { Bookings } from "@/features/bookings/Bookings";
 
 export const frames = {
   L0: Landing,
-  "3a": () => <AuthFlow fixture="3a" />,
-  "3b": () => <AuthFlow fixture="3b" />,
+  "3a": () => <AuthFlow fixture />,
+  "3a-filled": () => (
+    <AuthFlow fixture initial={{ step: "entry", email: "aanya@example.com" }} />
+  ),
+  "3b": () => (
+    <AuthFlow
+      fixture
+      initial={{ step: "password", email: "aanya@example.com" }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

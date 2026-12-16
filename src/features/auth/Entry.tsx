@@ -6,8 +6,17 @@ import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 
-export function Entry({ onContinue }: { onContinue: (email: string) => void }) {
-  const [email, setEmail] = useState("");
+export function Entry({
+  email,
+  onEmail,
+  onContinue,
+  onSocial,
+}: {
+  email: string;
+  onEmail: (email: string) => void;
+  onContinue: (email: string) => void;
+  onSocial: () => void;
+}) {
   const [phone, setPhone] = useState(false);
   const [invalid, setInvalid] = useState(false);
   return (
@@ -42,7 +51,7 @@ export function Entry({ onContinue }: { onContinue: (email: string) => void }) {
               type="button"
               onClick={() => {
                 setPhone(!phone);
-                setEmail("");
+                onEmail("");
                 setInvalid(false);
               }}
             >
@@ -62,7 +71,7 @@ export function Entry({ onContinue }: { onContinue: (email: string) => void }) {
             value={email}
             aria-invalid={invalid}
             onChange={(event) => {
-              setEmail(event.target.value);
+              onEmail(event.target.value);
               setInvalid(false);
             }}
           />
@@ -80,10 +89,7 @@ export function Entry({ onContinue }: { onContinue: (email: string) => void }) {
       </div>
       <div className={styles.social}>
         {["Google", "Apple"].map((provider) => (
-          <button
-            key={provider}
-            onClick={() => onContinue("aanya@example.com")}
-          >
+          <button key={provider} onClick={onSocial}>
             <Icon name={provider.toLowerCase()} width={20} />
             Sign in with {provider}
           </button>
