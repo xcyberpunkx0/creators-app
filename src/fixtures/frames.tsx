@@ -30,6 +30,12 @@ export const frames = {
       initial={{ step: "password", email: "aanya@example.com" }}
     />
   ),
+  "3b-filled": () => (
+    <AuthFlow
+      fixture
+      initial={{ step: "password", email: "aanya@example.com", maskLength: 8 }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

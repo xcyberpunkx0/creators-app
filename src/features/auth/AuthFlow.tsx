@@ -65,6 +65,7 @@ export function AuthFlow({
       {state.step === "password" ? (
         <Password
           email={state.email}
+          maskLength={state.maskLength}
           onBack={backToEntry}
           onLogin={() => signIn(state.email)}
         />

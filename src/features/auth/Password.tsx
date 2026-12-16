@@ -6,10 +6,12 @@ import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
 export function Password({
   email,
+  maskLength = 0,
   onBack,
   onLogin,
 }: {
   email: string;
+  maskLength?: number;
   onBack: () => void;
   onLogin: () => void;
 }) {
@@ -56,7 +58,10 @@ export function Password({
             id="password"
             type={visible ? "text" : "password"}
             autoComplete="current-password"
-            placeholder="Enter your password"
+            placeholder={
+              maskLength ? "•".repeat(maskLength) : "Enter your password"
+            }
+            data-masked={maskLength ? true : undefined}
             value={value}
             onChange={(event) => {
               setValue(event.target.value);
@@ -81,7 +86,7 @@ export function Password({
         </button>
         {error && <p role="alert">{error}</p>}
       </div>
-      <Button disabled={!value}>Log In</Button>
+      <Button disabled={!value && !maskLength}>Log In</Button>
     </form>
   );
 }

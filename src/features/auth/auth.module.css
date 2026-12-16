@@ -120,6 +120,9 @@
 .passwordInput input {
   padding-right: 50px;
 }
+.passwordInput input[data-masked]::placeholder {
+  color: var(--color-primary);
+}
 .passwordInput button {
   justify-self: end;
   margin-right: 16px;
