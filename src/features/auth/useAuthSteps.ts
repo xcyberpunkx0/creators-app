@@ -28,8 +28,9 @@ export function useAuthSteps(initial: AuthState, fixture: boolean) {
       : emptyEntry;
     index.current = 0;
     history.current = [initialStep];
-    window.history.replaceState({ authIndex: 0 }, "", stepUrl(initialStep));
     const timer = window.setTimeout(() => {
+      // Let the App Router install its history handlers before marking this entry.
+      window.history.replaceState({ authIndex: 0 }, "", stepUrl(initialStep));
       dispatch({ type: "navigate", state: initialStep });
       setReady(true);
     }, 0);

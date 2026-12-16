@@ -44,3 +44,22 @@ test("sidebar opens the selected destination and offers a return link", async ({
     page.getByRole("link", { name: "Back to Bookings" }),
   ).toHaveAttribute("href", "/bookings");
 });
+
+test("mobile stat cards contain the full trend line", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 844 });
+  await page.goto("/states/C1");
+  await page.evaluate(() => document.fonts.ready);
+  const cards = page.getByRole("article").filter({ hasText: "from last week" });
+  await expect(cards).toHaveCount(4);
+  const footersFit = await cards.evaluateAll((articles) =>
+    articles.every((article) => {
+      const trend = article.querySelector("p");
+      return (
+        trend &&
+        trend.getBoundingClientRect().bottom <=
+          article.getBoundingClientRect().bottom
+      );
+    }),
+  );
+  expect(footersFit).toBe(true);
+});
