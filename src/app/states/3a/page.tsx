@@ -1,1 +1,2 @@
-export { AuthFlow as default } from "@/features/auth/AuthFlow";
+import { AuthFlow } from "@/features/auth/AuthFlow";
+export default function Page(){ return <AuthFlow fixture="3a"/>; }

@@ -12,6 +12,17 @@
 .entry-header h1 { font-size:20px; line-height:28px; font-weight:600; }
 .auth-card header p { margin-top:4px; color:var(--color-secondary); }
 .auth-form { display:grid; gap:24px; }
+.password-body { padding-bottom:48px; }
+.password-body .back { width:16px; }
+.summary-row { height:56px; background:var(--color-summary); border-radius:8px; padding:0 16px; }
+.summary-row span { font-weight:400; }
+.password-body header h1 { font-size:18px; font-weight:500; line-height:28px; }
+.password-body header p { transform:translateY(1px); }
+.password-input { display:grid; align-items:center; }
+.password-input button,.password-input input { grid-area:1/1; }
+.password-input input { padding-right:50px; }
+.password-input button { justify-self:end; margin-right:16px; }
+.forgot { display:block; margin:8px 0 0 auto; font-weight:600; color:var(--color-ink); }
 .field-row,.summary-row { display:flex; justify-content:space-between; align-items:center; font-weight:600; }
 .field-row button,.social button { display:flex; align-items:center; gap:10px; font-weight:600; }
 .field-row button { color:var(--color-secondary); gap:9px; }
