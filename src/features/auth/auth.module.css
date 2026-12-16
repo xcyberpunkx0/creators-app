@@ -223,3 +223,14 @@
 .liveEntry .authPlane {
   padding-top: max(24px, calc(50dvh - 304px));
 }
+
+.profile {
+  --step-offset: 258px;
+}
+.profile .authCard {
+  width: 440px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--color-profile-shadow);
+  font-family: var(--inter), sans-serif;
+  line-height: normal;
+}

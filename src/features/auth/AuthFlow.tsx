@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { beginSession } from "@/lib/session";
 import { sessionStart } from "@/lib/clock";
-import styles from "./auth.module.css";
+import { Profile } from "@/features/onboarding/Profile";
 import { Password } from "./Password";
 import { AuthFrame } from "./AuthFrame";
 import { Entry } from "./Entry";
@@ -66,11 +66,7 @@ export function AuthFlow({
       }
     >
       {state.step === "profile" ? (
-        <div className={styles.passwordBody}>
-          <header>
-            <h1>Complete your profile</h1>
-          </header>
-        </div>
+        <Profile preview={state.preview} fixture={fixture} />
       ) : state.step === "otp" ? (
         <OtpStep
           phone={state.phone}

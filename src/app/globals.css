@@ -1,5 +1,6 @@
 @import "tailwindcss" source("../");
 @theme {
+  --color-profile-shadow: rgb(0 0 0 / 6%);
   --color-black: black;
   --color-tile-muted: #c8c7d0;
   --color-date-muted: #8a8a96;

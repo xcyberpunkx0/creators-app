@@ -116,6 +116,9 @@ export const frames = {
       initial={{ step: "recovery-inbox", email: "aanya@example.com" }}
     />
   ),
+  "3f": () => (
+    <AuthFlow fixture initial={{ step: "profile", preview: "empty" }} />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 
