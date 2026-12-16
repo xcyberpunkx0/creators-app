@@ -4,31 +4,42 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
+import { FieldError } from "./FieldError";
+
 export function Password({
   email,
-  maskLength = 0,
+  maskLength: initialMask = 0,
+  invalid = false,
   onBack,
   onLogin,
 }: {
   email: string;
   maskLength?: number;
+  invalid?: boolean;
   onBack: () => void;
   onLogin: () => void;
 }) {
   const [value, setValue] = useState("");
   const [visible, setVisible] = useState(false);
-  const [error, setError] = useState("");
+  const [maskLength, setMaskLength] = useState(initialMask);
+  const [error, setError] = useState(
+    invalid ? "Incorrect password. Try again or reset it." : "",
+  );
   return (
     <form
       className={styles.passwordBody}
       onSubmit={(event) => {
         event.preventDefault();
+        if (!value) return;
         const valid =
           email.toLowerCase() === "aanya@example.com" &&
           value === "Creator@123";
         setValue("");
         if (valid) onLogin();
-        else setError("Incorrect password. Try again or reset it.");
+        else {
+          setMaskLength(value.length);
+          setError("Incorrect password. Try again or reset it.");
+        }
       }}
     >
       <button
@@ -63,8 +74,11 @@ export function Password({
             }
             data-masked={maskLength ? true : undefined}
             value={value}
+            aria-invalid={!!error}
+            aria-describedby={error ? "password-error" : undefined}
             onChange={(event) => {
               setValue(event.target.value);
+              setMaskLength(0);
               setError("");
             }}
           />
@@ -77,6 +91,7 @@ export function Password({
             <Icon name="password-eye" width={18.75} height={12.5} />
           </button>
         </div>
+        {error && <FieldError id="password-error">{error}</FieldError>}
         <button
           className={styles.forgot}
           type="button"
@@ -84,7 +99,6 @@ export function Password({
         >
           Forgot password?
         </button>
-        {error && <p role="alert">{error}</p>}
       </div>
       <Button disabled={!value && !maskLength}>Log In</Button>
     </form>

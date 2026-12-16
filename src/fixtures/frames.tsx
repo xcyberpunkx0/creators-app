@@ -36,6 +36,17 @@ export const frames = {
       initial={{ step: "password", email: "aanya@example.com", maskLength: 8 }}
     />
   ),
+  "3b-error": () => (
+    <AuthFlow
+      fixture
+      initial={{
+        step: "password",
+        email: "aanya@example.com",
+        maskLength: 8,
+        invalid: true,
+      }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

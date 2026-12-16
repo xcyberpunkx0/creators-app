@@ -127,6 +127,9 @@
   justify-self: end;
   margin-right: 16px;
 }
+.passwordInput + .fieldError {
+  margin-top: 8px;
+}
 .forgot {
   display: block;
   margin: 8px 0 0 auto;
