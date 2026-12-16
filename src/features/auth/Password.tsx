@@ -30,7 +30,7 @@ export function Password({
   );
   const title = create ? "Create a password" : "Enter your password";
   const canSubmit = create
-    ? strongPassword(value)
+    ? strongPassword(value) || Boolean(maskLength && !error)
     : Boolean(value || maskLength);
   return (
     <form
