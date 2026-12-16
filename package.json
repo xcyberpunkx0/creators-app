@@ -10,17 +10,33 @@
     "typecheck": "tsc --noEmit",
     "compare": "tsx scripts/compare-figma.ts",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
-    "next": "latest", "react": "latest", "react-dom": "latest",
-    "@fontsource-variable/geist": "latest", "@fontsource-variable/inter": "latest",
-    "tailwindcss": "^4", "@tailwindcss/postcss": "^4", "zod": "latest"
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/inter": "5.3.2",
+    "@tailwindcss/postcss": "^4",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "^4",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "latest", "typescript": "^5", "@types/node": "^24",
-    "@types/react": "latest", "@types/react-dom": "latest", "tsx": "latest",
-    "pixelmatch": "latest", "pngjs": "latest", "@types/pngjs": "latest",
-    "eslint": "^9", "eslint-config-next": "latest", "vitest": "latest"
+    "@playwright/test": "1.66.0",
+    "@types/node": "^24",
+    "@types/pngjs": "6.0.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
+    "pixelmatch": "8.0.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "^5",
+    "vitest": "5.1.2"
   }
 }

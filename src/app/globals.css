@@ -43,7 +43,19 @@
   --color-tile: #2e2d34;
   --color-dim: #8a8a94;
 }
-body { margin: 0; color: var(--color-primary); font-family: var(--geist), sans-serif; }
-button, a { cursor: pointer; }
-button:disabled { cursor: default; }
-:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+body {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--geist), sans-serif;
+}
+button,
+a {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}

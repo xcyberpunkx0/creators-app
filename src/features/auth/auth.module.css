@@ -1,31 +1,154 @@
-.authStage { display:grid; grid-template-columns:minmax(0,1fr); height:100dvh; min-height:0; overflow:auto; }
-.authBackdrop,.authPlane { grid-area:1/1; }
-.authBackdrop { height:100dvh; overflow:hidden; pointer-events:none; }
-.authBackdrop > main { transform:translateY(-26px); filter:blur(2px); }
-.password .authBackdrop > main { filter:blur(9.3px); }
-.authPlane { isolation:isolate; display:flex; align-items:flex-start; justify-content:center; padding: max(24px,calc(50dvh - 305.5px)) 16px 24px; background:var(--color-entry-overlay); }
-.password .authPlane { padding-top:max(24px,calc(50dvh - 229px)); background:var(--color-step-overlay); }
-.authCard { min-width:0; width:560px; max-width:100%; background:var(--color-surface); border:1px solid var(--color-line); border-radius:24px; box-shadow:0 4px 12px var(--color-card-shadow); line-height:24px; }
-.entryBody,.passwordBody { padding:48px 48px 32px; display:grid; gap:24px; }
-.authLogo { border-radius:50%; justify-self:center; }
-.entryHeader { text-align:center; }
-.entryHeader h1 { font-size:20px; line-height:28px; font-weight:600; }
-.authCard header p { margin-top:4px; color:var(--color-secondary); }
-.authForm { display:grid; gap:24px; }
-.passwordBody { padding-bottom:48px; }
-.passwordBody .back { width:16px; }
-.summaryRow { height:56px; background:var(--color-summary); border-radius:8px; padding:0 16px; }
-.summaryRow span { font-weight:400; }
-.passwordBody header h1 { font-size:18px; font-weight:500; line-height:28px; }
-.passwordBody header p { transform:translateY(1px); }
-.passwordInput { display:grid; align-items:center; }
-.passwordInput button,.passwordInput input { grid-area:1/1; }
-.passwordInput input { padding-right:50px; }
-.passwordInput button { justify-self:end; margin-right:16px; }
-.forgot { display:block; margin:8px 0 0 auto; font-weight:600; color:var(--color-ink); }
-.fieldRow,.summaryRow { display:flex; justify-content:space-between; align-items:center; font-weight:600; }
-.fieldRow button,.social button { display:flex; align-items:center; gap:10px; font-weight:600; }
-.fieldRow button { color:var(--color-secondary); gap:9px; }
-.social { border-top:1px solid var(--color-summary); padding:32px 48px 48px; display:grid; gap:12px; }
-.social button { justify-content:center; height:42px; border:1px solid var(--color-line); background:var(--color-social); border-radius:12px; }
-@media(max-width:600px){.entryBody,.passwordBody,.social {padding-left:24px;padding-right:24px}}
+.authStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+}
+.authBackdrop,
+.authPlane {
+  grid-area: 1/1;
+}
+.authBackdrop {
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.authBackdrop > main {
+  transform: translateY(-26px);
+  filter: blur(2px);
+}
+.password .authBackdrop > main {
+  filter: blur(9.3px);
+}
+.authPlane {
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(24px, calc(50dvh - 305.5px)) 16px 24px;
+  background: var(--color-entry-overlay);
+}
+.password .authPlane {
+  padding-top: max(24px, calc(50dvh - 229px));
+  background: var(--color-step-overlay);
+}
+.authCard {
+  min-width: 0;
+  width: 560px;
+  max-width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  box-shadow: 0 4px 12px var(--color-card-shadow);
+  line-height: 24px;
+}
+.entryBody,
+.passwordBody {
+  padding: 48px 48px 32px;
+  display: grid;
+  gap: 24px;
+}
+.authLogo {
+  border-radius: 50%;
+  justify-self: center;
+}
+.entryHeader {
+  text-align: center;
+}
+.entryHeader h1 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.authCard header p {
+  margin-top: 4px;
+  color: var(--color-secondary);
+}
+.authForm {
+  display: grid;
+  gap: 24px;
+}
+.passwordBody {
+  padding-bottom: 48px;
+}
+.passwordBody .back {
+  width: 16px;
+}
+.summaryRow {
+  height: 56px;
+  background: var(--color-summary);
+  border-radius: 8px;
+  padding: 0 16px;
+}
+.summaryRow span {
+  font-weight: 400;
+}
+.passwordBody header h1 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.passwordBody header p {
+  transform: translateY(1px);
+}
+.passwordInput {
+  display: grid;
+  align-items: center;
+}
+.passwordInput button,
+.passwordInput input {
+  grid-area: 1/1;
+}
+.passwordInput input {
+  padding-right: 50px;
+}
+.passwordInput button {
+  justify-self: end;
+  margin-right: 16px;
+}
+.forgot {
+  display: block;
+  margin: 8px 0 0 auto;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.fieldRow,
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+.fieldRow button,
+.social button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.fieldRow button {
+  color: var(--color-secondary);
+  gap: 9px;
+}
+.social {
+  border-top: 1px solid var(--color-summary);
+  padding: 32px 48px 48px;
+  display: grid;
+  gap: 12px;
+}
+.social button {
+  justify-content: center;
+  height: 42px;
+  border: 1px solid var(--color-line);
+  background: var(--color-social);
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .entryBody,
+  .passwordBody,
+  .social {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

@@ -1,3 +1,8 @@
 import next from "eslint-config-next/core-web-vitals";
 import ts from "eslint-config-next/typescript";
-export default [...next, ...ts, { ignores: ["design/**", ".next/**", "next-env.d.ts", "test-results/**"] }];
+const config = [
+  ...next,
+  ...ts,
+  { ignores: ["design/**", ".next/**", "next-env.d.ts", "test-results/**"] },
+];
+export default config;

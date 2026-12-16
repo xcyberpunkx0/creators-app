@@ -5,30 +5,94 @@ import { PNG } from "pngjs";
 
 async function compare() {
   const id = process.argv[2];
-  const frames: {id:string; width:number; height:number; reference:string; route:string}[] = JSON.parse(await readFile("design/manifest.json","utf8"));
-  const frame = frames.find(item => item.id === id);
+  const frames: {
+    id: string;
+    width: number;
+    height: number;
+    reference: string;
+    route: string;
+  }[] = JSON.parse(await readFile("design/manifest.json", "utf8"));
+  const frame = frames.find((item) => item.id === id);
   if (!frame) throw new Error("Choose a manifest frame ID");
-  const browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || (process.platform === "win32" ? "chrome" : undefined)});
+  const browser = await chromium.launch({
+    channel:
+      process.env.BROWSER_CHANNEL ||
+      (process.platform === "win32" ? "chrome" : undefined),
+  });
   try {
-    const page = await browser.newPage({viewport:{width:frame.width,height:frame.height},deviceScaleFactor:1,reducedMotion:"reduce"});
-    const response = await page.goto((process.env.COMPARE_URL || "http://localhost:3000")+frame.route);
-    if (!response?.ok()) throw new Error("Frame route failed: " + response?.status());
-    await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images, img=>img.decode())); });
-    const out = "design/comparisons/"+id;
-    await mkdir(out,{recursive:true});
-    const actual = PNG.sync.read(await page.screenshot({path:out+"/actual.png",animations:"disabled",caret:"initial"}));
+    const page = await browser.newPage({
+      viewport: { width: frame.width, height: frame.height },
+      deviceScaleFactor: 1,
+      reducedMotion: "reduce",
+    });
+    const response = await page.goto(
+      (process.env.COMPARE_URL || "http://localhost:3000") + frame.route,
+    );
+    if (!response?.ok())
+      throw new Error("Frame route failed: " + response?.status());
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(Array.from(document.images, (img) => img.decode()));
+    });
+    const out = "design/comparisons/" + id;
+    await mkdir(out, { recursive: true });
+    const actual = PNG.sync.read(
+      await page.screenshot({
+        path: out + "/actual.png",
+        animations: "disabled",
+        caret: "initial",
+      }),
+    );
     const expected = PNG.sync.read(await readFile(frame.reference));
-    const regions: [string,number,number,number,number][] = [["full",0,0,frame.width,frame.height]];
-    if(id==="3a") regions.push(["card",440,174,560,612],["input",489,447,462,56],["button",489,526,462,48]);
-    if(id==="3b") regions.push(["card",440,250,560,480],["input",489,501,462,56]);
-    if(id==="C1") regions.push(["sidebar",0,0,266,1024],["request",300,381,736,200],["next-call",1060,309,340,192],["stats",300,119,1093,134],["second-request",300,593,736,170],["upcoming",300,817,736,207],["agent",1060,516,340,60]);
-    for(const [region,left,top,width,height] of regions) {
-      const ref=new PNG({width,height}), shot=new PNG({width,height}), diff=new PNG({width,height});
-      PNG.bitblt(expected,ref,left,top,width,height,0,0); PNG.bitblt(actual,shot,left,top,width,height,0,0);
-      const pixels=pixelmatch(ref.data,shot.data,diff.data,width,height,{threshold:0.1});
-      await writeFile(out+"/"+region+"-diff.png",PNG.sync.write(diff));
-      console.log(id,region,pixels,(100*pixels/(width*height)).toFixed(3)+"%");
+    const regions: [string, number, number, number, number][] = [
+      ["full", 0, 0, frame.width, frame.height],
+    ];
+    if (id === "L0")
+      regions.push(
+        ["header", 0, 0, 1440, 65],
+        ["hero", 220, 145, 1000, 314],
+        ["media", 220, 459, 1000, 460],
+      );
+    if (id === "3a")
+      regions.push(
+        ["card", 440, 174, 560, 612],
+        ["input", 489, 447, 462, 56],
+        ["button", 489, 526, 462, 48],
+      );
+    if (id === "3b")
+      regions.push(["card", 440, 250, 560, 480], ["input", 489, 501, 462, 56]);
+    if (id === "C1")
+      regions.push(
+        ["sidebar", 0, 0, 266, 1024],
+        ["request", 300, 381, 736, 200],
+        ["next-call", 1060, 309, 340, 192],
+        ["stats", 300, 119, 1093, 134],
+        ["second-request", 300, 593, 736, 170],
+        ["upcoming", 300, 817, 736, 207],
+        ["agent", 1060, 516, 340, 60],
+      );
+    for (const [region, left, top, width, height] of regions) {
+      const ref = new PNG({ width, height }),
+        shot = new PNG({ width, height }),
+        diff = new PNG({ width, height });
+      PNG.bitblt(expected, ref, left, top, width, height, 0, 0);
+      PNG.bitblt(actual, shot, left, top, width, height, 0, 0);
+      const pixels = pixelmatch(ref.data, shot.data, diff.data, width, height, {
+        threshold: 0.1,
+      });
+      await writeFile(out + "/" + region + "-diff.png", PNG.sync.write(diff));
+      console.log(
+        id,
+        region,
+        pixels,
+        ((100 * pixels) / (width * height)).toFixed(3) + "%",
+      );
     }
-  } finally { await browser.close(); }
+  } finally {
+    await browser.close();
+  }
 }
-compare().catch(error=>{console.error(error);process.exitCode=1});
+compare().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

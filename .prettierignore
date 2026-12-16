@@ -1,0 +1,15 @@
+design/
+.impeccable/
+.next/
+node_modules/
+public/assets/
+pnpm-lock.yaml
+test-results/
+playwright-report/
+next-env.d.ts
+AGENTS.md
+CLAUDE.md
+PLAN.md
+plan.md
+PROGRESS.md
+REVIEW-1.md
