@@ -14,6 +14,7 @@ const emptyCode = () => Array<string>(otpLength).fill("");
 export function OtpStep({
   phone,
   sentAt,
+  previewCode,
   fixture,
   onBack,
   onResend,
@@ -21,12 +22,15 @@ export function OtpStep({
 }: {
   phone: string;
   sentAt: number;
+  previewCode?: string;
   fixture: boolean;
   onBack: () => void;
   onResend: (sentAt: number) => void;
   onVerified: () => void;
 }) {
-  const [digits, setDigits] = useState(emptyCode);
+  const [digits, setDigits] = useState(() =>
+    previewCode ? [...previewCode] : emptyCode(),
+  );
   const [remaining, setRemaining] = useState(resendSeconds);
   const [incorrect, setIncorrect] = useState(false);
   const codeComplete = digits.every(Boolean);

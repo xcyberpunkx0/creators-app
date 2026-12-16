@@ -79,6 +79,18 @@ export const frames = {
       initial={{ step: "otp", email: "", phone: "9876543210", sentAt: 0 }}
     />
   ),
+  "3e-filled": () => (
+    <AuthFlow
+      fixture
+      initial={{
+        step: "otp",
+        email: "",
+        phone: "9876543210",
+        sentAt: 0,
+        previewCode: "482916",
+      }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

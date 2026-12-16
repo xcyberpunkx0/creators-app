@@ -69,6 +69,7 @@ export function AuthFlow({
         <OtpStep
           phone={state.phone}
           sentAt={state.sentAt}
+          previewCode={state.previewCode}
           fixture={fixture}
           onBack={() =>
             navigate(

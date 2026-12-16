@@ -3,7 +3,13 @@ export const demoEmail = "aanya@example.com";
 export type AuthState =
   | { step: "entry"; email: string; invalid?: boolean }
   | { step: "phone"; email: string; phone: string }
-  | { step: "otp"; email: string; phone: string; sentAt: number }
+  | {
+      step: "otp";
+      email: string;
+      phone: string;
+      sentAt: number;
+      previewCode?: string;
+    }
   | {
       step: "password" | "create-password";
       email: string;
