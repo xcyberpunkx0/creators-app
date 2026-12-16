@@ -1,0 +1,11 @@
+design/
+.impeccable/
+AGENTS.md
+CLAUDE.md
+PLAN.md
+plan.md
+PROGRESS.md
+node_modules/
+.next/
+test-results/
+.git/
