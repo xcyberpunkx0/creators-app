@@ -3,9 +3,11 @@ import { Landing } from "@/components/layout/Landing";
 import type { AuthState } from "./auth-state";
 
 export function AuthFrame({
+  live = false,
   children,
   step,
 }: {
+  live?: boolean;
   children: React.ReactNode;
   step: AuthState["step"] | "entryFilled";
 }) {
@@ -13,6 +15,7 @@ export function AuthFrame({
     <main
       className={[
         styles.authStage,
+        live && step === "entry" && styles.liveEntry,
         styles[step],
         !["entry", "entryFilled", "phone"].includes(step) &&
           styles.stepBackdrop,

@@ -16,7 +16,7 @@
 
 ## Phase 2 Part A decisions
 
-- The filled-email export puts the card 49px lower than the existing empty entry frame. The filled state uses that position. The validation error uses the empty frame's top and grows downward.
+- The filled-email export puts the card 49px lower than the existing empty entry frame. Only the 3a-filled fixture uses that position. Live email entry stays at y=176 at 960px viewport height across edits and validation.
 - Phone, create-password, OTP and recovery card offsets come from their PNGs. OTP and recovery fixtures share their live layouts and auth controls.
 - The OTP error export shows the accepted demo code in all six red fields. Its fixture reproduces that combination. Live verification accepts the demo code and shows the error for other values.
 - New email accounts and verified mobile accounts save their identity and pending profile status. The temporary step resumes from the session on refresh. Google and Apple use the existing demo account. Recovery confirms mock requests without sending messages.

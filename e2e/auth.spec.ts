@@ -201,3 +201,23 @@ for (const provider of ["Google", "Apple"]) {
     ).toBeVisible();
   });
 }
+
+test("email entry stays fixed during typing and validation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/auth");
+  const input = page.getByLabel("Email", { exact: true });
+  const card = page.locator("section").filter({ has: input });
+  await expect(input).toBeVisible();
+  const top = () =>
+    card.evaluate((element) => element.getBoundingClientRect().top);
+  expect(await top()).toBe(176);
+  await input.fill("invalid");
+  expect(await top()).toBe(176);
+  await page.getByRole("button", { name: "Continue with Email" }).click();
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  expect(await top()).toBe(176);
+  await input.fill(demoEmail);
+  expect(await top()).toBe(176);
+});

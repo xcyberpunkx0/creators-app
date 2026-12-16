@@ -219,3 +219,7 @@
     padding-right: 24px;
   }
 }
+
+.liveEntry .authPlane {
+  padding-top: max(24px, calc(50dvh - 304px));
+}

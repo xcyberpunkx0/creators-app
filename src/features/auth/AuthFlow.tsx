@@ -54,8 +54,13 @@ export function AuthFlow({
 
   return (
     <AuthFrame
+      live={!fixture}
       step={
-        state.step === "entry" && state.email && !state.invalid
+        fixture &&
+        initial.step === "entry" &&
+        initial.email &&
+        !initial.invalid &&
+        state.step === "entry"
           ? "entryFilled"
           : state.step
       }
