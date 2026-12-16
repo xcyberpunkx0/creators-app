@@ -100,3 +100,19 @@
   color: var(--color-ink);
   overflow-wrap: anywhere;
 }
+
+.avatar[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--color-badge);
+}
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-photo-error);
+}
+.body .muted {
+  background: var(--color-dim);
+}

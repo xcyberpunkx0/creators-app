@@ -24,10 +24,19 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
     given && family
       ? [given + "." + family, given + "_" + family[0], "its" + given]
       : [];
+  const [error, setError] = useState(
+    preview === "required" ? "A profile photo is required" : "",
+  );
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
   return (
-    <form className={styles.body} onSubmit={(event) => event.preventDefault()}>
+    <form
+      className={styles.body}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (filled && !unavailable) setError("A profile photo is required");
+      }}
+    >
       <h1>Complete your profile</h1>
       <p>This is how fans will see you.</p>
       <div className={styles.photo}>
@@ -40,6 +49,8 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
         />
         <button
           type="button"
+          aria-invalid={!!error}
+          aria-describedby={error ? "photo-error" : undefined}
           aria-label="Add photo"
           onClick={() => picker.current?.click()}
           className={styles.avatar}
@@ -50,6 +61,12 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
           </span>
         </button>
       </div>
+      {error && (
+        <div className={styles.error} role="alert" id="photo-error">
+          <Icon name="profile-photo-required-warning" width={16} />
+          {error}
+        </div>
+      )}
       <div className={styles.names}>
         <label>
           First Name
@@ -106,7 +123,9 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
         )}
       </div>
       <small>creators.app/{username || "username"}</small>
-      <Button disabled={!filled}>Continue</Button>
+      <Button className={error ? styles.muted : undefined} disabled={!filled}>
+        Continue
+      </Button>
     </form>
   );
 }
