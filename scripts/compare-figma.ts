@@ -21,7 +21,7 @@ async function compare() {
     const regions: [string,number,number,number,number][] = [["full",0,0,frame.width,frame.height]];
     if(id==="3a") regions.push(["card",440,174,560,612],["input",489,447,462,56],["button",489,526,462,48]);
     if(id==="3b") regions.push(["card",440,250,560,480],["input",489,501,462,56]);
-    if(id==="C1") regions.push(["sidebar",0,0,266,1024],["request",300,381,736,200],["next-call",1060,309,340,192]);
+    if(id==="C1") regions.push(["sidebar",0,0,266,1024],["request",300,381,736,200],["next-call",1060,309,340,192],["stats",300,119,1093,134],["second-request",300,593,736,170],["upcoming",300,817,736,207],["agent",1060,516,340,60]);
     for(const [region,left,top,width,height] of regions) {
       const ref=new PNG({width,height}), shot=new PNG({width,height}), diff=new PNG({width,height});
       PNG.bitblt(expected,ref,left,top,width,height,0,0); PNG.bitblt(actual,shot,left,top,width,height,0,0);
