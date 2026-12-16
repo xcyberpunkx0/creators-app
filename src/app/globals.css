@@ -1,0 +1,43 @@
+@import "tailwindcss" source("../");
+@theme {
+  --color-ink: #18171d;
+  --color-primary: #353241;
+  --color-secondary: #5f5f69;
+  --color-surface: #fff;
+  --color-soft: #f5f6f9;
+  --color-landing: #fafafa;
+  --color-line: #e2e0e6;
+  --color-muted: #a6a6ad;
+  --color-disabled: #e5e5e8;
+  --color-summary: #f1f0ec;
+  --color-social: #fafaf8;
+  --color-brand: #592eff;
+  --color-danger: #db332e;
+  --color-warning: #b06810;
+  --color-warning-bg: #fff4e5;
+  --color-stat: #f5f5f5;
+  --color-stat-line: #ededed;
+  --color-success: #2e9260;
+  --color-tile: #2e2d34;
+  --color-dim: #8a8a94;
+}
+body { margin: 0; color: var(--color-primary); font-family: var(--geist), sans-serif; }
+button, a { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.landing { font-family: var(--inter), sans-serif; background: var(--color-landing); min-height: 1396px; color: #333; }
+.landing header { height: 65px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; background:#f5f5f5; font-size:14px; }
+.landing-logo { width:110px; height:24px; background:#bfbfbf; }
+.landing nav, .landing-links, .landing-actions { display:flex; align-items:center; gap:24px; }
+.landing nav { background:white; color:#777; gap:32px; }
+.landing-links a:last-child { background:#1e1e1e; color:white; padding:7px 16px; border-radius:4px; }
+.landing-hero { display:grid; justify-items:center; text-align:center; padding:96px 20px 0; gap:20px; }
+.eyebrow { font-size:12px; line-height:16px; letter-spacing:1.4px; color:#909090; }
+.landing h1 { font-size:48px; font-weight:700; line-height:1.2; max-width:700px; }
+.landing-copy { max-width:550px; color:#757575; font-size:18px; line-height:22px; }
+.landing-actions { gap:12px; line-height:19px; }
+@media(min-width:1000px){.landing header {display:grid;grid-template-columns:28.2% 1fr auto}.landing nav{justify-self:start}}
+.landing-actions a { padding:11px 24px; font-size:14px; border-radius:4px; background:#4d4d4d; color:white; }
+.landing-actions a:last-child { background:white; border:1px solid #b3b3b3; color:#4d4d4d; }
+.media-placeholder { display:grid; place-items:center; width:min(100%,1000px); height:460px; background:#d9d9d9; color:#909090; font-size:14px; }
+@media(max-width:767px){.landing nav {display:none}.landing h1{font-size:36px}.landing-links{gap:8px}}

@@ -1,0 +1,34 @@
+import { chromium } from "@playwright/test";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
+
+async function compare() {
+  const id = process.argv[2];
+  const frames: {id:string; width:number; height:number; reference:string; route:string}[] = JSON.parse(await readFile("design/manifest.json","utf8"));
+  const frame = frames.find(item => item.id === id);
+  if (!frame) throw new Error("Choose a manifest frame ID");
+  const browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || (process.platform === "win32" ? "chrome" : undefined)});
+  try {
+    const page = await browser.newPage({viewport:{width:frame.width,height:frame.height},deviceScaleFactor:1,reducedMotion:"reduce"});
+    const response = await page.goto((process.env.COMPARE_URL || "http://localhost:3000")+frame.route);
+    if (!response?.ok()) throw new Error("Frame route failed: " + response?.status());
+    await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images, img=>img.decode())); });
+    const out = "design/comparisons/"+id;
+    await mkdir(out,{recursive:true});
+    const actual = PNG.sync.read(await page.screenshot({path:out+"/actual.png",animations:"disabled"}));
+    const expected = PNG.sync.read(await readFile(frame.reference));
+    const regions: [string,number,number,number,number][] = [["full",0,0,frame.width,frame.height]];
+    if(id==="3a") regions.push(["card",440,174,560,612],["input",489,447,462,56],["button",489,526,462,48]);
+    if(id==="3b") regions.push(["card",440,250,560,480],["input",489,501,462,56]);
+    if(id==="C1") regions.push(["sidebar",0,0,266,1024],["request",300,381,736,200],["next-call",1060,309,340,192]);
+    for(const [region,left,top,width,height] of regions) {
+      const ref=new PNG({width,height}), shot=new PNG({width,height}), diff=new PNG({width,height});
+      PNG.bitblt(expected,ref,left,top,width,height,0,0); PNG.bitblt(actual,shot,left,top,width,height,0,0);
+      const pixels=pixelmatch(ref.data,shot.data,diff.data,width,height,{threshold:0.1});
+      await writeFile(out+"/"+region+"-diff.png",PNG.sync.write(diff));
+      console.log(id,region,pixels,(100*pixels/(width*height)).toFixed(3)+"%");
+    }
+  } finally { await browser.close(); }
+}
+compare().catch(error=>{console.error(error);process.exitCode=1});
