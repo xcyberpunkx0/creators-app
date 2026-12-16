@@ -13,3 +13,11 @@
 - 3b starts at y=251. Its back arrow is 16px, the email summary and password field are each 56px tall, and the login button is 48px tall.
 
 - L0 is 1440 × 1396. Its 65px header has 24px side padding and a 110 × 24 logo placeholder. The hero starts 96px below the header with a 12px eyebrow, a 48px heading, 18px supporting copy and a 1000 × 460 media placeholder.
+
+## Phase 2 Part A decisions
+
+- The filled-email export puts the card 49px lower than the existing empty entry frame. The filled state uses that position. The validation error uses the empty frame's top and grows downward.
+- Phone, create-password, OTP and recovery card offsets come from their PNGs. OTP and recovery fixtures share their live layouts and auth controls.
+- The OTP error export shows the accepted demo code in all six red fields. Its fixture reproduces that combination. Live verification accepts the demo code and shows the error for other values.
+- New email accounts and verified mobile accounts save their identity and pending profile status. The temporary step resumes from the session on refresh. Google and Apple use the existing demo account. Recovery confirms mock requests without sending messages.
+- Browser history contains a step and an index. Identity and the resend deadline stay in the auth flow's in-memory history. Password feedback retains only the number of masking dots after submission.
