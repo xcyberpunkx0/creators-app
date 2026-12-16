@@ -5,9 +5,10 @@ import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./profile.module.css";
 export function Profile({ preview }: { preview?: string; fixture: boolean }) {
-  const [first, setFirst] = useState("");
-  const [last, setLast] = useState("");
-  const [username, setUsername] = useState("");
+  const populated = Boolean(preview && preview !== "empty");
+  const [first, setFirst] = useState(populated ? "Aanya" : "");
+  const [last, setLast] = useState(populated ? "Kapoor" : "");
+  const [username, setUsername] = useState(populated ? "aanya" : "");
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
   return (
