@@ -70,6 +70,7 @@ export function AuthFlow({
           phone={state.phone}
           sentAt={state.sentAt}
           previewCode={state.previewCode}
+          invalid={state.invalid}
           fixture={fixture}
           onBack={() =>
             navigate(

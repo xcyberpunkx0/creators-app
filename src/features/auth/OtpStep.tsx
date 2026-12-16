@@ -6,6 +6,7 @@ import { OtpInput, otpLength } from "@/components/ui/OtpInput";
 import { sessionStart } from "@/lib/clock";
 import { formatPhone } from "./Entry";
 import { StepBack } from "./StepBack";
+import { FieldError } from "./FieldError";
 import styles from "./auth.module.css";
 
 const resendSeconds = 30;
@@ -15,6 +16,7 @@ export function OtpStep({
   phone,
   sentAt,
   previewCode,
+  invalid = false,
   fixture,
   onBack,
   onResend,
@@ -23,6 +25,7 @@ export function OtpStep({
   phone: string;
   sentAt: number;
   previewCode?: string;
+  invalid?: boolean;
   fixture: boolean;
   onBack: () => void;
   onResend: (sentAt: number) => void;
@@ -32,7 +35,8 @@ export function OtpStep({
     previewCode ? [...previewCode] : emptyCode(),
   );
   const [remaining, setRemaining] = useState(resendSeconds);
-  const [incorrect, setIncorrect] = useState(false);
+  const [incorrect, setIncorrect] = useState(invalid);
+  const [resent, setResent] = useState(false);
   const codeComplete = digits.every(Boolean);
 
   useEffect(() => {
@@ -59,9 +63,10 @@ export function OtpStep({
         event.preventDefault();
         if (!codeComplete) return;
         const valid = digits.join("") === "482916";
-        setDigits(emptyCode());
-        if (valid) onVerified();
-        else setIncorrect(true);
+        if (valid) {
+          setDigits(emptyCode());
+          onVerified();
+        } else setIncorrect(true);
       }}
     >
       <StepBack onBack={onBack} />
@@ -72,13 +77,19 @@ export function OtpStep({
       <OtpInput
         digits={digits}
         invalid={incorrect}
+        describedBy={incorrect ? "otp-error" : undefined}
         onChange={(next) => {
           setDigits(next);
           setIncorrect(false);
         }}
       />
+      {incorrect && (
+        <FieldError id="otp-error" icon="warning-otp">
+          That code didn&apos;t match. Try again.
+        </FieldError>
+      )}
       <p className={styles.resend}>
-        Didn't get a code?{" "}
+        Didn&apos;t get a code?{" "}
         {remaining > 0 ? (
           <span>Resend in 00:{String(remaining).padStart(2, "0")}</span>
         ) : (
@@ -88,6 +99,7 @@ export function OtpStep({
               setDigits(emptyCode());
               setIncorrect(false);
               setRemaining(resendSeconds);
+              setResent(true);
               onResend(sessionStart());
             }}
           >
@@ -96,6 +108,9 @@ export function OtpStep({
         )}
       </p>
       <Button disabled={!codeComplete}>Verify</Button>
+      <span role="status" className="sr-only">
+        {resent ? "Code sent." : ""}
+      </span>
     </form>
   );
 }

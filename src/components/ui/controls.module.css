@@ -45,3 +45,6 @@
   font-weight: 500;
   color: var(--color-ink);
 }
+.otpInputs input[aria-invalid="true"] {
+  color: var(--color-danger);
+}

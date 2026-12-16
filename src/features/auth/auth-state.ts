@@ -9,6 +9,7 @@ export type AuthState =
       phone: string;
       sentAt: number;
       previewCode?: string;
+      invalid?: boolean;
     }
   | {
       step: "password" | "create-password";
@@ -31,7 +32,7 @@ export function authReducer(state: AuthState, action: AuthAction): AuthState {
     case "editEmail":
       return { step: "entry", email: action.email };
     case "invalidEmail":
-      return { step: "entry", email: state.email, invalid: true };
+      return state.step === "entry" ? { ...state, invalid: true } : state;
     case "editPhone":
       if (state.step !== "phone") return state;
       return { ...state, phone: action.phone };

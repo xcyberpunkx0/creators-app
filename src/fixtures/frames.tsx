@@ -91,6 +91,19 @@ export const frames = {
       }}
     />
   ),
+  "3e-error": () => (
+    <AuthFlow
+      fixture
+      initial={{
+        step: "otp",
+        email: "",
+        phone: "9876543210",
+        sentAt: 0,
+        previewCode: "482916",
+        invalid: true,
+      }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 
