@@ -86,14 +86,23 @@ export function AuthFlow({
         />
       ) : state.step === "recovery" || state.step === "recovery-inbox" ? (
         <Recovery
+          key={state.step}
           email={state.email}
+          inbox={state.step === "recovery-inbox"}
           onBack={() =>
-            navigate({ step: "password", email: state.email }, "back")
+            navigate(
+              {
+                step: state.step === "recovery-inbox" ? "recovery" : "password",
+                email: state.email,
+              },
+              "back",
+            )
           }
           onEdit={() => navigate({ step: "entry", email: state.email })}
           onSend={() =>
             navigate({ step: "recovery-inbox", email: state.email })
           }
+          onLogin={() => navigate({ step: "password", email: state.email })}
         />
       ) : state.step === "password" || state.step === "create-password" ? (
         <Password

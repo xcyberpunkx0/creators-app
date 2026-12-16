@@ -49,6 +49,14 @@
 .resend button {
   color: var(--color-primary);
 }
+.resetLink {
+  color: var(--color-muted-label);
+  font-size: 13px;
+  line-height: 16px;
+}
+.recoveryCopy {
+  overflow-wrap: anywhere;
+}
 .entryFilled .authPlane {
   padding-top: max(24px, calc(50dvh - 257px));
 }
