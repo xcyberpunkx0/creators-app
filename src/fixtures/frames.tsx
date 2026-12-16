@@ -63,6 +63,16 @@ export const frames = {
       }}
     />
   ),
+  "3c-error": () => (
+    <AuthFlow
+      fixture
+      initial={{
+        step: "create-password",
+        email: "new.creator@example.com",
+        invalid: true,
+      }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

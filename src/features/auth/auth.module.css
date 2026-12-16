@@ -89,6 +89,9 @@
   font-size: 12px;
   line-height: 15px;
 }
+.fieldError img {
+  flex-shrink: 0;
+}
 .passwordBody {
   padding-bottom: 48px;
 }
@@ -132,6 +135,9 @@
 }
 .passwordInput + .fieldError {
   margin-top: 8px;
+}
+.create-password .passwordInput + .fieldError {
+  margin-top: 12px;
 }
 .passwordHint {
   margin-top: 12px;

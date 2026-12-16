@@ -22,15 +22,21 @@ export function Password({
   onBack: () => void;
   onLogin: () => void;
 }) {
-  const [value, setValue] = useState("");
-  const [visible, setVisible] = useState(false);
+  const [value, setValue] = useState(create && invalid ? "weak123" : "");
+  const [visible, setVisible] = useState(create && invalid);
   const [maskLength, setMaskLength] = useState(initialMask);
-  const [error, setError] = useState(
-    invalid ? "Incorrect password. Try again or reset it." : "",
+  const [loginError, setLoginError] = useState(
+    !create && invalid ? "Incorrect password. Try again or reset it." : "",
   );
   const title = create ? "Create a password" : "Enter your password";
+  const strong = strongPassword(value);
+  const error = create
+    ? value && !strong
+      ? "Password must be 8+ characters and include a letter, a number, and a symbol."
+      : ""
+    : loginError;
   const canSubmit = create
-    ? strongPassword(value) || Boolean(maskLength && !error)
+    ? strong || Boolean(maskLength)
     : Boolean(value || maskLength);
   return (
     <form
@@ -43,7 +49,7 @@ export function Password({
         if (valid) onLogin();
         else {
           setMaskLength(value.length);
-          setError("Incorrect password. Try again or reset it.");
+          setLoginError("Incorrect password. Try again or reset it.");
         }
       }}
     >
@@ -88,7 +94,7 @@ export function Password({
             onChange={(event) => {
               setValue(event.target.value);
               setMaskLength(0);
-              setError("");
+              setLoginError("");
             }}
           />
           <button
@@ -101,15 +107,16 @@ export function Password({
           </button>
         </div>
         {error && <FieldError id="password-error">{error}</FieldError>}
-        {create ? (
+        {create && !error && (
           <p className={styles.passwordHint} id="password-hint">
             Use 8+ characters with a mix of letters, numbers &amp; symbols.
           </p>
-        ) : (
+        )}
+        {!create && (
           <button
             className={styles.forgot}
             type="button"
-            onClick={() => setError("Password recovery is unavailable.")}
+            onClick={() => setLoginError("Password recovery is unavailable.")}
           >
             Forgot password?
           </button>
