@@ -49,10 +49,10 @@ export function Password({
         event.preventDefault();
         if (!value || !canSubmit) return;
         const valid = create || verifyPassword(email, value);
-        setValue("");
-        if (valid) onLogin();
-        else {
-          setMaskLength(value.length);
+        if (valid) {
+          setValue("");
+          onLogin();
+        } else {
           setLoginError("Incorrect password. Try again or reset it.");
         }
       }}

@@ -47,8 +47,10 @@ test("wrong password shows feedback and a correct password signs in", async ({
     "Incorrect password. Try again or reset it.",
   );
   await expect(password).toHaveAttribute("aria-invalid", "true");
-  await expect(password).toHaveValue("");
-  await expect(password).toHaveAttribute("data-masked", "true");
+  await expect(password).toHaveValue("Wrong@123");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  expect(await savedData(page)).not.toContain("Wrong@123");
   await expect(login).toBeEnabled();
 
   await password.fill("Creator@123");

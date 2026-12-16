@@ -20,4 +20,4 @@
 - Phone, create-password, OTP and recovery card offsets come from their PNGs. OTP and recovery fixtures share their live layouts and auth controls.
 - The OTP error export shows the accepted demo code in all six red fields. Its fixture reproduces that combination. Live verification accepts the demo code and shows the error for other values.
 - New email accounts and verified mobile accounts save their identity and pending profile status. The temporary step resumes from the session on refresh. Google and Apple use the existing demo account. Recovery confirms mock requests without sending messages.
-- Browser history contains a step and an index. Identity and the resend deadline stay in the auth flow's in-memory history. Password feedback retains only the number of masking dots after submission.
+- Browser history contains a step and an index. Identity and the resend deadline stay in the auth flow's in-memory history. A failed password stays in the mounted input component for editing and visibility toggling. Success clears it and leaving the step unmounts it.
