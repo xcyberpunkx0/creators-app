@@ -1,0 +1,6 @@
+.textField { width:100%; border:1px solid var(--color-line); border-radius:8px; padding:0 15px; height:56px; }
+.textField:focus { border:1.5px solid var(--color-ink); outline:none; }
+.textField::placeholder { color: var(--color-muted-label); }
+.primaryButton { background:var(--color-ink); color:var(--color-surface); height:48px; border-radius:8px; font-weight:600; }
+.primaryButton:disabled { background:var(--color-disabled); color:var(--color-muted); }
+.avatar {width:24px;height:24px;border-radius:50%;object-fit:contain}

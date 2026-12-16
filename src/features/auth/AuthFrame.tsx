@@ -1,6 +1,6 @@
+import styles from "./auth.module.css";
 import { Landing } from "@/components/layout/Landing";
-import "./auth.css";
 
 export function AuthFrame({children,step}:{children:React.ReactNode;step:"entry"|"password"}) {
-  return <main className={"auth-stage "+step}><div className="auth-backdrop" inert aria-hidden><Landing /></div><div className="auth-plane"><section className="auth-card">{children}</section></div></main>;
+  return <main className={[styles.authStage, step === "password" && styles.password].filter(Boolean).join(" ")}><div className={styles.authBackdrop} inert aria-hidden><Landing /></div><div className={styles.authPlane}><section className={styles.authCard}>{children}</section></div></main>;
 }

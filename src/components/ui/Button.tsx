@@ -1,4 +1,5 @@
+import styles from "./controls.module.css";
 import type { ComponentProps } from "react";
 export function Button(props: ComponentProps<"button">) {
-  return <button {...props} className={["primary-button",props.className].filter(Boolean).join(" ")} />;
+  return <button {...props} className={[styles.primaryButton,props.className].filter(Boolean).join(" ")} />;
 }

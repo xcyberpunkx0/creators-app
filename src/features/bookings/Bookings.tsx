@@ -1,4 +1,5 @@
 "use client";
+import styles from "./bookings.module.css";
 import { useEffect,useState } from "react";
 import { useRouter } from "next/navigation";
 import { readSession } from "@/lib/session";
@@ -8,7 +9,6 @@ import { Icon } from "@/components/ui/Icon";
 import { RequestCards } from "./RequestCards";
 import { Upcoming } from "./Upcoming";
 import { calls } from "./seed";
-import "./bookings.css";
 
 export function Bookings({fixture=false}:{fixture?:boolean}){
   const router=useRouter();
@@ -24,14 +24,14 @@ export function Bookings({fixture=false}:{fixture?:boolean}){
   },[fixture,router]);
   if(now===null)return <main aria-busy="true"/>;
   const remaining=durationLabel(Math.max(0,minutesUntil(calls[0].start,now)));
-  return <div className="bookings"><Sidebar/><main className="booking-main">
-    <header className="booking-header"><div><h1>Bookings</h1><p>Manage 1:1 call requests from fans and brands, and your upcoming calls.</p></div>
+  return <div className={styles.bookings}><Sidebar/><main className={styles.bookingMain}>
+    <header className={styles.bookingHeader}><div><h1>Bookings</h1><p>Manage 1:1 call requests from fans and brands, and your upcoming calls.</p></div>
       <button disabled><Icon name="manage-availability-calendar" width={12} height={13}/>Manage availability &amp; Pricing</button></header>
-    <div className="stats">{["Total live streams","Total video calls","Total audio calls","Total bookings"].map(label=><article key={label}><div><Icon name="stats-broadcast" width={19} height={19}/><span>{label}<strong>1,000</strong></span></div><p><Icon name="stats-trend-up" width={17}/> <b>+12</b> from last week</p></article>)}</div>
-    <div className="booking-columns"><section><p className="past">Past calls <Icon name="booking-chevron-right" width={5} height={8}/></p><RequestCards/><Upcoming remaining={remaining}/></section>
-    <aside><article className="next-call"><div className="next-meta"><span>Next call</span>in {remaining}</div>
-    <div className="next-person"><b>K</b><div><h3>Kabir Singh</h3><p>Today · 4:00 PM · Video · 30 min</p></div></div>
+    <div className={styles.stats}>{["Total live streams","Total video calls","Total audio calls","Total bookings"].map(label=><article key={label}><div><Icon name="stats-broadcast" width={19} height={19}/><span>{label}<strong>1,000</strong></span></div><p><Icon name="stats-trend-up" width={17}/> <b>+12</b> from last week</p></article>)}</div>
+    <div className={styles.bookingColumns}><section><p className={styles.past}>Past calls <Icon name="booking-chevron-right" width={5} height={8}/></p><RequestCards/><Upcoming remaining={remaining}/></section>
+    <aside><article className={styles.nextCall}><div className={styles.nextMeta}><span>Next call</span>in {remaining}</div>
+    <div className={styles.nextPerson}><b>K</b><div><h3>Kabir Singh</h3><p>Today · 4:00 PM · Video · 30 min</p></div></div>
     <button disabled>Opens at 3:50 PM</button><small>You can join 10 minutes before the call.</small></article>
-    <div className="agent"><Icon name="ai-agent-sparkles" width={15}/><span>Your AI agent spoke with 2 brands — Zomato and Lenskart</span><strong>View all</strong><Icon name="ai-agent-chevron-right" width={5} height={8}/></div></aside></div>
+    <div className={styles.agent}><Icon name="ai-agent-sparkles" width={15}/><span>Your AI agent spoke with 2 brands — Zomato and Lenskart</span><strong>View all</strong><Icon name="ai-agent-chevron-right" width={5} height={8}/></div></aside></div>
   </main></div>;
 }
