@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { FieldError } from "./FieldError";
 import { strongPassword, verifyPassword } from "./auth-service";
 import { StepBack } from "./StepBack";
+import { IdentitySummary } from "./IdentitySummary";
 
 export function Password({
   email,
@@ -15,6 +16,7 @@ export function Password({
   invalid = false,
   onBack,
   onLogin,
+  onRecover,
 }: {
   email: string;
   create?: boolean;
@@ -22,6 +24,7 @@ export function Password({
   invalid?: boolean;
   onBack: () => void;
   onLogin: () => void;
+  onRecover: () => void;
 }) {
   const [value, setValue] = useState(create && invalid ? "weak123" : "");
   const [visible, setVisible] = useState(create && invalid);
@@ -55,12 +58,7 @@ export function Password({
       }}
     >
       <StepBack onBack={onBack} />
-      <div className={styles.summaryRow}>
-        <span>{email}</span>
-        <button type="button" onClick={onBack}>
-          Edit
-        </button>
-      </div>
+      <IdentitySummary identity={email} onEdit={onBack} />
       <header>
         <h1>{title}</h1>
         <p>
@@ -107,11 +105,7 @@ export function Password({
           </p>
         )}
         {!create && (
-          <button
-            className={styles.forgot}
-            type="button"
-            onClick={() => setLoginError("Password recovery is unavailable.")}
-          >
+          <button className={styles.forgot} type="button" onClick={onRecover}>
             Forgot password?
           </button>
         )}

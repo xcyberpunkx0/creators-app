@@ -9,6 +9,7 @@ import { Password } from "./Password";
 import { AuthFrame } from "./AuthFrame";
 import { Entry } from "./Entry";
 import { OtpStep } from "./OtpStep";
+import { Recovery } from "./Recovery";
 import { demoEmail, emptyEntry, type AuthState } from "./auth-state";
 import { beginProfile, isKnownEmail } from "./auth-service";
 import { useAuthSteps } from "./useAuthSteps";
@@ -83,6 +84,17 @@ export function AuthFlow({
           }
           onVerified={() => openProfile("+91" + state.phone)}
         />
+      ) : state.step === "recovery" || state.step === "recovery-inbox" ? (
+        <Recovery
+          email={state.email}
+          onBack={() =>
+            navigate({ step: "password", email: state.email }, "back")
+          }
+          onEdit={() => navigate({ step: "entry", email: state.email })}
+          onSend={() =>
+            navigate({ step: "recovery-inbox", email: state.email })
+          }
+        />
       ) : state.step === "password" || state.step === "create-password" ? (
         <Password
           key={state.step}
@@ -91,6 +103,7 @@ export function AuthFlow({
           maskLength={state.maskLength}
           invalid={state.invalid}
           onBack={() => backToEntry(state.email)}
+          onRecover={() => navigate({ step: "recovery", email: state.email })}
           onLogin={() => {
             if (state.email === demoEmail) signIn(state.email);
             else openProfile(state.email);

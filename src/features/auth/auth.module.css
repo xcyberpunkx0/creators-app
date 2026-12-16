@@ -112,6 +112,7 @@
   width: 16px;
 }
 .summaryRow {
+  min-width: 0;
   height: 56px;
   background: var(--color-summary);
   border-radius: 8px;
@@ -119,6 +120,13 @@
 }
 .summaryRow span {
   font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.summaryRow button {
+  flex-shrink: 0;
+  margin-left: 12px;
 }
 .passwordBody header h1 {
   font-size: 18px;
