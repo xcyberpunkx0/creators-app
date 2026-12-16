@@ -9,4 +9,7 @@
 
 ## Foundation measurements
 
+- 3a uses a 560px card centred at y=480, 48px horizontal padding, a 72px logo, 24px form gaps and 42px social buttons. The real landing backdrop shifts up 26px to align its placeholder with the auth export.
+- 3b starts at y=251. Its back arrow is 16px, the email summary and password field are each 56px tall, and the login button is 48px tall.
+
 - L0 is 1440 × 1396. Its 65px header has 24px side padding and a 110 × 24 logo placeholder. The hero starts 96px below the header with a 12px eyebrow, a 48px heading, 18px supporting copy and a 1000 × 460 media placeholder.

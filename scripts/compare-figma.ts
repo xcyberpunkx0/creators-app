@@ -16,7 +16,7 @@ async function compare() {
     await page.evaluate(async () => { await document.fonts.ready; await Promise.all(Array.from(document.images, img=>img.decode())); });
     const out = "design/comparisons/"+id;
     await mkdir(out,{recursive:true});
-    const actual = PNG.sync.read(await page.screenshot({path:out+"/actual.png",animations:"disabled"}));
+    const actual = PNG.sync.read(await page.screenshot({path:out+"/actual.png",animations:"disabled",caret:"initial"}));
     const expected = PNG.sync.read(await readFile(frame.reference));
     const regions: [string,number,number,number,number][] = [["full",0,0,frame.width,frame.height]];
     if(id==="3a") regions.push(["card",440,174,560,612],["input",489,447,462,56],["button",489,526,462,48]);
