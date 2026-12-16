@@ -36,6 +36,12 @@
 .entryFilled .authPlane {
   padding-top: max(24px, calc(50dvh - 257px));
 }
+.phone .authPlane {
+  padding-top: max(24px, calc(50dvh - 218px));
+}
+.phone .fieldRow button {
+  gap: 7px;
+}
 .authCard {
   min-width: 0;
   width: 560px;

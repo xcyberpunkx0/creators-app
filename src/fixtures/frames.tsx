@@ -15,6 +15,9 @@ export const frames = {
       initial={{ step: "entry", email: "aanya.kapoor", invalid: true }}
     />
   ),
+  "3a-phone": () => (
+    <AuthFlow fixture initial={{ step: "phone", email: "", phone: "" }} />
+  ),
   "3b": () => (
     <AuthFlow
       fixture

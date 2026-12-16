@@ -6,7 +6,7 @@ export function AuthFrame({
   step,
 }: {
   children: React.ReactNode;
-  step: "entry" | "entryFilled" | "password";
+  step: "entry" | "entryFilled" | "phone" | "password";
 }) {
   return (
     <main

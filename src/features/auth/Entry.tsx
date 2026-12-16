@@ -1,28 +1,33 @@
 "use client";
 import styles from "./auth.module.css";
 import Image from "next/image";
-import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { FieldError } from "./FieldError";
 
 export function Entry({
-  email,
+  value,
+  phone,
   invalid,
   onEmail,
+  onPhone,
+  onSwitch,
   onInvalid,
   onContinue,
   onSocial,
 }: {
-  email: string;
+  value: string;
+  phone: boolean;
   invalid: boolean;
   onEmail: (email: string) => void;
+  onPhone: (phone: string) => void;
+  onSwitch: () => void;
   onInvalid: () => void;
   onContinue: (email: string) => void;
   onSocial: () => void;
 }) {
-  const [phone, setPhone] = useState(false);
+  const canSubmit = phone ? value.length === 10 : Boolean(value.trim());
   return (
     <>
       <div className={styles.entryBody}>
@@ -42,22 +47,17 @@ export function Entry({
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            if (!phone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-              onContinue(email.trim());
+            if (phone || !canSubmit) return;
+            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+              onContinue(value.trim());
             } else onInvalid();
           }}
         >
           <div className={styles.fieldRow}>
             <label htmlFor="identity">
-              {phone ? "Mobile Number" : "Email"}
+              {phone ? "Mobile number" : "Email"}
             </label>
-            <button
-              type="button"
-              onClick={() => {
-                setPhone(!phone);
-                onEmail("");
-              }}
-            >
+            <button type="button" onClick={onSwitch}>
               <Icon
                 name={phone ? "email-envelope" : "mobile-phone"}
                 width={phone ? 13 : 9}
@@ -70,32 +70,48 @@ export function Entry({
             id="identity"
             type={phone ? "tel" : "email"}
             autoComplete={phone ? "tel" : "email"}
-            placeholder={phone ? "+91 98765 43210" : "you@email.com"}
-            value={email}
+            placeholder={phone ? "+91 00000 00000" : "you@email.com"}
+            value={phone ? formatPhone(value) : value}
             aria-invalid={invalid}
             aria-describedby={invalid ? "identity-error" : undefined}
-            onChange={(event) => onEmail(event.target.value)}
+            onChange={(event) => {
+              if (phone) onPhone(phoneDigits(event.target.value));
+              else onEmail(event.target.value);
+            }}
           />
           {invalid && (
             <FieldError id="identity-error">
-              {phone
-                ? "Mobile verification is unavailable."
-                : "Please enter a valid email address."}
+              Please enter a valid email address.
             </FieldError>
           )}
-          <Button disabled={!email.trim()}>
-            Continue with {phone ? "Mobile Number" : "Email"}
+          <Button disabled={!canSubmit}>
+            {phone ? "Send Code" : "Continue with Email"}
           </Button>
         </form>
       </div>
-      <div className={styles.social}>
-        {["Google", "Apple"].map((provider) => (
-          <button key={provider} onClick={onSocial}>
-            <Icon name={provider.toLowerCase()} width={20} />
-            Sign in with {provider}
-          </button>
-        ))}
-      </div>
+      {!phone && (
+        <div className={styles.social}>
+          {["Google", "Apple"].map((provider) => (
+            <button key={provider} onClick={onSocial}>
+              <Icon name={provider.toLowerCase()} width={20} />
+              Sign in with {provider}
+            </button>
+          ))}
+        </div>
+      )}
     </>
   );
+}
+
+function phoneDigits(input: string) {
+  const digits = input.replace(/\D/g, "");
+  const hasCountryCode =
+    input.trim().startsWith("+91") ||
+    (digits.length === 12 && digits.startsWith("91"));
+  return (hasCountryCode ? digits.slice(2) : digits).slice(0, 10);
+}
+
+export function formatPhone(digits: string) {
+  if (!digits) return "";
+  return ["+91", digits.slice(0, 5), digits.slice(5)].filter(Boolean).join(" ");
 }

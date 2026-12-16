@@ -70,9 +70,20 @@ export function AuthFlow({
         />
       ) : (
         <Entry
-          email={state.email}
-          invalid={state.invalid ?? false}
+          value={state.step === "phone" ? state.phone : state.email}
+          phone={state.step === "phone"}
+          invalid={state.step === "entry" && !!state.invalid}
           onEmail={(email) => dispatch({ type: "editEmail", email })}
+          onPhone={(phone) => dispatch({ type: "editPhone", phone })}
+          onSwitch={() => {
+            if (state.step === "phone") {
+              backToEntry();
+              return;
+            }
+            dispatch({ type: "openPhone" });
+            if (!fixture)
+              window.history.pushState(null, "", "/auth?step=phone");
+          }}
           onInvalid={() => dispatch({ type: "invalidEmail" })}
           onContinue={openPassword}
           onSocial={() => {
