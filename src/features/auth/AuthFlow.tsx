@@ -3,10 +3,12 @@
 import { useEffect, useReducer, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { beginSession, readSession } from "@/lib/session";
+import styles from "./auth.module.css";
 import { Password } from "./Password";
 import { AuthFrame } from "./AuthFrame";
 import { Entry } from "./Entry";
 import { authReducer, demoEmail, type AuthState } from "./auth-state";
+import { beginProfile, hasPendingProfile, isKnownEmail } from "./auth-service";
 
 export function AuthFlow({
   fixture,
@@ -25,6 +27,13 @@ export function AuthFlow({
       router.replace("/bookings");
       return;
     }
+    if (hasPendingProfile(sessionStorage)) {
+      window.history.replaceState(null, "", "/auth?step=profile");
+      const timer = window.setTimeout(() => {
+        dispatch({ type: "navigate", state: { step: "profile", email: "" } });
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
     if (new URLSearchParams(window.location.search).has("step")) {
       window.history.replaceState(null, "", "/auth");
     }
@@ -38,9 +47,25 @@ export function AuthFlow({
     return () => window.removeEventListener("popstate", restore);
   }, [fixture, router]);
 
-  function openPassword(email: string) {
-    dispatch({ type: "openPassword", email });
-    if (!fixture) window.history.pushState(null, "", "/auth?step=password");
+  function navigate(next: AuthState, replace = false) {
+    dispatch({ type: "navigate", state: next });
+    if (fixture) return;
+    const url = next.step === "entry" ? "/auth" : "/auth?step=" + next.step;
+    if (replace) window.history.replaceState(null, "", url);
+    else window.history.pushState(null, "", url);
+  }
+
+  function openPassword(identity: string) {
+    const email = identity.toLowerCase();
+    const known = fixture
+      ? email === demoEmail
+      : isKnownEmail(email, localStorage);
+    navigate({ step: known ? "password" : "create-password", email });
+  }
+
+  function openProfile(identity: string) {
+    if (!fixture) beginProfile(identity, localStorage, sessionStorage);
+    navigate({ step: "profile", email: "" }, true);
   }
 
   function backToEntry() {
@@ -62,13 +87,24 @@ export function AuthFlow({
           : state.step
       }
     >
-      {state.step === "password" ? (
+      {state.step === "profile" ? (
+        <div className={styles.passwordBody}>
+          <header>
+            <h1>Complete your profile</h1>
+          </header>
+        </div>
+      ) : state.step === "password" || state.step === "create-password" ? (
         <Password
+          key={state.step}
           email={state.email}
+          create={state.step === "create-password"}
           maskLength={state.maskLength}
           invalid={state.invalid}
           onBack={backToEntry}
-          onLogin={() => signIn(state.email)}
+          onLogin={() => {
+            if (state.email === demoEmail) signIn(state.email);
+            else openProfile(state.email);
+          }}
         />
       ) : (
         <Entry

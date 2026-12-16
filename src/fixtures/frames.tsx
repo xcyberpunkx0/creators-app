@@ -47,6 +47,12 @@ export const frames = {
       }}
     />
   ),
+  "3c": () => (
+    <AuthFlow
+      fixture
+      initial={{ step: "create-password", email: "new.creator@example.com" }}
+    />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

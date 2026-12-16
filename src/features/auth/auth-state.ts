@@ -3,14 +3,20 @@ export const demoEmail = "aanya@example.com";
 export type AuthState =
   | { step: "entry"; email: string; invalid?: boolean }
   | { step: "phone"; email: string; phone: string }
-  | { step: "password"; email: string; maskLength?: number; invalid?: boolean };
+  | {
+      step: "password" | "create-password";
+      email: string;
+      maskLength?: number;
+      invalid?: boolean;
+    }
+  | { step: "profile"; email: string };
 
 type AuthAction =
   | { type: "editEmail"; email: string }
   | { type: "invalidEmail" }
   | { type: "openPhone" }
   | { type: "editPhone"; phone: string }
-  | { type: "openPassword"; email: string }
+  | { type: "navigate"; state: AuthState }
   | { type: "restore"; step: string | null };
 
 export function authReducer(state: AuthState, action: AuthAction): AuthState {
@@ -24,17 +30,21 @@ export function authReducer(state: AuthState, action: AuthAction): AuthState {
     case "editPhone":
       if (state.step !== "phone") return state;
       return { ...state, phone: action.phone };
-    case "openPassword":
-      return { step: "password", email: action.email };
+    case "navigate":
+      return action.state;
     case "restore":
       if (action.step === "phone") {
         return state.step === "phone"
           ? state
           : { step: "phone", email: state.email, phone: "" };
       }
-      return {
-        step: action.step === "password" && state.email ? "password" : "entry",
-        email: state.email,
-      };
+      if (state.step === "profile") return state;
+      if (
+        state.email &&
+        (action.step === "password" || action.step === "create-password")
+      ) {
+        return { step: action.step, email: state.email };
+      }
+      return { step: "entry", email: state.email };
   }
 }

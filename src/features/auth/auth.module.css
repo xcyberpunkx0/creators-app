@@ -18,7 +18,7 @@
   transform: translateY(-26px);
   filter: blur(2px);
 }
-.password .authBackdrop > main {
+.stepBackdrop .authBackdrop > main {
   filter: blur(9.3px);
 }
 .authPlane {
@@ -29,9 +29,12 @@
   padding: max(24px, calc(50dvh - 305.5px)) 16px 24px;
   background: var(--color-entry-overlay);
 }
-.password .authPlane {
-  padding-top: max(24px, calc(50dvh - 229px));
+.stepBackdrop .authPlane {
+  padding-top: max(24px, calc(50dvh - var(--step-offset, 229px)));
   background: var(--color-step-overlay);
+}
+.create-password {
+  --step-offset: 213px;
 }
 .entryFilled .authPlane {
   padding-top: max(24px, calc(50dvh - 257px));
@@ -129,6 +132,12 @@
 }
 .passwordInput + .fieldError {
   margin-top: 8px;
+}
+.passwordHint {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-muted-label);
 }
 .forgot {
   display: block;

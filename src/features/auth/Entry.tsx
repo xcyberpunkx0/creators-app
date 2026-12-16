@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { FieldError } from "./FieldError";
+import { isValidEmail } from "./auth-service";
 
 export function Entry({
   value,
@@ -48,7 +49,7 @@ export function Entry({
           onSubmit={(event) => {
             event.preventDefault();
             if (phone || !canSubmit) return;
-            if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+            if (isValidEmail(value.trim())) {
               onContinue(value.trim());
             } else onInvalid();
           }}
