@@ -116,3 +116,25 @@
 .body .muted {
   background: var(--color-dim);
 }
+
+.replace {
+  display: grid;
+  gap: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.replace img {
+  border-radius: 50%;
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+}
+.body .ready:enabled {
+  background: var(--color-brand);
+}
+.replace img {
+  object-position: center 9%;
+}

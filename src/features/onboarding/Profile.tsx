@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
+import Image from "next/image";
 import styles from "./profile.module.css";
 const tooLarge = "This file is too large. Please use a PNG or JPG under 5MB.";
 export function Profile({ preview }: { preview?: string; fixture: boolean }) {
@@ -32,6 +33,16 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
         ? "A profile photo is required"
         : "",
   );
+  const [photo, setPhoto] = useState(
+    preview === "photo" ? "/assets/images/profile-crop-photo.png" : "",
+  );
+  const [source, setSource] = useState("");
+  useEffect(
+    () => () => {
+      if (source.startsWith("blob:")) URL.revokeObjectURL(source);
+    },
+    [source],
+  );
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
   return (
@@ -39,7 +50,8 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
       className={styles.body}
       onSubmit={(event) => {
         event.preventDefault();
-        if (filled && !unavailable) setError("A profile photo is required");
+        if (filled && !unavailable && !photo)
+          setError("A profile photo is required");
       }}
     >
       <h1>Complete your profile</h1>
@@ -54,26 +66,40 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
             if (file.size >= 5 * 1024 * 1024) setError(tooLarge);
             else if (!["image/png", "image/jpeg"].includes(file.type))
               setError("Please use a PNG or JPG under 5MB.");
-            else setError("");
+            else {
+              setError("");
+              setSource(URL.createObjectURL(file));
+            }
           }}
           ref={picker}
           type="file"
           accept="image/png,image/jpeg"
           aria-label="Profile photo"
         />
-        <button
-          type="button"
-          aria-invalid={!!error}
-          aria-describedby={error ? "photo-error" : undefined}
-          aria-label="Add photo"
-          onClick={() => picker.current?.click()}
-          className={styles.avatar}
-        >
-          <Icon name="profile-placeholder" width={30} height={37.5} />
-          <span>
-            <Icon name="profile-add-photo-plus" width={7} />
-          </span>
-        </button>
+        {photo ? (
+          <button
+            type="button"
+            className={styles.replace}
+            onClick={() => picker.current?.click()}
+          >
+            <Image src={photo} alt="" unoptimized width={85} height={85} />
+            Replace Photo
+          </button>
+        ) : (
+          <button
+            type="button"
+            aria-invalid={!!error}
+            aria-describedby={error ? "photo-error" : undefined}
+            aria-label="Add photo"
+            onClick={() => picker.current?.click()}
+            className={styles.avatar}
+          >
+            <Icon name="profile-placeholder" width={30} height={37.5} />
+            <span>
+              <Icon name="profile-add-photo-plus" width={7} />
+            </span>
+          </button>
+        )}
       </div>
       {error && (
         <div className={styles.error} role="alert" id="photo-error">
@@ -144,7 +170,10 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
         )}
       </div>
       <small>creators.app/{username || "username"}</small>
-      <Button className={error ? styles.muted : undefined} disabled={!filled}>
+      <Button
+        className={error ? styles.muted : photo ? styles.ready : undefined}
+        disabled={!filled}
+      >
         Continue
       </Button>
     </form>
