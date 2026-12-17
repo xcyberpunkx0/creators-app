@@ -1,3 +1,4 @@
+import { Website } from "@/features/onboarding/Website";
 import type { ComponentType } from "react";
 import { Landing } from "@/components/layout/Landing";
 import { AuthFlow } from "@/features/auth/AuthFlow";
@@ -140,6 +141,7 @@ export const frames = {
   "3f-failed": () => (
     <AuthFlow fixture initial={{ step: "profile", preview: "failed" }} />
   ),
+  "3g": () => <Website fixture />,
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

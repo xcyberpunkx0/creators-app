@@ -70,12 +70,53 @@ export function beginProfile(
   );
 }
 
-export function hasPendingProfile(storage: Storage) {
+export function pendingIdentity(storage: Storage) {
   try {
     return profileSchema.safeParse(
       JSON.parse(storage.getItem(profileKey) ?? "null"),
-    ).success;
+    ).data?.identity;
   } catch {
-    return false;
+    return undefined;
   }
+}
+
+export function accountComplete(identity: string) {
+  return readAccounts(localStorage).some(
+    (item) => item.identity === identity && item.hasProfile,
+  );
+}
+const profile = z.object({
+  first: z.string(),
+  last: z.string(),
+  username: z.string(),
+  photo: z.string().startsWith("data:image/jpeg;base64,"),
+});
+const savedProfile = z.object({ version: z.literal(1), profile });
+export function saveProfile(data: z.infer<typeof profile>) {
+  const identity = pendingIdentity(sessionStorage);
+  if (!identity) return;
+  localStorage.setItem(
+    "creators.profile." + identity,
+    JSON.stringify(savedProfile.parse({ version: 1, profile: data })),
+  );
+}
+export function readProfile(identity: string) {
+  try {
+    return savedProfile.safeParse(
+      JSON.parse(
+        localStorage.getItem("creators.profile." + identity) ?? "null",
+      ),
+    ).data?.profile;
+  } catch {
+    return undefined;
+  }
+}
+export function finishProfile(identity: string) {
+  const accounts = readAccounts(localStorage);
+  const current = accounts.find((item) => item.identity === identity);
+  if (!current || !readProfile(identity)) return false;
+  current.hasProfile = true;
+  localStorage.setItem(accountsKey, JSON.stringify({ version: 1, accounts }));
+  sessionStorage.removeItem(profileKey);
+  return true;
 }

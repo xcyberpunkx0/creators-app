@@ -4,7 +4,7 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { readSession } from "@/lib/session";
 import { authReducer, emptyEntry, type AuthState } from "./auth-state";
-import { hasPendingProfile } from "./auth-service";
+import { pendingIdentity } from "./auth-service";
 
 function stepUrl(state: AuthState) {
   return state.step === "entry" ? "/auth" : "/auth?step=" + state.step;
@@ -23,7 +23,7 @@ export function useAuthSteps(initial: AuthState, fixture: boolean) {
       router.replace("/bookings");
       return;
     }
-    const initialStep: AuthState = hasPendingProfile(sessionStorage)
+    const initialStep: AuthState = pendingIdentity(sessionStorage)
       ? { step: "profile" }
       : emptyEntry;
     index.current = 0;

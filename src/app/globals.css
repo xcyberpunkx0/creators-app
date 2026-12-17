@@ -1,5 +1,12 @@
 @import "tailwindcss" source("../");
-@theme {
+@theme static {
+  --color-charcoal: #000100;
+  --color-orange: #ff4d00;
+  --color-red: #e9281f;
+  --color-gallery: #d0cecb;
+  --color-count: #535251;
+  --color-event: #1f192f;
+  --color-panel-shadow: rgb(0 0 0 / 6%);
   --color-crop-shadow: rgb(0 0 0 / 25%);
   --color-photo-error: #9c2226;
   --color-profile-shadow: rgb(0 0 0 / 6%);

@@ -21,7 +21,14 @@ export type AuthState =
   | {
       step: "profile";
       preview?:
-        "crop" | "photo" | "large" | "required" | "taken" | "filled" | "empty";
+        | "failed"
+        | "crop"
+        | "photo"
+        | "large"
+        | "required"
+        | "taken"
+        | "filled"
+        | "empty";
     };
 
 export const emptyEntry: AuthState = { step: "entry", email: "" };

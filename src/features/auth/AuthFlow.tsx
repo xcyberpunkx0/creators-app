@@ -11,7 +11,7 @@ import { Entry } from "./Entry";
 import { OtpStep } from "./OtpStep";
 import { Recovery } from "./Recovery";
 import { demoEmail, emptyEntry, type AuthState } from "./auth-state";
-import { beginProfile, isKnownEmail } from "./auth-service";
+import { accountComplete, beginProfile, isKnownEmail } from "./auth-service";
 import { useAuthSteps } from "./useAuthSteps";
 
 export function AuthFlow({
@@ -36,6 +36,7 @@ export function AuthFlow({
   }
 
   function openProfile(identity: string) {
+    if (!fixture && accountComplete(identity)) return signIn(identity);
     if (!fixture) beginProfile(identity, localStorage, sessionStorage);
     navigate({ step: "profile" }, "replace");
   }

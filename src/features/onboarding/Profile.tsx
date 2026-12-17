@@ -4,17 +4,26 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
 import { Crop } from "./Crop";
+import { useRouter } from "next/navigation";
+import { saveProfile } from "../auth/auth-service";
 import Image from "next/image";
 import styles from "./profile.module.css";
 const tooLarge = "This file is too large. Please use a PNG or JPG under 5MB.";
-export function Profile({ preview }: { preview?: string; fixture: boolean }) {
+export function Profile({
+  preview,
+  fixture,
+}: {
+  preview?: string;
+  fixture: boolean;
+}) {
+  const router = useRouter();
   const populated = Boolean(preview && preview !== "empty");
   const [first, setFirst] = useState(populated ? "Aanya" : "");
   const [last, setLast] = useState(populated ? "Kapoor" : "");
   const [username, setUsername] = useState(populated ? "aanya" : "");
   const [checked, setChecked] = useState(preview === "taken" ? "aanya" : "");
   const unavailable =
-    username.toLowerCase() === "maya" ||
+    username.trim().toLowerCase() === "maya" ||
     (preview === "taken" && username === "aanya");
   useEffect(() => {
     const timer = window.setTimeout(() => setChecked(username), 250);
@@ -103,8 +112,17 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
       className={styles.body}
       onSubmit={(event) => {
         event.preventDefault();
-        if (filled && !unavailable && !photo)
-          setError("A profile photo is required");
+        if (!filled || unavailable) return;
+        if (!photo) return setError("A profile photo is required");
+        if (!fixture) {
+          saveProfile({
+            first: first.trim(),
+            last: last.trim(),
+            username: username.trim(),
+            photo,
+          });
+          router.push("/onboarding/website");
+        }
       }}
     >
       <h1>Complete your profile</h1>
@@ -141,6 +159,7 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
           ref={picker}
           type="file"
           accept="image/png,image/jpeg"
+          aria-invalid={!!error}
           aria-label="Profile photo"
         />
         {photo ? (
@@ -155,7 +174,7 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
         ) : (
           <button
             type="button"
-            aria-invalid={!!error}
+            data-invalid={!!error}
             aria-describedby={error ? "photo-error" : undefined}
             aria-label="Add photo"
             onClick={() => picker.current?.click()}

@@ -101,7 +101,7 @@
   overflow-wrap: anywhere;
 }
 
-.avatar[aria-invalid="true"] {
+.avatar[data-invalid="true"] {
   box-shadow: inset 0 0 0 2px var(--color-badge);
 }
 .error {
