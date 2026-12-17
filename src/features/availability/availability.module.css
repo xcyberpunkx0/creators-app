@@ -931,3 +931,47 @@
     animation: appear 150ms ease-out;
   }
 }
+
+.guard[open] {
+  display: grid;
+  gap: 14px;
+  margin: auto;
+  width: 440px;
+  padding: 24px;
+}
+.guard h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 23px;
+}
+.guard p {
+  font-size: 14px;
+  line-height: 21px;
+}
+.guard footer button {
+  flex: 1;
+}
+.guard > button {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.main[data-frame="C41"] .barter {
+  display: none;
+}
+@media (max-width: 767px) {
+  .main .guard[open] {
+    width: calc(100% - 32px);
+    height: auto;
+    margin: auto;
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .guard footer {
+    flex-wrap: wrap;
+  }
+  .guard .primary {
+    min-width: 120px;
+    padding: 0 8px;
+  }
+}

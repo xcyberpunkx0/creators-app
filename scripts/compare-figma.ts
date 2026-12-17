@@ -45,6 +45,8 @@ async function compare() {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, (img) => img.decode()));
     });
+    if (["C23", "C36", "C27", "C41", "C42"].includes(id))
+      await page.locator("dialog[open]").waitFor();
     if (id === "C25") await page.locator('[data-ready="true"]').waitFor();
     if (id === "3f-crop")
       await page
@@ -105,7 +107,7 @@ async function compare() {
         ((100 * pixels) / (width * height)).toFixed(3) + "%",
       );
     }
-    if (["C25", "C26", "C26b", "C27", "C40", "C40b", "C5"].includes(id))
+    if (["C25", "C26", "C26b", "C27", "C40", "C40b", "C41", "C5"].includes(id))
       await liveAvailability(page, id, out);
   } finally {
     await browser.close();

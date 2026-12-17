@@ -1,4 +1,6 @@
 "use client";
+import { useNavigationGuard } from "@/lib/navigation-guard";
+import { Leave } from "./Leave";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -60,10 +62,24 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
     setDraft((old) => ({ ...old, ...changes }));
   }
   const changed =
+    fixture === "C41" ||
     fixture === "C27" ||
     fixture === "C25" ||
     fixture === "C26" ||
     dirty(saved ?? base, draft);
+  const { pending, stay, proceed } = useNavigationGuard(
+    !fixture && changed,
+    fixture === "C41" ? { run: () => {} } : undefined,
+  );
+  async function leave(persist: boolean) {
+    if (saving) return;
+    if (persist && !(await save())) {
+      stay();
+      return;
+    }
+    if (!persist) setDraft(saved ?? base);
+    proceed();
+  }
   return (
     <main className={s.main} data-frame={fixture}>
       <Link className={s.back} href="/bookings">
@@ -116,6 +132,7 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
         <Cards draft={draft} patch={patch} />
       </div>
       {fixture !== "C40b" && <BookingLink />}
+      {pending && <Leave stay={stay} saving={saving} leave={leave} />}
       {feedback === "saved" && (
         <div role="status" className={s.success}>
           <Icon name="decline-toast-checkmark" width={16} height={12} />

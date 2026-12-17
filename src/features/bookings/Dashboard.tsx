@@ -8,6 +8,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
+import { requestExit } from "@/lib/navigation-guard";
 import { usePathname, useRouter } from "next/navigation";
 import { Notification } from "./Notification";
 import {
@@ -139,8 +140,8 @@ export function Dashboard({
           compact={fixture === "C40" || fixture === "C40b"}
           warm={["C25", "C26", "C26b"].includes(fixture ?? "")}
           current={fixture ? "bookings" : path.split("/")[1]}
-          onReset={session ? reset : undefined}
-          onLogout={session ? logout : undefined}
+          onReset={session ? () => requestExit(reset) : undefined}
+          onLogout={session ? () => requestExit(logout) : undefined}
         />
         {children}
         {(!fixture || fixture === "C51" || fixture === "C51b") && (
