@@ -25,7 +25,7 @@ export function Upcoming({
     update((old) => ({
       ...old,
       items: old.items.map((c) =>
-        calls.some((call) => call.id === c.id)
+        c.status === "confirmed" && stage(c, now) !== "ended"
           ? { ...c, status: "cancelled" }
           : c,
       ),

@@ -100,6 +100,17 @@ export function seed(fixture?: string): Store {
       status: "confirmed",
     },
   ];
+  items.push(
+    { ...items[3], id: "ananya-oct21", start: "2026-10-21T18:00:00+05:30" },
+    {
+      ...items[2],
+      id: "mamaearth",
+      name: "Mamaearth",
+      avatar: "",
+      handle: "mamaearth",
+      start: "2026-10-22T14:00:00+05:30",
+    },
+  );
   if (fixture === "C48" || fixture === "C50") {
     items[0].deadline = "2026-10-06T13:52:00+05:30";
     items[1].deadline = "2026-10-07T07:52:00+05:30";
@@ -176,7 +187,9 @@ export function lists(data: Store, now: number) {
   return {
     requests,
     calls,
-    upcoming: calls.filter((c) => stage(c, now) !== "ended"),
+    upcoming: calls.filter(
+      (c) => stage(c, now) !== "ended" && start(c) < now + 7 * 86400000,
+    ),
     history: calls.filter((c) => stage(c, now) === "ended").reverse(),
   };
 }

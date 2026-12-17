@@ -74,3 +74,6 @@
 ## Phase 3 approval fixes
 
 - The saved base applies separately to each C1 metric. Acceptance and cancellation affect the relevant call type and total bookings, including the trend. The stream count stays independent. The live comparison opens the existing Aanya demo time link in a fresh browser context.
+
+- Priya carries a competition count of one. The overlap test introduces a second request only during the test. The approved white camera and green clock keep the exported paths. The 6px live dot uses the specified red.
+- The upcoming list covers a rolling seven days. Cancel all includes later confirmed calls. Ananya and Mamaearth use the existing voice and video durations and prices. The calendar reads every confirmed call.
