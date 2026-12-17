@@ -701,3 +701,289 @@
 .tabs + .bookingColumns .requestDate {
   padding-left: 1px;
 }
+
+.bookingMain[data-frame="C36"] .tabs {
+  margin-top: 34px;
+}
+.bookingMain[data-frame="C36"] .tabs + .bookingColumns aside {
+  margin-top: -64px;
+}
+.bookingMain[data-frame="C36"] .tabs + .bookingColumns section:before {
+  content: "Past calls";
+  float: right;
+  margin-top: -50px;
+  font-size: 13px;
+  font-weight: 500;
+  padding-right: 16px;
+  background: url(/assets/icons/booking-chevron-right.svg) right 4px no-repeat;
+}
+.bookingMain[data-frame="C36"] .bookingHeader {
+  gap: 12px;
+}
+.bookingMain[data-frame="C36"] .schedule {
+  width: 205px;
+}
+.bookingLink {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+}
+.bookingLink h3 {
+  font-size: 14px;
+}
+.bookingLink p {
+  font-size: 12px;
+  line-height: 17px;
+  margin: 12px 0;
+  color: var(--color-secondary);
+}
+.bookingLink div,
+.bookingLink small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.bookingLink div {
+  background: var(--color-soft);
+  padding: 6px 6px 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.bookingLink span {
+  margin-left: auto;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  padding: 8px 14px;
+  background: var(--color-surface);
+}
+.bookingLink small {
+  margin-top: 12px;
+  font-size: 12px;
+}
+.modal[open] {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  gap: 18px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--color-modal-shadow);
+  font-size: 13px;
+  transform: translateY(4px);
+}
+.modal::backdrop {
+  background: var(--color-scrim);
+}
+.modal header,
+.modal footer,
+.modal > p,
+.send {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modal .close {
+  align-self: center;
+}
+.modal h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.modal header p {
+  margin-top: 3px;
+  color: var(--color-secondary);
+}
+.modal fieldset {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.modal legend,
+.modal label {
+  font-weight: 600;
+}
+.modal legend {
+  margin-bottom: 8px;
+}
+.modal fieldset button {
+  border: 1px solid var(--color-line);
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-weight: 500;
+}
+.modal fieldset button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border: none;
+  height: 31px;
+}
+.modal label > span,
+.message span {
+  font-weight: 400;
+  color: var(--color-dim);
+}
+.modal small {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+.message {
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  padding: 12px 14px 10px;
+  text-align: right;
+  font-size: 11px;
+}
+.message:focus-within {
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 0.5px var(--color-ink);
+}
+.message textarea {
+  display: block;
+  width: 100%;
+  height: 52px;
+  resize: none;
+  outline: none;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+.modal .send {
+  align-items: flex-start;
+}
+.modal .send > span {
+  color: var(--color-ink);
+  font-weight: 500;
+  font-size: 14px;
+}
+.send small {
+  margin-top: 2px;
+}
+.send input {
+  appearance: none;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+.send input:checked {
+  background: var(--color-ink) url(/assets/icons/decline-checkbox-checkmark.svg)
+    center no-repeat;
+  border: none;
+}
+.modal > p {
+  padding: 11px 14px;
+  background: var(--color-soft);
+  border-radius: 10px;
+  font-size: 12px;
+}
+.modal footer {
+  justify-content: flex-end;
+  align-items: flex-start;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.modal footer button {
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  padding: 0 18px;
+  height: 42px;
+}
+.modal footer button:last-child {
+  background: var(--color-decline);
+  color: var(--color-surface);
+  height: 40px;
+  border: none;
+}
+@media (max-width: 767px) {
+  .modal[open] {
+    width: 100%;
+    border-radius: 0;
+    transform: none;
+  }
+  .modal footer {
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+}
+
+.modal header {
+  height: 44px;
+}
+.modal fieldset button {
+  white-space: nowrap;
+}
+.modal fieldset button[aria-pressed="true"] {
+  padding-inline: 12px;
+}
+.modal fieldset button:not([aria-pressed="true"]) {
+  padding-right: 13px;
+}
+.modal label:not(.send) span {
+  margin-left: 4px;
+}
+.message {
+  padding: 12px 15px 10px;
+}
+.message textarea {
+  height: 53px;
+  padding-left: 3px;
+}
+.modal > p {
+  padding-block: 10.5px;
+}
+.modal footer button:first-child {
+  width: 85px;
+}
+.schedule {
+  white-space: nowrap;
+  gap: 8px;
+}
+.bookingMain[data-frame="C36"] .bookingHeader a {
+  gap: 9px;
+}
+.bookingMain[data-frame="C36"] .agent {
+  gap: 9px;
+}
+.bookingMain[data-frame="C36"] .agent span {
+  margin-left: 3px;
+}
+.bookingLink p {
+  max-width: 294px;
+}
+.bookingLink div {
+  gap: 10px;
+}
+.bookingMain[data-frame="C36"] .nextCall {
+  gap: 14.33px;
+}
+
+.modal header {
+  height: 45px;
+}
+.modal label:not(.send) > small {
+  margin-top: 7px;
+}
+.bookingMain[data-frame="C36"] .agent {
+  margin-top: 15px;
+}
+.bookingMain[data-frame="C36"] .quote {
+  transform: translateY(-1px);
+}
+.bookingMain[data-frame="C36"] .requestDate {
+  padding-left: 2px;
+}
+.bookingMain[data-frame="C36"] .details {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+}

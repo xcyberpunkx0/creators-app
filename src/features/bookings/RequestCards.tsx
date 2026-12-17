@@ -37,7 +37,7 @@ export function RequestCards({
   onDecline,
 }: Actions & { selected?: string; onDetails: (c: Booking) => void }) {
   const { requests, fixture, data, now } = useBookings();
-  const classic = fixture === "C23";
+  const classic = fixture === "C23" || fixture === "C36";
 
   return (
     <>

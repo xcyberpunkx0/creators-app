@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { durationLabel, minutesUntil } from "@/lib/clock";
 import { useBookings } from "./Dashboard";
+import { Decline } from "./Decline";
 import { Details } from "./Details";
 import {
   day,
@@ -24,13 +25,16 @@ export function Bookings({ history = false }: { history?: boolean }) {
   const [detail, setDetail] = useState<Booking | undefined>(() =>
     fixture === "C23" ? requests[0] : undefined,
   );
-  const classic = fixture === "C23";
+  const classic = fixture === "C23" || fixture === "C36";
+  const [target, setTarget] = useState<Booking | undefined>(
+    fixture === "C36" ? requests[0] : undefined,
+  );
   function accept(c: Booking) {
     update((old) => respond(old, c.id, "confirmed", now));
     setDetail(undefined);
   }
   function decline(c: Booking) {
-    update((old) => respond(old, c.id, "declined", now));
+    setTarget(c);
     setDetail(undefined);
   }
   const next = upcoming[0];
@@ -45,7 +49,7 @@ export function Bookings({ history = false }: { history?: boolean }) {
   ];
   return (
     <>
-      <main className={styles.bookingMain}>
+      <main data-frame={fixture} className={styles.bookingMain}>
         {history ? (
           <>
             <h1>Booking history</h1>
@@ -153,11 +157,39 @@ export function Bookings({ history = false }: { history?: boolean }) {
                   </Link>
                   <Icon name="ai-agent-chevron-right" width={5} height={8} />
                 </div>
+                {classic && (
+                  <article className={styles.bookingLink}>
+                    <h3>Your booking link</h3>
+                    <p>
+                      One link for everyone — bio, stories, emails, media kit.
+                      Fans and brands book from the same hours and tell us who
+                      they are when booking.
+                    </p>
+                    <div>
+                      <Icon name="decline-booking-link" width={12} />
+                      creator.link/aisha<span>Copy</span>
+                    </div>
+                    <small>
+                      <Icon name="decline-open-link" width={7} />
+                      Preview booking page
+                    </small>
+                  </article>
+                )}
               </aside>
             </div>
           </>
         )}
       </main>
+      {target && (
+        <Decline
+          call={target}
+          onClose={() => setTarget(undefined)}
+          confirm={() => {
+            update((old) => respond(old, target.id, "declined", now));
+            setTarget(undefined);
+          }}
+        />
+      )}
       {detail && (
         <Details
           call={detail}

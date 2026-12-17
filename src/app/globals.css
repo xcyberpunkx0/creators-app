@@ -1,5 +1,7 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --color-scrim: rgb(24 23 29 / 45%);
+  --color-modal-shadow: rgb(0 0 0 / 20%);
   --color-panel-overlay: rgb(24 23 29 / 22%);
   --color-drawer-shadow: rgb(0 0 0 / 16%);
   --color-decline: #d94848;
