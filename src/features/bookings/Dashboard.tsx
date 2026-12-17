@@ -10,6 +10,11 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Notification } from "./Notification";
+import {
+  loadSchedule,
+  key as availabilityKey,
+  type Schedule,
+} from "../availability/model";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { readSession, beginSession } from "@/lib/session";
 import { controlledClock, liveClock } from "@/lib/clock";
@@ -22,6 +27,9 @@ type Context = ReturnType<typeof lists> & {
   update: Dispatch<SetStateAction<Store>>;
   now: number;
   fixture?: string;
+  identity: string;
+  saved?: Schedule;
+  setSaved: Dispatch<SetStateAction<Schedule | undefined>>;
 };
 const BookingsContext = createContext<Context | null>(null);
 export function useBookings() {
@@ -38,6 +46,7 @@ export function Dashboard({
 }) {
   const path = usePathname();
   const router = useRouter();
+  const [savedHours, setSaved] = useState<Schedule>();
   const [session, setSession] = useState<Session>();
   const [data, update] = useState(() => seed(fixture));
   const [now, setNow] = useState(
@@ -69,6 +78,7 @@ export function Dashboard({
     const identity = saved.email ?? saved.phone!;
     const key = "creators.bookings." + identity;
     const timer = setTimeout(() => {
+      setSaved(loadSchedule(identity));
       update(load(localStorage.getItem(key)));
       setSession({ identity, key, startedAt: saved.startedAt });
       setNow(liveClock(saved.startedAt).now());
@@ -90,6 +100,8 @@ export function Dashboard({
     localStorage.removeItem(session.key);
     const startedAt = readSession(sessionStorage)!.startedAt;
     setSession({ ...session, startedAt });
+    localStorage.removeItem(availabilityKey(session.identity));
+    setSaved(undefined);
     update(seed());
     setNow(liveClock(startedAt).now());
     router.replace("/bookings");
@@ -107,7 +119,16 @@ export function Dashboard({
     return <main aria-busy="true" />;
   return (
     <BookingsContext
-      value={{ ...lists(data, now), data, update, now, fixture }}
+      value={{
+        ...lists(data, now),
+        saved: savedHours,
+        setSaved,
+        identity: session?.identity ?? "",
+        data,
+        update,
+        now,
+        fixture,
+      }}
     >
       <div
         key={session?.startedAt}

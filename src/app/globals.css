@@ -1,5 +1,7 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --color-disabled-warm: #eceae7;
+  --color-popover: #e6e3de;
   --color-time-line: #d8d5cf;
   --color-live-bg: #ffebeb;
   --color-live-text: #be2828;

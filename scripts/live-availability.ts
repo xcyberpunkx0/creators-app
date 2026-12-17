@@ -1,0 +1,15 @@
+import type { Page } from "@playwright/test";
+export async function liveAvailability(page: Page, id: string, out: string) {
+  const base = process.env.COMPARE_URL || "http://localhost:3000";
+  await page.goto(base + "/states");
+  await page.getByRole("link", { name: "2h 15m before" }).click();
+  await page.getByRole("link", { name: /Manage availability/ }).click();
+  await page.getByRole("heading", { name: "Weekly hours" }).waitFor();
+  await page.mouse.move(0, 0);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images, (img) => img.decode()));
+  });
+  await page.screenshot({ path: out + "/live.png", animations: "disabled" });
+  console.log("Live checked", page.url());
+}

@@ -1,0 +1,397 @@
+.main {
+  padding: 28px 40px 100px 34px;
+  min-width: 0;
+  color: var(--color-ink);
+  font-size: 13px;
+}
+.back,
+.head,
+.zone,
+.day label,
+.slots,
+.note,
+.range,
+.rules label,
+.pill,
+.pill a,
+.tabs,
+.barter strong {
+  display: flex;
+  align-items: center;
+}
+.back {
+  gap: 8px;
+  color: var(--color-secondary);
+  font-weight: 500;
+  width: fit-content;
+}
+.head {
+  margin: 24px 0;
+  gap: 12px;
+}
+.head h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.head p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.main p {
+  color: var(--color-secondary);
+}
+.zone {
+  margin-left: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  height: 39px;
+  padding: 0 15px;
+  gap: 9px;
+  position: relative;
+}
+.main select {
+  appearance: none;
+  cursor: pointer;
+  font-weight: 500;
+  field-sizing: content;
+  color: var(--color-primary);
+}
+.zone select {
+  padding: 10px 24px 10px 30px;
+  margin: -10px -24px -10px -30px;
+}
+.zone img {
+  pointer-events: none;
+}
+.primary,
+.add,
+.pill button,
+.pill a {
+  font-weight: 600;
+  border-radius: 10px;
+}
+.primary {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: 14px;
+  height: 40px;
+  padding: 0 18px;
+}
+.primary:disabled {
+  background: var(--color-disabled-warm);
+  color: var(--color-muted);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+.week,
+.cards section {
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+}
+.week h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.week > p {
+  margin: 4px 0 16px;
+  line-height: 18px;
+}
+.day {
+  display: grid;
+  grid-template-columns: 136px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 58px;
+  padding: 12px 0;
+}
+.day + .day {
+  border-top: 1px solid var(--color-line);
+}
+.day label {
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.check {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--color-time-line);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.check:checked {
+  background: var(--color-ink)
+    url(/assets/icons/availability-checkbox-checkmark.svg) center no-repeat;
+  border: none;
+}
+.day label:has(:not(:checked)),
+.slots,
+.copy {
+  color: var(--color-dim);
+}
+.slots {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.slot,
+.plus {
+  border: 1px solid var(--color-time-line);
+  border-radius: 8px;
+  color: var(--color-ink);
+  padding: 0 12px;
+  font-weight: 500;
+  height: 33px;
+}
+.plus {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-color: var(--color-line);
+}
+.copy {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.note {
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--color-soft);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 16px;
+  color: var(--color-primary);
+  line-height: 18px;
+  font-size: 12px;
+}
+.cards {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.cards section {
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  font-size: 12px;
+  min-width: 0;
+}
+.cards h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.cards p {
+  line-height: 16px;
+}
+.range {
+  background: var(--color-soft);
+  border-radius: 10px;
+  gap: 14px;
+  padding: 10px 12px;
+  color: var(--color-secondary);
+  min-height: 55px;
+  overflow-wrap: anywhere;
+}
+.range b {
+  font-size: 15px;
+  text-align: center;
+  min-width: 42px;
+}
+.range small {
+  display: block;
+  font-size: 10px;
+  color: var(--color-dim);
+  text-transform: uppercase;
+}
+.range strong,
+.pill strong {
+  display: block;
+  font-size: 13px;
+}
+.range strong,
+.range b,
+.pill strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.range strong {
+  margin-bottom: 2px;
+}
+.range button {
+  margin-left: auto;
+}
+.add,
+.pill button {
+  height: 35px;
+  border: 1px solid var(--color-line);
+  font-size: 13px;
+}
+.cards .rules {
+  gap: 14px;
+}
+.rules label {
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 13px;
+}
+.rules select {
+  background: var(--color-soft) url(/assets/icons/booking-rule-chevron-down.svg)
+    right 11px center no-repeat;
+  padding: 0 28px 0 10px;
+  border-radius: 8px;
+  height: 31px;
+  color: var(--color-ink);
+}
+.rules button {
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.cards .barter {
+  gap: 10px;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+.barter strong {
+  font-size: 13px;
+  gap: 8px;
+  font-weight: 600;
+}
+.barter strong:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+.main[data-frame="C5"] .barter strong {
+  white-space: nowrap;
+}
+.pill {
+  position: fixed;
+  bottom: 24px;
+  right: 32px;
+  gap: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 40px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px var(--color-drawer-shadow);
+  padding: 8px 8px 8px 17px;
+}
+.pill div {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+.pill button,
+.pill a {
+  border-radius: 30px;
+  padding: 0 14px;
+}
+.pill a {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  height: 33px;
+  gap: 10px;
+  padding: 0 16px;
+}
+.tabs {
+  gap: 24px;
+  border-bottom: 1px solid var(--color-line);
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.tabs button {
+  padding-bottom: 12px;
+}
+.tabs [aria-pressed="true"] {
+  border-bottom: 2px solid var(--color-ink);
+}
+.day:has(+ .note) {
+  min-height: 46px;
+}
+@media (max-width: 1279px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .main {
+    padding: 20px 16px 100px;
+  }
+  .head {
+    flex-wrap: wrap;
+  }
+  .zone {
+    margin: 0;
+    padding: 0 10px;
+  }
+  .head .primary {
+    padding: 0 12px;
+  }
+  .day {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .slots {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .week,
+  .cards section {
+    padding: 16px;
+  }
+  .pill {
+    right: 50%;
+    transform: translateX(50%);
+    width: max-content;
+    max-width: calc(100% - 16px);
+    gap: 6px;
+  }
+  .pill button,
+  .pill a {
+    padding: 0 10px;
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.week > p {
+  margin-top: 5px;
+}
+.day:has(+ .note) {
+  min-height: 47px;
+}
+.cards h2 {
+  line-height: 20px;
+}
+.copy {
+  padding-right: 1px;
+}
+.slot {
+  padding-right: 12.5px;
+}
+.zone {
+  width: 180px;
+}
+.primary {
+  min-width: 146px;
+}
+.note img {
+  margin-top: 1px;
+}

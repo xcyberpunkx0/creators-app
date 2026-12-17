@@ -79,3 +79,8 @@
 - The upcoming list covers a rolling seven days. Cancel all includes later confirmed calls. Ananya and Mamaearth use the existing voice and video durations and prices. The calendar reads every confirmed call.
 - The three past calls use September 27–29 to preserve the October earnings base.
 - The mobile header reuses the wordmark, 16px margins and outlined header button. The stat background grows from a 64px minimum.
+
+## Phase 4
+
+- C5 has 716px and 360px columns with a 24px gap. Geist 24/600 title, 16/600 weekly heading, 14/600 days, 13/500 hours, 58px rows and 33px slots. The booking pill opens the displayed HTTPS address. Live barter text wraps and the C5 fixture preserves the reference crop.
+- Availability belongs to each identity. Standard rule options surround the three recommended values. The saved timezone is the wall-clock zone for weekly hours. Save validates the complete schedule. Invalid stored records fall back to the starting schedule.

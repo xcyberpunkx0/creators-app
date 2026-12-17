@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { Landing } from "@/components/layout/Landing";
 import { AuthFlow } from "@/features/auth/AuthFlow";
 import { Home } from "@/features/bookings/Home";
+import { Availability } from "@/features/availability/Availability";
 import { Dashboard } from "@/features/bookings/Dashboard";
 import { Bookings } from "@/features/bookings/Bookings";
 
@@ -182,6 +183,11 @@ export const frames = {
   C51b: () => (
     <Dashboard fixture="C51b">
       <Home />
+    </Dashboard>
+  ),
+  C5: () => (
+    <Dashboard fixture="C5">
+      <Availability />
     </Dashboard>
   ),
   C1: () => (

@@ -1,3 +1,4 @@
+import { liveAvailability } from "./live-availability";
 import { chromium } from "@playwright/test";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import pixelmatch from "pixelmatch";
@@ -103,6 +104,7 @@ async function compare() {
         ((100 * pixels) / (width * height)).toFixed(3) + "%",
       );
     }
+    if (["C5"].includes(id)) await liveAvailability(page, id, out);
   } finally {
     await browser.close();
   }
