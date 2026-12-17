@@ -69,3 +69,36 @@ The three missing variants were absent from `design/icons`. No substitute artwor
 | 3f-photo | 1-1888     | /states/3f-photo |    0.132% | Portrait resampling                                                                                                                                       |
 | 3f-crop  | 1-2506     | /states/3f-crop  |    0.266% | Photo resampling and mask                                                                                                                                 |
 | 3f-taken | 1-2654     | /states/3f-taken |    0.165% | Suggestion text unchanged                                                                                                                                 |
+
+## Phase 3 approval fixes
+
+Production Chrome at the reference dimensions, Pixelmatch threshold 0.1. Run `pnpm compare C1-live` to open Aanya’s initial demo time in a fresh browser and compare the product route to C1.png. The live page and fixture each differ from the PNG by 24,290 pixels. Compared directly with each other, they have zero differing pixels at this threshold.
+
+| Frame   | Figma node | Route        | Full diff | Notes                                                                                         |
+| ------- | ---------- | ------------ | --------: | --------------------------------------------------------------------------------------------- |
+| C1 live | 3-3860     | /bookings    |    1.647% | Stats 1.539%, upcoming 2.444%, requests 2.976% and 2.274%. Type and small icons still differ. |
+| C1      | 3-3860     | /states/C1   |    1.647% | Same measurements as live                                                                     |
+| C32     | 3-4414     | /states/C32  |    1.371% | October earnings and September trend                                                          |
+| C48     | 3-5189     | /states/C48  |    1.337% | Green clock and white camera                                                                  |
+| C50     | 3-5424     | /states/C50  |    1.328% | Live dot and white camera                                                                     |
+| C51     | 3-5659     | /states/C51  |    0.522% | Open lobby camera                                                                             |
+| C51b    | 3-5774     | /states/C51b |    0.606% | Live dot and Join now camera                                                                  |
+
+The approved SVG recolours and live dot supersede the earlier missing-variant notes.
+
+## Phase 4
+
+Each comparison also opens the corresponding live flow and captures live.png. Fixture percentages use the original Figma PNGs and include modal backdrops. The live pages use the selected account, actual bookings and the entry route’s tabs. Fixture-specific differences are recorded in DECISIONS.md.
+
+| Frame | Figma node | Route        | Full diff | Detail crop          | Notes                                                                                 |
+| ----- | ---------- | ------------ | --------: | -------------------- | ------------------------------------------------------------------------------------- |
+| C5    | 3-6514     | /states/C5   |    1.518% | Weekly hours 1.710%  | Weekly card aligns at y=148–746. Small type, strokes and sidebar text remain visible. |
+| C25   | 3-6140     | /states/C25  |    1.274% | Time menu 1.598%     | Time labels and footer                                                                |
+| C26   | 3-5893     | /states/C26  |    1.401% | Copy menu 2.361%     | Day labels and buttons                                                                |
+| C26b  | 3-6744     | /states/C26b |    1.479% | Copy menu 3.195%     | Summary text and matching rows                                                        |
+| C27   | 3-7970     | /states/C27  |    0.969% | Calendar 0.798%      | Date glyphs and warning text                                                          |
+| C40   | 3-7002     | /states/C40  |    1.284% | Saving button 8.431% | The 92px button aligns horizontally. Top edge and lettering differ by about 1px.      |
+| C40b  | 3-7215     | /states/C40b |    1.230% | Toast 3.205%         | Status text and checkmark                                                             |
+| C41   | 3-7424     | /states/C41  |    0.944% | Dialog 0.992%        | Heading and action text                                                               |
+| C42   | 3-7660     | /states/C42  |    0.952% | Dialog 1.110%        | Tab-specific action text                                                              |
+| C0    | 3-6382     | /states/C0   |    1.109% | Hero 1.449%          | Rotated sample, title and rings                                                       |
