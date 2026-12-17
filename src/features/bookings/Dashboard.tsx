@@ -9,6 +9,7 @@ import {
   type SetStateAction,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { Notification } from "./Notification";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { readSession, beginSession } from "@/lib/session";
 import { controlledClock, liveClock } from "@/lib/clock";
@@ -42,7 +43,14 @@ export function Dashboard({
   const [now, setNow] = useState(
     () =>
       controlledClock().now() +
-      (fixture === "C48" ? 127 : fixture === "C50" ? 137 : 0) * 60000,
+      (fixture === "C51"
+        ? 125
+        : fixture === "C48"
+          ? 127
+          : fixture === "C50"
+            ? 137
+            : 0) *
+        60000,
   );
   useEffect(() => {
     if (fixture) return;
@@ -103,6 +111,7 @@ export function Dashboard({
           onLogout={session ? logout : undefined}
         />
         {children}
+        {(!fixture || fixture === "C51") && <Notification />}
       </div>
     </BookingsContext>
   );

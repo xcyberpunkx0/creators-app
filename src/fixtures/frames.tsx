@@ -2,6 +2,7 @@ import { Website } from "@/features/onboarding/Website";
 import type { ComponentType } from "react";
 import { Landing } from "@/components/layout/Landing";
 import { AuthFlow } from "@/features/auth/AuthFlow";
+import { Home } from "@/features/bookings/Home";
 import { Dashboard } from "@/features/bookings/Dashboard";
 import { Bookings } from "@/features/bookings/Bookings";
 
@@ -171,6 +172,11 @@ export const frames = {
   C50: () => (
     <Dashboard fixture="C50">
       <Bookings />
+    </Dashboard>
+  ),
+  C51: () => (
+    <Dashboard fixture="C51">
+      <Home />
     </Dashboard>
   ),
   C1: () => (

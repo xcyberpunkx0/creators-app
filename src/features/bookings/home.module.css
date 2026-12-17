@@ -1,0 +1,138 @@
+.home {
+  padding: 32px 40px 32px 34px;
+  color: var(--color-ink);
+}
+.home h1 {
+  font-weight: 600;
+  font-size: 24px;
+}
+.home p {
+  margin: 24px 0;
+  color: var(--color-secondary);
+}
+.home > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 16px;
+}
+.home section,
+.home article {
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  padding: 20px;
+  height: 110px;
+}
+.home article {
+  height: 380px;
+  grid-column: span 2;
+}
+.home i {
+  display: block;
+  max-width: 100%;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--color-line);
+  width: 90px;
+}
+.home i:first-child {
+  background: var(--color-time-line);
+}
+.home section i + i {
+  width: 60px;
+  height: 22px;
+  margin-top: 10px;
+}
+.home article i {
+  width: 320px;
+}
+.home article i:nth-child(even) {
+  width: 220px;
+}
+.home article i + i {
+  margin-top: 12px;
+}
+.notice {
+  position: fixed;
+  right: 24px;
+  top: 24px;
+  width: 360px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 32px var(--color-drawer-shadow);
+  color: var(--color-ink);
+  z-index: 2;
+}
+.notice header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--color-secondary);
+}
+.notice header b {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--color-soft);
+  color: var(--color-primary);
+  border-radius: 50%;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.notice header button {
+  margin-left: auto;
+  padding: 4px 1px;
+  opacity: 0.7;
+}
+.notice strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+.notice p {
+  font-size: 12px;
+}
+.notice header h3 {
+  margin: 3px 0 4px;
+  font-size: 15px;
+  color: var(--color-ink);
+}
+.notice footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.notice footer button,
+.notice footer a {
+  display: grid;
+  place-items: center;
+  width: calc(50% - 4px);
+  height: 35px;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+}
+.notice footer a {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border: none;
+  height: 33px;
+  padding-left: 22px;
+}
+@media (max-width: 767px) {
+  .home {
+    padding: 16px;
+  }
+  .home > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .notice {
+    right: 16px;
+    top: 56px;
+    max-width: calc(100% - 32px);
+  }
+}
