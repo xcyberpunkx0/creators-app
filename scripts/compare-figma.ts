@@ -34,6 +34,11 @@ async function compare() {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, (img) => img.decode()));
     });
+    if (id === "3f-crop")
+      await page
+        .getByRole("button", { name: "Save Photo" })
+        .and(page.locator(":enabled"))
+        .waitFor();
     const out = "design/comparisons/" + id;
     await mkdir(out, { recursive: true });
     const actual = PNG.sync.read(

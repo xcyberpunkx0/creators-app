@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
+import { Crop } from "./Crop";
 import Image from "next/image";
 import styles from "./profile.module.css";
 const tooLarge = "This file is too large. Please use a PNG or JPG under 5MB.";
@@ -36,7 +37,9 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
   const [photo, setPhoto] = useState(
     preview === "photo" ? "/assets/images/profile-crop-photo.png" : "",
   );
-  const [source, setSource] = useState("");
+  const [source, setSource] = useState(
+    preview === "crop" ? "/assets/images/profile-crop-photo.png" : "",
+  );
   useEffect(
     () => () => {
       if (source.startsWith("blob:")) URL.revokeObjectURL(source);
@@ -45,6 +48,20 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
   );
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
+  if (source)
+    return (
+      <div data-crop>
+        <Crop
+          source={source}
+          onCancel={() => setSource("")}
+          onSave={(jpeg) => {
+            setPhoto(jpeg);
+            setSource("");
+            setError("");
+          }}
+        />
+      </div>
+    );
   return (
     <form
       className={styles.body}
@@ -59,7 +76,7 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
       <div className={styles.photo}>
         <input
           hidden
-          onChange={(event) => {
+          onChange={async (event) => {
             const file = event.target.files?.[0];
             event.target.value = "";
             if (!file) return;
@@ -68,7 +85,21 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
               setError("Please use a PNG or JPG under 5MB.");
             else {
               setError("");
-              setSource(URL.createObjectURL(file));
+              const url = URL.createObjectURL(file);
+              const image = new window.Image();
+              image.src = url;
+              try {
+                await image.decode();
+                if (image.naturalWidth < 300 || image.naturalHeight < 300) {
+                  setError("Please use an image at least 300 × 300px.");
+                  URL.revokeObjectURL(url);
+                  return;
+                }
+                setSource(url);
+              } catch {
+                setError("Please use a PNG or JPG under 5MB.");
+                URL.revokeObjectURL(url);
+              }
             }
           }}
           ref={picker}

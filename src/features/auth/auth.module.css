@@ -234,3 +234,12 @@
   font-family: var(--inter), sans-serif;
   line-height: normal;
 }
+
+.profile:has([data-crop]) {
+  --step-offset: 320px;
+}
+.profile:has([data-crop]) .authCard {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px var(--color-crop-shadow);
+}

@@ -20,7 +20,8 @@ export type AuthState =
   | { step: "recovery" | "recovery-inbox"; email: string }
   | {
       step: "profile";
-      preview?: "photo" | "large" | "required" | "taken" | "filled" | "empty";
+      preview?:
+        "crop" | "photo" | "large" | "required" | "taken" | "filled" | "empty";
     };
 
 export const emptyEntry: AuthState = { step: "entry", email: "" };
