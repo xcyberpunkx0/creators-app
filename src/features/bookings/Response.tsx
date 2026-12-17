@@ -44,7 +44,7 @@ export function Toast({
   );
 }
 export function Summary() {
-  const { fixture, requests, upcoming, history, now } = useBookings();
+  const { data, fixture, requests, upcoming, history, now } = useBookings();
   const sample = fixture === "C32";
   const next = upcoming[0];
   const month = new Intl.DateTimeFormat("en-US", {
@@ -91,8 +91,8 @@ export function Summary() {
           <Icon name="request-panel-wallet" width={14} />
           Earned from calls · {month.format(now)}
         </div>
-        <strong>{money(sample ? 24300 : earned)}</strong>
-        {sample && "+18% vs September"}
+        <strong>{money(data.earnings.amount + earned)}</strong>+
+        {data.earnings.growth}% vs September
       </article>
     </div>
   );

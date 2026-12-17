@@ -28,6 +28,7 @@ export const schema = z
     version: z.literal(1),
     items: z.array(booking),
     reminders: z.record(z.string(), z.number()),
+    earnings: z.object({ amount: z.number(), growth: z.number() }),
     base: z.object({ total: z.number(), trend: z.number() }),
     responded: z.boolean(),
   })
@@ -108,6 +109,7 @@ export function seed(fixture?: string): Store {
     version: 1,
     items,
     reminders: {},
+    earnings: { amount: 24300, growth: 18 },
     base: { total: 1000, trend: 12 },
     responded: fixture === "C32",
   };
