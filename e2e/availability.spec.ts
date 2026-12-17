@@ -247,3 +247,23 @@ test("copying an unavailable day requires explicit choices", async ({
   await button(page, "Copy to Monday").click();
   await expect(page.getByLabel("Monday", { exact: true })).not.toBeChecked();
 });
+
+test("editing and discarding clear save errors immediately", async ({
+  page,
+  context,
+}) => {
+  await sunday(page).check();
+  await context.setOffline(true);
+  const error = page.getByText(/Couldn’t save/);
+  for (const action of ["edit", "discard"]) {
+    await save(page).click();
+    await expect(error).toBeVisible();
+    if (action === "edit")
+      await page.getByLabel("Saturday", { exact: true }).uncheck();
+    else {
+      await button(page, "Pricing").click();
+      await button(page, "Discard").click();
+    }
+    await expect(error).toBeHidden({ timeout: 500 });
+  }
+});

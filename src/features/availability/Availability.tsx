@@ -61,6 +61,7 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
     }
   }
   function patch(changes: Partial<Schedule>) {
+    notify(undefined);
     setDraft((old) => ({ ...old, ...changes }));
   }
   const changed =
@@ -85,6 +86,7 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
       return;
     }
     if (!persist) setDraft(saved ?? base);
+    notify(undefined);
     proceed();
   }
   return (
