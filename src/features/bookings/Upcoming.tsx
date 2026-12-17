@@ -1,3 +1,5 @@
+import { useState, useRef } from "react";
+import { Dialog } from "./Details";
 import styles from "./bookings.module.css";
 import { Portrait } from "./RequestCards";
 import { Icon } from "@/components/ui/Icon";
@@ -12,7 +14,23 @@ export function Upcoming({
   onDetails: (c: Booking) => void;
 }) {
   const store = useBookings();
-  const { now } = store;
+  const { now, fixture, update } = store;
+  const [menu, setMenu] = useState<string | undefined>(
+    fixture === "C49" ? "meera" : undefined,
+  );
+  const [confirm, setConfirm] = useState(false);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  function cancelAll() {
+    update((old) => ({
+      ...old,
+      items: old.items.map((c) =>
+        calls.some((call) => call.id === c.id)
+          ? { ...c, status: "cancelled" }
+          : c,
+      ),
+    }));
+    setConfirm(false);
+  }
   const calls = history ? store.history : store.upcoming;
 
   return (
@@ -65,11 +83,58 @@ export function Upcoming({
               )}
             </div>
             {!history && (
-              <Icon name="upcoming-more-horizontal" width={17} height={16} />
+              <div
+                className={styles.more}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget))
+                    setMenu(undefined);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setMenu(undefined);
+                    trigger.current?.focus();
+                  }
+                }}
+              >
+                <button
+                  aria-label={"More for " + call.name}
+                  aria-expanded={call.id === menu}
+                  onClick={(e) => {
+                    trigger.current = e.currentTarget;
+                    setMenu(call.id === menu ? undefined : call.id);
+                  }}
+                >
+                  <Icon
+                    name="upcoming-more-horizontal"
+                    width={17}
+                    height={16}
+                  />
+                </button>
+                {menu === call.id && (
+                  <button
+                    className={styles.popover}
+                    onClick={() => {
+                      setMenu(undefined);
+                      setConfirm(true);
+                    }}
+                  >
+                    Cancel all upcoming calls
+                  </button>
+                )}
+              </div>
             )}
           </div>
         ))}
       </div>
+      {confirm && (
+        <Dialog onClose={() => setConfirm(false)}>
+          <h2 id="booking-title">Cancel all upcoming calls?</h2>
+          <footer>
+            <button onClick={() => setConfirm(false)}>Keep calls</button>
+            <button onClick={cancelAll}>Cancel all upcoming calls</button>
+          </footer>
+        </Dialog>
+      )}
     </>
   );
 }

@@ -1099,3 +1099,96 @@
   gap: 10px;
   height: 33px;
 }
+
+.callList {
+  overflow: visible;
+}
+.more {
+  position: relative;
+}
+.more > button:first-child {
+  display: block;
+}
+.popover {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 198px;
+  height: 47px;
+  background: var(--color-badge);
+  color: var(--color-surface);
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 1;
+}
+.bookings[data-preview="C49"] > aside {
+  max-height: 1024px;
+}
+.bookingMain[data-frame="C49"] .popover {
+  right: 220px;
+  top: 98px;
+}
+.bookingMain[data-frame="C49"] .bookingColumns {
+  margin-top: 34px;
+}
+.bookingMain[data-frame="C49"] .listTitle {
+  margin-top: 20px;
+}
+.bookingMain[data-frame="C49"] .past {
+  font-size: 13px;
+  height: 17px;
+}
+.bookingMain[data-frame="C49"] .dateTile {
+  width: 56px;
+}
+.bookingMain[data-frame="C49"] .callRow h3 {
+  font-size: 14px;
+}
+.bookingMain[data-frame="C49"] .callRow p {
+  margin-top: 4px;
+  gap: 9px;
+}
+.bookingMain[data-frame="C49"] .callRow:first-child {
+  height: 86px;
+}
+.bookingMain[data-frame="C49"] .details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bookingMain[data-frame="C49"] .agent {
+  gap: 9px;
+}
+.bookingMain[data-frame="C49"] .agent span {
+  margin-left: 3px;
+}
+.bookingMain[data-frame="C49"] .accept {
+  height: 33px;
+}
+.bookingMain[data-frame="C49"] .overlap {
+  background: transparent;
+}
+.bookingMain[data-frame="C49"] .requestDate {
+  padding-left: 2px;
+}
+.bookingMain[data-frame="C49"] .requestCard footer {
+  margin-top: 14px;
+}
+@media (max-width: 767px) {
+  .more {
+    margin-left: auto;
+  }
+  .callRow:first-child {
+    height: auto;
+  }
+  .callRow {
+    padding: 16px;
+  }
+  .callAction {
+    flex-wrap: wrap;
+  }
+  .agent {
+    gap: 6px;
+  }
+}

@@ -90,28 +90,30 @@ export function Bookings({ history = false }: { history?: boolean }) {
                 <b>Fans</b>
               </div>
             ) : (
-              <div className={styles.stats}>
-                {[
-                  "Total live streams",
-                  "Total video calls",
-                  "Total audio calls",
-                  "Total bookings",
-                ].map((label, index) => (
-                  <article key={label}>
-                    <div>
-                      <Icon name="stats-broadcast" width={19} height={19} />
-                      <span>
-                        {label}
-                        <strong>{fixture ? "1,000" : values[index]}</strong>
-                      </span>
-                    </div>
-                    <p>
-                      <Icon name="stats-trend-up" width={17} />{" "}
-                      <b>+{fixture ? 12 : values[index]}</b> from last week
-                    </p>
-                  </article>
-                ))}
-              </div>
+              fixture !== "C49" && (
+                <div className={styles.stats}>
+                  {[
+                    "Total live streams",
+                    "Total video calls",
+                    "Total audio calls",
+                    "Total bookings",
+                  ].map((label, index) => (
+                    <article key={label}>
+                      <div>
+                        <Icon name="stats-broadcast" width={19} height={19} />
+                        <span>
+                          {label}
+                          <strong>{fixture ? "1,000" : values[index]}</strong>
+                        </span>
+                      </div>
+                      <p>
+                        <Icon name="stats-trend-up" width={17} />{" "}
+                        <b>+{fixture ? 12 : values[index]}</b> from last week
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              )
             )}
             <div className={styles.bookingColumns}>
               <section>
