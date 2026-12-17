@@ -1,5 +1,6 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --time-menu-shadow: 0 8px 24px rgb(0 0 0 / 14%);
   --color-ring-outer: rgb(255 255 255 / 7%);
   --color-ring-middle: rgb(255 255 255 / 9%);
   --color-ring-inner: rgb(255 255 255 / 12%);

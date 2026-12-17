@@ -34,7 +34,7 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
   );
   const [saving, setSaving] = useState(fixture === "C40");
   const busy = useRef(false);
-  const [feedback, notify] = useState<"saved" | "failed">(
+  const [feedback, notify] = useState<"saved" | "failed" | undefined>(
     fixture === "C40b" ? "saved" : undefined,
   );
   useEffect(() => {

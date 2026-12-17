@@ -63,8 +63,8 @@ export function useNavigationGuard(dirty: boolean, preview?: Exit) {
       ask({ run: () => router.push(a.pathname + a.search + a.hash) });
     }
     let returning = false;
-    function pop(e: PopStateEvent) {
-      e.stopImmediatePropagation();
+    function pop(e: Event) {
+      e.preventDefault();
       if (returning) {
         returning = false;
         return;
@@ -82,14 +82,14 @@ export function useNavigationGuard(dirty: boolean, preview?: Exit) {
       if (!active) return;
       active = false;
       window.removeEventListener("beforeunload", unload);
-      window.removeEventListener("popstate", pop, true);
+      window.removeEventListener("creators:traverse", pop, true);
       window.removeEventListener(eventName, route);
       document.removeEventListener("click", click, true);
       if (extra && history.state?.availabilityGuard) {
         window.addEventListener(
-          "popstate",
+          "creators:traverse",
           (e) => {
-            e.stopImmediatePropagation();
+            e.preventDefault();
             next?.();
           },
           { capture: true, once: true },
@@ -99,7 +99,7 @@ export function useNavigationGuard(dirty: boolean, preview?: Exit) {
     }
     release.current = leave;
     window.addEventListener("beforeunload", unload);
-    window.addEventListener("popstate", pop, true);
+    window.addEventListener("creators:traverse", pop, true);
     window.addEventListener(eventName, route);
     document.addEventListener("click", click, true);
     return () => leave();

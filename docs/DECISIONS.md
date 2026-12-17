@@ -94,3 +94,5 @@
 - C42 reuses the 440px guard with the tab-specific copy. Pricing has no supplied design. It uses the weekly card to show the demo video and voice rates, without introducing price editing.
 - C0 uses the 1094 × 404 SVG hero, three concentric rings, a 260 × 109 example rotated 3 degrees and a 185 × 48 setup action. Both actions open setup without tabs. A saved record unlocks C1 for new identities. The example request is illustrative.
 - C0 keeps the literal lowercase s in “GET STARTED · 2 STEPS + 2 s OPTIONAL” from the reference.
+
+- The browser listener registers before router hydration. A guarded history traversal must be handled before the router can unmount the editor, especially when Forward points to another page.

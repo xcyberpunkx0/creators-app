@@ -467,7 +467,7 @@
   border-radius: 10px;
   border: 1px solid var(--color-popover);
   background: var(--color-surface);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  box-shadow: var(--time-menu-shadow);
   padding: 6px 6px 10px;
 }
 .main[data-frame="C25"] .times {
