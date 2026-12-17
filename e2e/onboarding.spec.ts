@@ -186,7 +186,7 @@ test("profile draft restores normalized username and names", async ({
   await fill(page);
   const input = page.getByLabel("Username");
   await input.fill("M!");
-  await expect(page.getByRole("alert")).toContainText("3–30");
+  await expect(page.locator("form").getByRole("alert")).toContainText("3–30");
   await input.fill("Maya.C_1");
   await page.reload();
   await expect(input).toHaveValue("maya.c_1");
