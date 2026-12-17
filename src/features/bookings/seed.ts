@@ -111,6 +111,13 @@ export function seed(fixture?: string): Store {
       start: "2026-10-22T14:00:00+05:30",
     },
   );
+  items.push(
+    ...[2, 3, 4].map((index, i) => ({
+      ...items[index],
+      id: "past-" + index,
+      start: "2026-09-" + (27 + i) + "T16:00:00+05:30",
+    })),
+  );
   if (fixture === "C48" || fixture === "C50") {
     items[0].deadline = "2026-10-06T13:52:00+05:30";
     items[1].deadline = "2026-10-07T07:52:00+05:30";

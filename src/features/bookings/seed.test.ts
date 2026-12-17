@@ -18,7 +18,9 @@ test("stage boundaries and history use the same instant", () => {
   expect(stage(c, t - 600000)).toBe("joinable");
   expect(stage(c, t)).toBe("live");
   expect(stage(c, end(c))).toBe("ended");
-  expect(lists(data, end(c)).history).toEqual([c]);
+  expect(lists(data, end(c)).history[0]).toEqual(c);
+  expect(lists(data, t).history).toHaveLength(3);
+  expect(lists(data, t).upcoming).toHaveLength(3);
 });
 test("overlap and double accept are rejected, touching is allowed", () => {
   const data = seed(),
