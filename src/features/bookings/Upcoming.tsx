@@ -1,27 +1,43 @@
 import styles from "./bookings.module.css";
-import { Avatar } from "@/components/ui/Avatar";
+import { Portrait } from "./RequestCards";
 import { Icon } from "@/components/ui/Icon";
-import { calls, money } from "./seed";
-export function Upcoming({ remaining }: { remaining: string }) {
+import { money, start, today, day, range, type Booking } from "./seed";
+import { durationLabel, minutesUntil } from "@/lib/clock";
+import { useBookings } from "./Dashboard";
+export function Upcoming({
+  history = false,
+  onDetails,
+}: {
+  history?: boolean;
+  onDetails: (c: Booking) => void;
+}) {
+  const store = useBookings();
+  const { now } = store;
+  const calls = history ? store.history : store.upcoming;
+
   return (
     <>
       <div className={styles.listTitle}>
         <strong>
-          UPCOMING <b>3</b>
+          {history ? "PAST CALLS" : "UPCOMING"} <b>{calls.length}</b>
         </strong>
       </div>
       <div className={styles.callList}>
         {calls.map((call, index) => (
-          <div className={styles.callRow} key={call.name}>
+          <div className={styles.callRow} key={call.id}>
             <div
-              className={[styles.dateTile, index === 0 && styles.today]
+              className={[styles.dateTile, today(call, now) && styles.today]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <small>{call.day}</small>
-              <strong>{call.number}</strong>
+              <small>
+                {today(call, now)
+                  ? "TODAY"
+                  : day(start(call)).slice(0, 3).toUpperCase()}
+              </small>
+              <strong>{day(start(call)).split(" ").at(-1)}</strong>
             </div>
-            <Avatar source={call.avatar} />
+            <Portrait call={call} />
             <div>
               <h3>{call.name}</h3>
               <p>
@@ -34,21 +50,23 @@ export function Upcoming({ remaining }: { remaining: string }) {
                   width={12}
                   height={9}
                 />
-                {call.time} · {call.kind} · {call.minutes} min ·{" "}
+                {range(call)} · {call.kind} · {call.minutes} min ·{" "}
                 {money(call.price)}
               </p>
             </div>
             <div className={styles.callAction}>
-              {index === 0 ? (
+              {!history && index === 0 ? (
                 <>
                   <Icon name="upcoming-clock" width={10} />
-                  Starts in {remaining}
+                  Starts in {durationLabel(minutesUntil(call.start, now))}
                 </>
               ) : (
-                <button disabled>Details</button>
+                <button onClick={() => onDetails(call)}>Details</button>
               )}
             </div>
-            <Icon name="upcoming-more-horizontal" width={17} height={16} />
+            {!history && (
+              <Icon name="upcoming-more-horizontal" width={17} height={16} />
+            )}
           </div>
         ))}
       </div>

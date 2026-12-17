@@ -1,0 +1,105 @@
+"use client";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { readSession, beginSession } from "@/lib/session";
+import { controlledClock, liveClock } from "@/lib/clock";
+import { lists, load, seed, type Store } from "./seed";
+import styles from "./bookings.module.css";
+
+type Session = { key: string; startedAt: number; identity: string };
+type Context = ReturnType<typeof lists> & {
+  data: Store;
+  update: Dispatch<SetStateAction<Store>>;
+  now: number;
+  fixture?: string;
+};
+const BookingsContext = createContext<Context | null>(null);
+export function useBookings() {
+  const ctx = useContext(BookingsContext);
+  if (!ctx) throw Error("Missing dashboard");
+  return ctx;
+}
+export function Dashboard({
+  fixture,
+  children,
+}: {
+  fixture?: string;
+  children: ReactNode;
+}) {
+  const path = usePathname();
+  const router = useRouter();
+  const [session, setSession] = useState<Session>();
+  const [data, update] = useState(() => seed(fixture));
+  const [now, setNow] = useState(() => controlledClock().now());
+  useEffect(() => {
+    if (fixture) return;
+    const saved = readSession(sessionStorage);
+    if (!saved) {
+      if (
+        location.pathname.startsWith("/bookings") ||
+        location.pathname === "/dashboard"
+      ) {
+        sessionStorage.setItem("creators.return", location.pathname);
+        router.replace("/auth");
+      }
+      return;
+    }
+    const identity = saved.email ?? saved.phone!;
+    const key = "creators.bookings." + identity;
+    const timer = setTimeout(() => {
+      update(load(localStorage.getItem(key)));
+      setSession({ identity, key, startedAt: saved.startedAt });
+      setNow(liveClock(saved.startedAt).now());
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [fixture, router]);
+  useEffect(() => {
+    if (!session) return;
+    const clock = liveClock(session.startedAt);
+    const timer = setInterval(() => setNow(clock.now()), 1000);
+    return () => clearInterval(timer);
+  }, [session]);
+  useEffect(() => {
+    if (session) localStorage.setItem(session.key, JSON.stringify(data));
+  }, [data, session]);
+  function reset() {
+    if (!session) return;
+    beginSession(session.identity, sessionStorage);
+    localStorage.removeItem(session.key);
+    location.assign("/bookings");
+  }
+  function logout() {
+    sessionStorage.removeItem("creators.session");
+    sessionStorage.removeItem("creators.pendingProfile");
+    location.assign("/auth");
+  }
+  if (
+    !fixture &&
+    !session &&
+    (path.startsWith("/bookings") || path === "/dashboard")
+  )
+    return <main aria-busy="true" />;
+  return (
+    <BookingsContext
+      value={{ ...lists(data, now), data, update, now, fixture }}
+    >
+      <div className={styles.bookings}>
+        <Sidebar
+          current={fixture ? "bookings" : path.split("/")[1]}
+          onReset={session ? reset : undefined}
+          onLogout={session ? logout : undefined}
+        />
+        {children}
+      </div>
+    </BookingsContext>
+  );
+}

@@ -30,3 +30,9 @@
 - Live username checks reserve maya. The taken fixture also reserves aanya to reproduce the export. Suggestions use lowercased names with spaces removed.
 - A pending session restores the profile step after refresh. Profile submission saves the names, username and 256px JPEG. Website choices save per identity on each change. Either website action marks the account complete. Bookings currently uses the existing C1 page pending Phase 3.
 - The 3g preview keeps the supplied Maya Chen sample content and shows the chosen username in its address bar. Its miniature navigation and posts illustrate the theme. The surrounding controls use Inter.
+
+## Phase 3
+
+- Profile validation uses the requested character list. Draft fields live under the pending identity. The 59px preview avatar uses 118px width. The crop raster uses 751px height for the 376px box, preserving its aspect ratio and keeping both dimensions above the upload minimum.
+- C23 uses a 500px panel, 28px inset, 20px gaps, 52px portrait and Geist 19/600 title. Its measured backdrop is 22% ink. Native dialogs handle focus and Escape. The C1 fixture retains the original sample values. The live seed adds Ananya’s competing request at Priya’s time. Upcoming handles use given names where no handle was supplied. Live totals count confirmed bookings including history, with zero streams and no previous-week activity in the seed.
+- Bookings use a single React context and a versioned Zod schema per account. A reset clears that account’s booking data and restarts the clock. Profiles are preserved. The shared assignment placeholder remains accessible from C1 previews. Availability is Phase 4.

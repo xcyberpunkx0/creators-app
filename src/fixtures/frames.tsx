@@ -2,6 +2,7 @@ import { Website } from "@/features/onboarding/Website";
 import type { ComponentType } from "react";
 import { Landing } from "@/components/layout/Landing";
 import { AuthFlow } from "@/features/auth/AuthFlow";
+import { Dashboard } from "@/features/bookings/Dashboard";
 import { Bookings } from "@/features/bookings/Bookings";
 
 export const frames = {
@@ -142,7 +143,16 @@ export const frames = {
     <AuthFlow fixture initial={{ step: "profile", preview: "failed" }} />
   ),
   "3g": () => <Website fixture />,
-  C1: () => <Bookings fixture />,
+  C23: () => (
+    <Dashboard fixture="C23">
+      <Bookings />
+    </Dashboard>
+  ),
+  C1: () => (
+    <Dashboard fixture="C1">
+      <Bookings />
+    </Dashboard>
+  ),
 } satisfies Record<string, ComponentType>;
 
 export type FrameId = keyof typeof frames;

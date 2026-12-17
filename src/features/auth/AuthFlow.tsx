@@ -48,7 +48,13 @@ export function AuthFlow({
   function signIn(email: string) {
     if (fixture) return;
     beginSession(email, sessionStorage);
-    router.replace("/bookings");
+    const path = sessionStorage.getItem("creators.return");
+    sessionStorage.removeItem("creators.return");
+    router.replace(
+      path && /^\/(bookings|dashboard)(\/[a-z0-9-]+)*$/.test(path)
+        ? path
+        : "/bookings",
+    );
   }
 
   if (!ready) return <main aria-busy="true" />;

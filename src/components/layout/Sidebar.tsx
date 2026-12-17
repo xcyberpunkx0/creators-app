@@ -2,47 +2,92 @@ import styles from "./sidebar.module.css";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { navigation } from "./navigation";
-export function Sidebar({ current = "bookings" }: { current?: string }) {
+import { useState } from "react";
+export function Sidebar({
+  current = "bookings",
+  onReset,
+  onLogout,
+}: {
+  current?: string;
+  onReset?: () => void;
+  onLogout?: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [drawer, setDrawer] = useState(false);
   return (
-    <aside className={styles.sidebar}>
-      <strong className={styles.wordmark}>
-        <i />
-        Creators.app
-      </strong>
-      <p className={styles.navLabel}>YOUR WEBSITE</p>
-      <Link href="/onboarding/website" className={styles.websiteBox}>
-        <span className={styles.initial}>AK</span>creators.app/aanya
-        <Icon name="sidebar-website-chevron" width={6} height={11} />
-      </Link>
-      {navigation.map(({ title, items }) => (
-        <section key={title}>
-          <p className={styles.navLabel}>{title}</p>
-          {items.map(({ label, slug, icon, width, height }) => (
-            <Link
-              key={slug}
-              href={"/" + slug}
-              aria-current={slug === current ? "page" : undefined}
-              className={styles.navItem}
-            >
-              <span className={styles.navIcon}>
-                <Icon name={"sidebar-" + icon} width={width} height={height} />
-              </span>
-              {label}
-              {label === "Brands & Work" && <small>3</small>}
-            </Link>
-          ))}
-        </section>
-      ))}
-      <Link href="/account" className={styles.accountBox}>
-        <span className={styles.initial}>KD</span>
-        <div>
-          Karina Dang<small>karinadang.design@gmai</small>
-        </div>
-        <span className={styles.accountArrows}>
-          <Icon name="sidebar-account-chevron-up" width={11} height={6} />
-          <Icon name="sidebar-account-chevron-down" width={11} height={6} />
-        </span>
-      </Link>
-    </aside>
+    <>
+      <button
+        className={styles.menu}
+        onClick={() => setDrawer(!drawer)}
+        aria-expanded={drawer}
+      >
+        Menu
+      </button>
+      <aside
+        data-open={drawer}
+        className={styles.sidebar}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            setOpen(false);
+            setDrawer(false);
+          }
+        }}
+      >
+        <strong className={styles.wordmark}>
+          <i />
+          Creators.app
+        </strong>
+        <p className={styles.navLabel}>YOUR WEBSITE</p>
+        <Link href="/onboarding/website" className={styles.websiteBox}>
+          <span className={styles.initial}>AK</span>creators.app/aanya
+          <Icon name="sidebar-website-chevron" width={6} height={11} />
+        </Link>
+        {navigation.map(({ title, items }) => (
+          <section key={title}>
+            <p className={styles.navLabel}>{title}</p>
+            {items.map(({ label, slug, icon, width, height }) => (
+              <Link
+                key={slug}
+                onClick={() => setDrawer(false)}
+                href={"/" + slug}
+                aria-current={slug === current ? "page" : undefined}
+                className={styles.navItem}
+              >
+                <span className={styles.navIcon}>
+                  <Icon
+                    name={"sidebar-" + icon}
+                    width={width}
+                    height={height}
+                  />
+                </span>
+                {label}
+                {label === "Brands & Work" && <small>3</small>}
+              </Link>
+            ))}
+          </section>
+        ))}
+        {open && (
+          <div className={styles.actions}>
+            <button onClick={onLogout}>Log out</button>
+            <button onClick={onReset}>Reset demo data</button>
+          </div>
+        )}
+        <button
+          disabled={!onReset}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className={styles.accountBox}
+        >
+          <span className={styles.initial}>KD</span>
+          <div>
+            Karina Dang<small>karinadang.design@gmai</small>
+          </div>
+          <span className={styles.accountArrows}>
+            <Icon name="sidebar-account-chevron-up" width={11} height={6} />
+            <Icon name="sidebar-account-chevron-down" width={11} height={6} />
+          </span>
+        </button>
+      </aside>
+    </>
   );
 }

@@ -1,5 +1,8 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --color-panel-overlay: rgb(24 23 29 / 22%);
+  --color-drawer-shadow: rgb(0 0 0 / 16%);
+  --color-decline: #d94848;
   --color-charcoal: #000100;
   --color-orange: #ff4d00;
   --color-red: #e9281f;

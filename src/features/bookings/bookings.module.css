@@ -6,14 +6,14 @@
   line-height: normal;
 }
 .nextPerson,
-.bookingHeader button,
+.bookingHeader a,
 .requestDate,
 .overlap,
 .person small,
 .requestPrice small,
 .past,
 .requestCard footer,
-.requestCard footer span,
+.requestCard footer .details,
 .callRow,
 .callRow p,
 .callAction,
@@ -54,7 +54,7 @@
   margin-top: 4px;
   transform: translateY(2px);
 }
-.bookingHeader button,
+.bookingHeader a,
 .requestCard footer button,
 .callAction button {
   border: 1px solid var(--color-line);
@@ -63,7 +63,7 @@
   font-weight: 600;
   color: var(--color-ink);
 }
-.bookingHeader button {
+.bookingHeader a {
   gap: 10px;
   height: 42px;
   width: 255px;
@@ -229,7 +229,7 @@
   margin-top: 14px;
   min-height: 35px;
 }
-.requestCard footer span {
+.requestCard footer .details {
   gap: 10px;
   margin-right: auto;
   font-weight: 500;
@@ -257,7 +257,7 @@
   height: 87px;
 }
 .callRow:first-child {
-  height: 86px;
+  min-height: 86px;
 }
 .callRow + .callRow {
   border-top: 1px solid var(--color-line);
@@ -266,7 +266,7 @@
   gap: 7px;
   margin-top: 3px;
 }
-.callRow > img:nth-child(2) {
+.callRow > :nth-child(2) {
   align-self: flex-start;
   margin-top: 7px;
 }
@@ -408,4 +408,296 @@
   .cardTop {
     flex-wrap: wrap;
   }
+}
+
+.requestCard footer .details {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.requestCard[data-selected="true"] {
+  border: 2px solid var(--color-ink);
+}
+.requestCard footer .accept {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.accept:disabled,
+.panel footer button:disabled {
+  opacity: 0.5;
+}
+.bookingHeader a {
+  margin-left: auto;
+}
+.schedule,
+.panel footer button:last-child {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  height: 40px;
+  border-radius: 10px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.tabs {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  width: 166px;
+  height: 44px;
+  text-align: center;
+  font-weight: 500;
+}
+.tabs span {
+  flex: 1;
+}
+.tabs b {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border-radius: 9px;
+  width: 69px;
+  line-height: 34px;
+  font-weight: 500;
+}
+.tabs + .bookingColumns {
+  margin-top: 20px;
+}
+.tabs + .bookingColumns .listTitle:first-child {
+  margin-top: 0;
+}
+.quote {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-secondary);
+}
+.initial {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--color-soft);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+}
+.panel,
+.modal {
+  max-height: 100dvh;
+  max-width: 100%;
+  padding: 28px;
+  color: var(--color-primary);
+  background: var(--color-surface);
+}
+.panel[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 500px;
+  height: 100dvh;
+  margin-left: auto;
+  box-shadow: -8px 0 32px var(--color-drawer-shadow);
+  border-radius: 16px 0 0 16px;
+}
+.panel::backdrop {
+  background: var(--color-panel-overlay);
+}
+.panel header {
+  display: flex;
+  gap: 14px;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 20px;
+}
+.panel .initial {
+  width: 52px;
+  height: 52px;
+  font-size: 20px;
+}
+.panel h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.panel header p {
+  margin: 4px 0;
+  color: var(--color-secondary);
+  font-size: 13px;
+}
+.close {
+  margin-left: auto;
+  align-self: start;
+  padding: 5px 1px;
+}
+.badges,
+.badges span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.badges span {
+  padding: 4px 10px;
+  background: var(--color-soft);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.badges span:nth-child(2) {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+.panel section {
+  display: grid;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--color-secondary);
+}
+.panel section > div {
+  display: flex;
+  gap: 12px;
+}
+.panel section img {
+  box-sizing: content-box;
+  background: var(--color-soft);
+  padding: 10px;
+  border-radius: 8px;
+}
+.panel section > div:first-child img {
+  padding: 9px;
+}
+.panel section strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 2px;
+}
+.panel section p {
+  color: var(--color-dim);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.panel blockquote {
+  background: var(--color-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  line-height: 21px;
+}
+.panel blockquote strong {
+  display: block;
+  color: var(--color-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.panel footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-line);
+  padding-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+.panel footer button:first-child {
+  border: 1px solid var(--color-decline);
+  color: var(--color-decline);
+  padding: 0 18px;
+  height: 42px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .panel[open],
+  .modal[open] {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 20px 16px;
+  }
+  .bookingHeader a {
+    margin-left: 0;
+  }
+  .bookingColumns,
+  .bookings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .requestCard footer {
+    flex-wrap: wrap;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel[open] {
+    animation: slide 150ms ease-out;
+  }
+  .modal[open],
+  .toast,
+  .popover {
+    animation: fade 150ms ease-out;
+  }
+}
+
+.panel h2 {
+  font-size: 19px;
+  line-height: 25px;
+}
+.panel section p {
+  margin-top: 2.5px;
+}
+.panel footer button:first-child {
+  min-width: 89px;
+}
+.tabs + .bookingColumns .quote {
+  margin-top: 10px;
+}
+.tabs + .bookingColumns .overlap {
+  background: transparent;
+}
+.tabs + .bookingColumns .listTitle:not(:first-child) {
+  margin-top: 20px;
+}
+.tabs + .bookingColumns .dateTile {
+  width: 56px;
+}
+.tabs + .bookingColumns .callRow:first-child {
+  height: 86px;
+}
+.tabs + .bookingColumns .requestCard footer .accept {
+  gap: 10px;
+}
+.panel h2:focus {
+  outline: none;
+}
+
+.tabs + .bookingColumns .callRow h3 {
+  font-size: 14px;
+}
+.tabs + .bookingColumns .callRow p {
+  margin-top: 4px;
+  gap: 9px;
+}
+.tabs + .bookingColumns .person {
+  row-gap: 7px;
+}
+.tabs + .bookingColumns .requestDate {
+  padding-left: 1px;
 }
