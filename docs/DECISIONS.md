@@ -89,3 +89,4 @@
 - C26b adds a 48px matched-day summary and uses Tuesday as the source after Monday is copied to four days. Reset is shortened only in this preview.
 - C27 uses a 560px modal at y=60 with 28px padding, 18px gaps, 36px cells and 6px row gaps. Selecting one date allows a single-day block. The second endpoint can precede the first. Dates and warning times use the chosen timezone. The fixture uses October 12.
 - C40 shows a 92px saving action. Wednesday ends at 2 PM and Thursday has one slot. The mock save waits 650ms and treats offline or storage errors as failures. The draft stays editable after failure.
+- C40b has a centered 41px status toast with 12px gaps. Live feedback clears after four seconds. The preview keeps it visible.

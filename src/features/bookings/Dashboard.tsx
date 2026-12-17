@@ -136,7 +136,7 @@ export function Dashboard({
         className={styles.bookings}
       >
         <Sidebar
-          compact={fixture === "C40"}
+          compact={fixture === "C40" || fixture === "C40b"}
           warm={["C25", "C26", "C26b"].includes(fixture ?? "")}
           current={fixture ? "bookings" : path.split("/")[1]}
           onReset={session ? reset : undefined}

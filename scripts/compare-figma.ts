@@ -105,7 +105,7 @@ async function compare() {
         ((100 * pixels) / (width * height)).toFixed(3) + "%",
       );
     }
-    if (["C25", "C26", "C26b", "C27", "C40", "C5"].includes(id))
+    if (["C25", "C26", "C26b", "C27", "C40", "C40b", "C5"].includes(id))
       await liveAvailability(page, id, out);
   } finally {
     await browser.close();

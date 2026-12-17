@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useBookings } from "../bookings/Dashboard";
 import {
@@ -18,7 +18,9 @@ import s from "./availability.module.css";
 
 export function Availability({ tabs = false }: { tabs?: boolean }) {
   const { saved, fixture, identity, setSaved } = useBookings();
-  const [base] = useState(() => saved ?? initial());
+  const [base] = useState(
+    () => saved ?? (fixture === "C40b" ? revised() : initial()),
+  );
   const [draft, setDraft] = useState<Schedule>(() =>
     fixture === "C40"
       ? revised()
@@ -28,7 +30,14 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
   );
   const [saving, setSaving] = useState(fixture === "C40");
   const busy = useRef(false);
-  const [feedback, notify] = useState<"saved" | "failed">();
+  const [feedback, notify] = useState<"saved" | "failed">(
+    fixture === "C40b" ? "saved" : undefined,
+  );
+  useEffect(() => {
+    if (!feedback || fixture) return;
+    const timer = setTimeout(() => notify(undefined), 4000);
+    return () => clearTimeout(timer);
+  }, [feedback, fixture]);
   async function save() {
     if (busy.current || saving) return false;
     busy.current = true;
@@ -106,7 +115,13 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
         <Weekly week={draft.weekly} change={(weekly) => patch({ weekly })} />
         <Cards draft={draft} patch={patch} />
       </div>
-      <BookingLink />
+      {fixture !== "C40b" && <BookingLink />}
+      {feedback === "saved" && (
+        <div role="status" className={s.success}>
+          <Icon name="decline-toast-checkmark" width={16} height={12} />
+          Availability saved · Your booked calls stay as they are
+        </div>
+      )}
       {feedback === "failed" && (
         <div className={s.error} role="alert">
           Couldn’t save availability. Try again.

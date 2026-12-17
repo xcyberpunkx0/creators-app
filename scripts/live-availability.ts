@@ -27,7 +27,7 @@ export async function liveAvailability(page: Page, id: string, out: string) {
       .fill("Goa shoot");
     await page.getByText(/2 booked calls/).waitFor();
   }
-  if (id === "C40") {
+  if (id === "C40" || id === "C40b") {
     await page
       .getByRole("group", { name: "Wednesday" })
       .getByRole("button", { name: /10:00/ })
@@ -42,6 +42,9 @@ export async function liveAvailability(page: Page, id: string, out: string) {
     await page.getByRole("button", { name: "Remove", exact: true }).click();
     await page.getByRole("button", { name: "Save availability" }).click();
     await page.getByText("Saving…").waitFor({ timeout: 2000 });
+  }
+  if (id === "C40b") {
+    await page.getByRole("status").waitFor();
   }
   await page.mouse.move(0, 0);
   await page.evaluate(async () => {
