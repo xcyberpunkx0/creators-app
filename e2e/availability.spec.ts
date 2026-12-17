@@ -227,3 +227,10 @@ test("390px guards fit their contents and stay centered", async ({ page }) => {
     await page.keyboard.press("Escape");
   }
 });
+
+test("Sunday copy fits a 1440 by 1024 viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1024 });
+  await page.getByRole("button", { name: /Copy Sunday/ }).click();
+  await expect(dialog(page)).toBeInViewport({ ratio: 1 });
+  await expect(button(page, "Cancel")).toBeInViewport({ ratio: 1 });
+});

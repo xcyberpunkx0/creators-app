@@ -545,6 +545,8 @@
 }
 .pop {
   position: absolute;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
   z-index: 2;
   right: 0;
   top: 24px;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { targets, days, label, type Hours } from "./model";
 import s from "./availability.module.css";
 export function CopyHours({
@@ -12,6 +12,28 @@ export function CopyHours({
   close: () => void;
   apply: (selected: number[]) => void;
 }) {
+  const panel = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const pop = panel.current!;
+    const anchor = pop.parentElement!;
+    function position() {
+      pop.style.removeProperty("top");
+      if (getComputedStyle(pop).position !== "absolute") return;
+      const rect = pop.getBoundingClientRect();
+      if (rect.bottom <= innerHeight - 12) return;
+      const above = anchor.getBoundingClientRect().top - rect.height - 8;
+      pop.style.top =
+        (above >= 12
+          ? -rect.height - 8
+          : innerHeight -
+            12 -
+            rect.height -
+            anchor.getBoundingClientRect().top) + "px";
+    }
+    position();
+    window.addEventListener("resize", position);
+    return () => window.removeEventListener("resize", position);
+  }, []);
   const { same, selected } = targets(week, source);
   const [picks, set] = useState(selected);
   const matches = days
@@ -23,7 +45,7 @@ export function CopyHours({
       : matches[0];
   const title = "Copy " + days[source] + "’s hours to";
   return (
-    <div role="dialog" aria-label={title} className={s.pop}>
+    <div ref={panel} role="dialog" aria-label={title} className={s.pop}>
       <h2>{title}</h2>
       <p>
         {week[source].enabled
