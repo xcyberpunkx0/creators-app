@@ -1,6 +1,6 @@
 # Visual QA
 
-Production Chrome, device scale factor 1, at the reference dimensions. Pixelmatch used a 0.1 threshold with the backdrop included. The Phase 2 auth cards, input rows and primary buttons were inspected against the open diffs. Sampled edges were at most 1px apart. The invalid-email card, input and primary button account for that 1px difference.
+Production Chrome, device scale factor 1, at the reference dimensions. Pixelmatch used a 0.1 threshold with the backdrop included. The Phase 2 Part A auth cards, input rows and primary buttons were inspected against the open diffs. Sampled edges were at most 1px apart. The invalid-email card, input and primary button account for that 1px difference.
 
 | Frame           | Figma node           | Route                   | Full diff | Remaining differences                                                                          |
 | --------------- | -------------------- | ----------------------- | --------: | ---------------------------------------------------------------------------------------------- |
@@ -22,6 +22,15 @@ Production Chrome, device scale factor 1, at the reference dimensions. Pixelmatc
 | 3a              | 1-1527               | /states/3a              |    0.222% | Text and provider icon rasterization                                                           |
 | 3b              | 1-1550               | /states/3b              |    0.153% | Summary, password placeholder and eye icon                                                     |
 | C1              | 3-3860               | /states/C1              |    1.648% | Sidebar and card text, small icon alignment, active navigation outline and action button edges |
+| 3f              | 1-1583               | /states/3f              |    0.098% | Labels, avatar outline and field edges                                                         |
+| 3f-filled       | 1-1842               | /states/3f-filled       |    0.100% | Entered text and button label                                                                  |
+| 3f-taken        | 1-2654               | /states/3f-taken        |    0.165% | Warning text, username outline and suggestion labels                                           |
+| 3f-required     | 1-1704               | /states/3f-required     |    0.117% | Photo warning glyph and text                                                                   |
+| 3f-large        | 1-1680               | /states/3f-large        |    0.147% | Photo error text and border                                                                    |
+| 3f-photo        | 1-1888               | /states/3f-photo        |    0.131% | Portrait resampling and Replace Photo label                                                    |
+| 3f-crop         | 1-2506               | /states/3f-crop         |    0.313% | Photo resampling, mask edge and slider icons                                                   |
+| 3f-failed       | 1-1728               | /states/3f-failed       |    0.138% | Underlying card and warning alignment                                                          |
+| 3g              | 1-1909               | /states/3g              |    1.611% | Preview photo shading, small text, scrollbar and font option borders                           |
 
 ## Phase 1 region recheck
 

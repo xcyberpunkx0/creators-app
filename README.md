@@ -1,6 +1,6 @@
 # Creators.app
 
-The demo covers landing, sign-in, and the populated bookings page. New email and mobile accounts reach a temporary profile step. Visit [/states](http://localhost:3000/states) to open the implemented design frames directly.
+The demo covers landing, sign-in, and the populated bookings page. New email and mobile accounts complete a profile, crop a photo, and customize their website before reaching bookings. Returning accounts go straight to bookings after sign-in. Visit [/states](http://localhost:3000/states) to open the implemented design frames directly.
 
 ## Run locally
 
