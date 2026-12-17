@@ -141,6 +141,7 @@ export function Upcoming({
                   <button
                     className={styles.popover}
                     onClick={() => {
+                      trigger.current?.focus();
                       setMenu(undefined);
                       setConfirm(true);
                     }}
@@ -154,7 +155,12 @@ export function Upcoming({
         ))}
       </div>
       {confirm && (
-        <Dialog onClose={() => setConfirm(false)}>
+        <Dialog
+          onClose={() => {
+            setConfirm(false);
+            trigger.current?.focus();
+          }}
+        >
           <h2 id="booking-title">Cancel all upcoming calls?</h2>
           <footer>
             <button onClick={() => setConfirm(false)}>Keep calls</button>

@@ -77,8 +77,12 @@ export function Editor({
         className={s.editor}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
-            if (open) toggle(undefined);
-            else close();
+            if (open) {
+              e.currentTarget
+                .querySelector<HTMLButtonElement>("button[aria-expanded=true]")
+                ?.focus();
+              toggle(undefined);
+            } else close();
           }
         }}
         onBlur={(e) => {

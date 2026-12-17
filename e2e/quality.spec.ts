@@ -180,6 +180,9 @@ test("live pages and dialogs fit and pass accessibility checks", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await click("Menu");
   await audit("drawer", undefined, [360, 390, 768, 1024]);
+  await page.keyboard.press("Tab");
+  await escape();
+  await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
   await page.setViewportSize({ width: 1440, height: 1024 });
   await page.goto("/bookings/availability");
   await audit("availability", "Weekly hours");

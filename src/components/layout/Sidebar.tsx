@@ -2,7 +2,7 @@ import styles from "./sidebar.module.css";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { navigation } from "./navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 export function Sidebar({
   warm = false,
   compact = false,
@@ -16,6 +16,8 @@ export function Sidebar({
   onReset?: () => void;
   onLogout?: () => void;
 }) {
+  const menu = useRef<HTMLButtonElement>(null);
+  const account = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
   return (
@@ -26,7 +28,11 @@ export function Sidebar({
           Creators.app
         </strong>
         <button
+          ref={menu}
           className={styles.menu}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setDrawer(false);
+          }}
           onClick={() => setDrawer(!drawer)}
           aria-expanded={drawer}
         >
@@ -40,8 +46,13 @@ export function Sidebar({
         className={styles.sidebar}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
-            setOpen(false);
-            setDrawer(false);
+            if (open) {
+              setOpen(false);
+              account.current?.focus();
+            } else if (drawer) {
+              setDrawer(false);
+              menu.current?.focus();
+            }
           }
         }}
       >
@@ -94,6 +105,7 @@ export function Sidebar({
           disabled={!onReset}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
+          ref={account}
           className={styles.accountBox}
         >
           <span className={styles.initial}>KD</span>
