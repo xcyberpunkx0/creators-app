@@ -18,21 +18,21 @@ test("add a touching slot, edit it and remove it, reject overlap and reversed ti
   page,
 }) => {
   await button(page, "Add hours for Monday").click();
-  await button(page, "Start time").click();
+  await page.getByRole("button", { name: /^Start time/ }).click();
   await expect(button(page, "5:30 PM In use")).toBeDisabled();
   await button(page, "1:00 PM").click();
   await expect(button(page, "Confirm hours")).toBeDisabled();
-  await button(page, "End time").click();
+  await page.getByRole("button", { name: /^End time/ }).click();
   await button(page, "9:30 AM").click();
   await expect(
     page.getByRole("alert").filter({ hasText: "after start" }),
   ).toBeVisible();
-  await button(page, "End time").click();
+  await page.getByRole("button", { name: /^End time/ }).click();
   await button(page, "3:00 PM").click();
   await button(page, "Confirm hours").click();
   await expect(save(page)).toBeEnabled();
   await button(page, "1:00 – 3:00 PM").click();
-  await button(page, "Start time").click();
+  await page.getByRole("button", { name: /^Start time/ }).click();
   await button(page, "1:30 PM").click();
   await button(page, "Confirm hours").click();
   await button(page, "1:30 – 3:00 PM").click();
@@ -186,7 +186,7 @@ test("390px layout fits the editor, popover and calendar", async ({ page }) => {
   await expect(button(page, "Menu")).toBeVisible();
   await fits();
   await button(page, "Add hours for Monday").click();
-  await button(page, "Start time").click();
+  await page.getByRole("button", { name: /^Start time/ }).click();
   await fits();
   await button(page, "Cancel hours").click();
   await page.getByRole("button", { name: /Copy Monday/ }).click();

@@ -37,9 +37,9 @@ export function Upcoming({
   return (
     <>
       <div className={styles.listTitle}>
-        <strong>
+        <h2>
           {history ? "PAST CALLS" : "UPCOMING"} <b>{calls.length}</b>
-        </strong>
+        </h2>
       </div>
       <div className={styles.callList}>
         {calls.map((call, index) => (

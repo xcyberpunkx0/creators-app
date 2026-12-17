@@ -95,7 +95,7 @@
 .notice p {
   font-size: 12px;
 }
-.notice header h3 {
+.notice header h2 {
   margin: 3px 0 4px;
   font-size: 15px;
   color: var(--color-ink);
@@ -149,7 +149,7 @@
 .notice[data-live="true"] footer a {
   background: var(--color-decline);
 }
-.notice[data-live="true"] header h3 {
+.notice[data-live="true"] header h2 {
   line-height: 20px;
 }
 .notice[data-live="true"] strong::before {

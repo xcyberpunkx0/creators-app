@@ -36,14 +36,14 @@ export function Notification() {
           {live ? (
             <>
               <strong>LIVE NOW</strong>
-              <h3>
+              <h2>
                 {call.name.split(" ")[0]} is waiting — your call has started
-              </h3>
+              </h2>
             </>
           ) : (
             <>
               <strong>STARTS IN {minutesUntil(call.start, now)} MIN</strong>
-              <h3>Your call with {call.name.split(" ")[0]} is coming up</h3>
+              <h2>Your call with {call.name.split(" ")[0]} is coming up</h2>
             </>
           )}
           <p>

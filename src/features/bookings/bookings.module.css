@@ -141,7 +141,7 @@
   margin: 24px 0 12px;
   gap: 8px;
 }
-.listTitle strong {
+.listTitle h2 {
   font-size: 11px;
   letter-spacing: 0.6px;
   font-weight: 600;
@@ -1282,24 +1282,33 @@
 }
 
 /* Live reminders must leave page actions reachable. */
-.bookings:not([data-preview]):has(>main header a, >main select):has(> [data-live]) {
+.bookings:not([data-preview]):has(> main header a, > main select):has(
+    > [data-live]
+  ) {
   grid-template-rows: auto 1fr;
 }
-.bookings:not([data-preview]):has(>main header a, >main select) > [data-live] {
+.bookings:not([data-preview]):has(> main header a, > main select)
+  > [data-live] {
   position: static;
   grid-row: 1;
   grid-column: 2;
   justify-self: end;
   margin: 24px 24px 0;
 }
-.bookings:not([data-preview]):has(>main header a, >main select):has(> [data-live]) > aside:first-of-type {
+.bookings:not([data-preview]):has(> main header a, > main select):has(
+    > [data-live]
+  )
+  > aside:first-of-type {
   grid-row: 1 / span 2;
 }
 @media (max-width: 1279px) {
-  .bookings:not([data-preview]):has(>main header a, >main select):has(> [data-live]) {
+  .bookings:not([data-preview]):has(> main header a, > main select):has(
+      > [data-live]
+    ) {
     grid-template-rows: auto auto 1fr;
   }
-  .bookings:not([data-preview]):has(>main header a, >main select) > [data-live] {
+  .bookings:not([data-preview]):has(> main header a, > main select)
+    > [data-live] {
     grid-column: 1;
     grid-row: 2;
     margin: 16px 16px 0;

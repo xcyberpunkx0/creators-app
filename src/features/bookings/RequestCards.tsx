@@ -41,9 +41,9 @@ export function RequestCards({
   return (
     <>
       <div className={styles.listTitle}>
-        <strong>
+        <h2>
           NEEDS YOUR RESPONSE <b>{requests.length}</b>
-        </strong>
+        </h2>
         <span>Unanswered requests expire after 48h, or 2h before the call</span>
       </div>
       {requests.map((request) => (

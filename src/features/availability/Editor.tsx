@@ -88,7 +88,11 @@ export function Editor({
         {(["start", "end"] as const).map((k) => (
           <div className={s.choice} key={k}>
             <button
-              aria-label={k === "start" ? "Start time" : "End time"}
+              aria-label={
+                (k === "start" ? "Start time" : "End time") +
+                " " +
+                clockLabel(slot[k])
+              }
               aria-expanded={open === k}
               onClick={() => toggle(open === k ? undefined : k)}
             >

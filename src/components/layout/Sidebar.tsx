@@ -34,6 +34,7 @@ export function Sidebar({
         </button>
       </header>
       <aside
+        aria-label="Dashboard navigation"
         data-warm={warm}
         data-open={drawer}
         className={styles.sidebar}
