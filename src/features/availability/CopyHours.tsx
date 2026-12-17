@@ -52,7 +52,7 @@ export function CopyHours({
           ? week[source].slots.map(label).join(", ")
           : "Unavailable"}
       </p>
-      {summary && (
+      {week[source].enabled && summary && (
         <div className={s.matches}>
           {summary} already {matches.length === 1 ? "has" : "have"} these hours
           — nothing to copy there.
@@ -65,7 +65,7 @@ export function CopyHours({
               className={s.check}
               type="checkbox"
               aria-label={days[i]}
-              checked={same[i] || picks.includes(i)}
+              checked={(week[source].enabled && same[i]) || picks.includes(i)}
               disabled={same[i]}
               onChange={(e) =>
                 set(
@@ -77,7 +77,15 @@ export function CopyHours({
             />
             {days[i]}
             <small>
-              {same[i] ? "Same hours" : !d.enabled ? "Turns it on" : ""}
+              {!week[source].enabled
+                ? d.enabled
+                  ? "Turns it off"
+                  : "Unavailable"
+                : same[i]
+                  ? "Same hours"
+                  : !d.enabled
+                    ? "Turns it on"
+                    : ""}
             </small>
           </label>
         ),

@@ -155,6 +155,7 @@ export function targets(week: Hours[], source: number) {
       (!from.enabled ||
         JSON.stringify(sorted(d.slots)) === JSON.stringify(sorted(from.slots))),
   );
+  if (!from.enabled) return { same, selected: [] };
   const candidates = week
     .map((_, i) => i)
     .filter((i) => i !== source && !same[i]);

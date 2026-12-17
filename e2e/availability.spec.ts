@@ -234,3 +234,16 @@ test("Sunday copy fits a 1440 by 1024 viewport", async ({ page }) => {
   await expect(dialog(page)).toBeInViewport({ ratio: 1 });
   await expect(button(page, "Cancel")).toBeInViewport({ ratio: 1 });
 });
+
+test("copying an unavailable day requires explicit choices", async ({
+  page,
+}) => {
+  await page.getByLabel("Saturday", { exact: true }).uncheck();
+  await page.getByRole("button", { name: /Copy Sunday/ }).click();
+  await expect(dialog(page).locator("input:checked")).toHaveCount(0);
+  await expect(dialog(page).getByLabel("Saturday")).toBeDisabled();
+  await expect(dialog(page).getByText("Turns it off")).toHaveCount(5);
+  await dialog(page).getByLabel("Monday").check();
+  await button(page, "Copy to Monday").click();
+  await expect(page.getByLabel("Monday", { exact: true })).not.toBeChecked();
+});
