@@ -1271,3 +1271,12 @@
   border-radius: 50%;
   background: var(--color-decline);
 }
+@media (max-width: 767px) {
+  .stats article > div {
+    min-height: 64px;
+    height: auto;
+  }
+  .bookings {
+    grid-template-rows: auto 1fr;
+  }
+}

@@ -16,13 +16,19 @@ export function Sidebar({
   const [drawer, setDrawer] = useState(false);
   return (
     <>
-      <button
-        className={styles.menu}
-        onClick={() => setDrawer(!drawer)}
-        aria-expanded={drawer}
-      >
-        Menu
-      </button>
+      <header className={styles.mobile}>
+        <strong className={styles.wordmark}>
+          <i />
+          Creators.app
+        </strong>
+        <button
+          className={styles.menu}
+          onClick={() => setDrawer(!drawer)}
+          aria-expanded={drawer}
+        >
+          Menu
+        </button>
+      </header>
       <aside
         data-open={drawer}
         className={styles.sidebar}

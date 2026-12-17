@@ -78,3 +78,4 @@
 - Priya carries a competition count of one. The overlap test introduces a second request only during the test. The approved white camera and green clock keep the exported paths. The 6px live dot uses the specified red.
 - The upcoming list covers a rolling seven days. Cancel all includes later confirmed calls. Ananya and Mamaearth use the existing voice and video durations and prices. The calendar reads every confirmed call.
 - The three past calls use September 27–29 to preserve the October earnings base.
+- The mobile header reuses the wordmark, 16px margins and outlined header button. The stat background grows from a 64px minimum.
