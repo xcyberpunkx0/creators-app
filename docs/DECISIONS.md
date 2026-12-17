@@ -70,3 +70,7 @@
 | C51 shows the home page with Bookings highlighted                                                                | Highlight the current page. Exact version in `/states/C51`                                      |
 | Two toast greens (C40b and C32)                                                                                  | `#2E9260` for both. Exact colour in `/states/C32`                                               |
 | Photo errors use a different red from field errors                                                               | Keep both, as drawn                                                                             |
+
+## Phase 3 approval fixes
+
+- The saved base applies separately to each C1 metric. Acceptance and cancellation affect the relevant call type and total bookings, including the trend. The stream count stays independent. The live comparison opens the existing Aanya demo time link in a fresh browser context.

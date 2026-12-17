@@ -27,7 +27,7 @@ export const schema = z
     version: z.literal(1),
     items: z.array(booking),
     reminders: z.record(z.string(), z.number()),
-    streams: z.number(),
+    base: z.object({ total: z.number(), trend: z.number() }),
     responded: z.boolean(),
   })
   .refine(({ items }) => new Set(items.map((i) => i.id)).size === items.length);
@@ -114,7 +114,7 @@ export function seed(fixture?: string): Store {
     version: 1,
     items,
     reminders: {},
-    streams: 0,
+    base: { total: 1000, trend: 12 },
     responded: fixture === "C32",
   };
 }
@@ -204,4 +204,22 @@ export function range(c: Booking) {
   const a = time(start(c)),
     b = time(end(c));
   return (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + " – " + b;
+}
+
+export function totals(data: Store) {
+  const changes = data.items.map((c) => ({
+    kind: c.kind,
+    delta: c.deadline
+      ? Number(c.status === "confirmed")
+      : c.status === "cancelled"
+        ? -1
+        : 0,
+  }));
+  return ["Streams", "Video", "Voice", "All"].map((kind) => {
+    const delta = changes.reduce(
+      (n, c) => n + (kind === "All" || kind === c.kind ? c.delta : 0),
+      0,
+    );
+    return { total: data.base.total + delta, trend: data.base.trend + delta };
+  });
 }

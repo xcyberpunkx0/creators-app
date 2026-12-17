@@ -8,6 +8,7 @@ import { Summary, Toast } from "./Response";
 import { Decline } from "./Decline";
 import { Details } from "./Details";
 import {
+  totals,
   day,
   start,
   today,
@@ -22,8 +23,7 @@ import { RequestCards } from "./RequestCards";
 import { Upcoming } from "./Upcoming";
 
 export function Bookings({ history = false }: { history?: boolean }) {
-  const { fixture, now, data, update, requests, calls, upcoming } =
-    useBookings();
+  const { fixture, now, data, update, requests, upcoming } = useBookings();
   const [detail, setDetail] = useState<Booking | undefined>(() =>
     fixture === "C23" ? requests[0] : undefined,
   );
@@ -47,12 +47,7 @@ export function Bookings({ history = false }: { history?: boolean }) {
   const remaining = next
     ? durationLabel(Math.max(0, minutesUntil(next.start, now)))
     : "";
-  const values = [
-    data.streams,
-    calls.filter((c) => c.kind === "Video").length,
-    calls.filter((c) => c.kind === "Voice").length,
-    calls.length,
-  ];
+  const values = totals(data);
   return (
     <>
       <main data-frame={fixture} className={styles.bookingMain}>
@@ -105,12 +100,14 @@ export function Bookings({ history = false }: { history?: boolean }) {
                         <Icon name="stats-broadcast" width={19} height={19} />
                         <span>
                           {label}
-                          <strong>{fixture ? "1,000" : values[index]}</strong>
+                          <strong>
+                            {values[index].total.toLocaleString("en-IN")}
+                          </strong>
                         </span>
                       </div>
                       <p>
                         <Icon name="stats-trend-up" width={17} />{" "}
-                        <b>+{fixture ? 12 : values[index]}</b> from last week
+                        <b>+{values[index].trend}</b> from last week
                       </p>
                     </article>
                   ))}

@@ -4,7 +4,9 @@ import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 
 async function compare() {
-  const id = process.argv[2];
+  const target = process.argv[2];
+  const live = target.endsWith("-live");
+  const id = live ? target.slice(0, -5) : target;
   const frames: {
     id: string;
     width: number;
@@ -26,10 +28,18 @@ async function compare() {
       reducedMotion: "reduce",
     });
     const response = await page.goto(
-      (process.env.COMPARE_URL || "http://localhost:3000") + frame.route,
+      (process.env.COMPARE_URL || "http://localhost:3000") +
+        (live ? "/states" : frame.route),
     );
     if (!response?.ok())
       throw new Error("Frame route failed: " + response?.status());
+    if (live) {
+      await page.getByRole("link", { name: "2h 15m before" }).click();
+      await page
+        .getByRole("heading", { name: "Bookings", exact: true })
+        .waitFor();
+      await page.mouse.move(0, 0);
+    }
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, (img) => img.decode()));
@@ -39,7 +49,7 @@ async function compare() {
         .getByRole("button", { name: "Save Photo" })
         .and(page.locator(":enabled"))
         .waitFor();
-    const out = "design/comparisons/" + id;
+    const out = "design/comparisons/" + target;
     await mkdir(out, { recursive: true });
     const actual = PNG.sync.read(
       await page.screenshot({
@@ -87,7 +97,7 @@ async function compare() {
       });
       await writeFile(out + "/" + region + "-diff.png", PNG.sync.write(diff));
       console.log(
-        id,
+        target,
         region,
         pixels,
         ((100 * pixels) / (width * height)).toFixed(3) + "%",
