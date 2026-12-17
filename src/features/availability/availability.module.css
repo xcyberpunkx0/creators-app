@@ -869,3 +869,23 @@
 .main dialog footer button:not(.primary) {
   min-width: 85px;
 }
+
+.head .primary[aria-busy="true"] {
+  min-width: 92px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+.main[data-frame="C40"] .barter {
+  display: none;
+}
+.error {
+  background: var(--color-danger);
+  color: var(--color-surface);
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 16px;
+  border-radius: 12px;
+  z-index: 6;
+}

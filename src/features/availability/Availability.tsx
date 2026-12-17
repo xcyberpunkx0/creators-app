@@ -1,21 +1,52 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useBookings } from "../bookings/Dashboard";
-import { copyHours, initial, dirty, zones, type Schedule } from "./model";
+import {
+  saveSchedule,
+  revised,
+  copyHours,
+  initial,
+  dirty,
+  zones,
+  type Schedule,
+} from "./model";
 import { Weekly } from "./Weekly";
 import { Cards, BookingLink } from "./Cards";
 import s from "./availability.module.css";
 
 export function Availability({ tabs = false }: { tabs?: boolean }) {
-  const { saved, fixture } = useBookings();
+  const { saved, fixture, identity, setSaved } = useBookings();
   const [base] = useState(() => saved ?? initial());
   const [draft, setDraft] = useState<Schedule>(() =>
-    fixture === "C26b"
-      ? { ...base, weekly: copyHours(base.weekly, 0, [1, 2, 3, 4]) }
-      : base,
+    fixture === "C40"
+      ? revised()
+      : fixture === "C26b"
+        ? { ...base, weekly: copyHours(base.weekly, 0, [1, 2, 3, 4]) }
+        : base,
   );
+  const [saving, setSaving] = useState(fixture === "C40");
+  const busy = useRef(false);
+  const [feedback, notify] = useState<"saved" | "failed">();
+  async function save() {
+    if (busy.current || saving) return false;
+    busy.current = true;
+    setSaving(true);
+    notify(undefined);
+    try {
+      const value = await saveSchedule(identity, draft, !!fixture);
+      setSaved(value);
+      notify("saved");
+      return true;
+    } catch {
+      notify("failed");
+      return false;
+    } finally {
+      setSaving(false);
+      busy.current = false;
+    }
+  }
   function patch(changes: Partial<Schedule>) {
     setDraft((old) => ({ ...old, ...changes }));
   }
@@ -35,7 +66,7 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
           <h1>{tabs ? "Availability & pricing" : "Availability"}</h1>
           <p>Set when people can book you, and what your calls cost.</p>
         </div>
-        <label className={s.zone}>
+        <label className={s.zone} inert={saving}>
           <Icon name="timezone-globe" width={12} />
           <select
             aria-label="Timezone"
@@ -50,8 +81,13 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
           </select>
           <Icon name="timezone-chevron-down" width={8} height={5} />
         </label>
-        <button className={s.primary} disabled={!changed}>
-          Save availability
+        <button
+          className={s.primary}
+          onClick={() => void save()}
+          aria-busy={saving}
+          disabled={!changed || saving}
+        >
+          {saving ? "Saving…" : "Save availability"}
         </button>
       </header>
       {tabs && (
@@ -66,11 +102,16 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
           </button>
         </nav>
       )}
-      <div className={s.columns}>
+      <div className={s.columns} inert={saving}>
         <Weekly week={draft.weekly} change={(weekly) => patch({ weekly })} />
         <Cards draft={draft} patch={patch} />
       </div>
       <BookingLink />
+      {feedback === "failed" && (
+        <div className={s.error} role="alert">
+          Couldn’t save availability. Try again.
+        </div>
+      )}
     </main>
   );
 }

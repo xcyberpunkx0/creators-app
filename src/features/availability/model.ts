@@ -176,3 +176,23 @@ export function copyHours(week: Hours[], source: number, selected: number[]) {
       : day,
   );
 }
+
+export function revised() {
+  const sample = initial();
+  sample.weekly[2].slots[0].end = 840;
+  sample.weekly[3].slots.pop();
+  return sample;
+}
+export async function saveSchedule(
+  identity: string,
+  draft: Schedule,
+  preview: boolean,
+) {
+  const result = record.parse({ version: 1, saved: canonical(draft) });
+  await new Promise((resolve) => setTimeout(resolve, 650));
+  if (!preview) {
+    if (!navigator.onLine) throw Error("Offline");
+    localStorage.setItem(key(identity), JSON.stringify(result));
+  }
+  return result.saved;
+}

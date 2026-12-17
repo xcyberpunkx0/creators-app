@@ -27,6 +27,22 @@ export async function liveAvailability(page: Page, id: string, out: string) {
       .fill("Goa shoot");
     await page.getByText(/2 booked calls/).waitFor();
   }
+  if (id === "C40") {
+    await page
+      .getByRole("group", { name: "Wednesday" })
+      .getByRole("button", { name: /10:00/ })
+      .click();
+    await page.getByRole("button", { name: "End time" }).click();
+    await page.getByRole("button", { name: "2:00 PM", exact: true }).click();
+    await page.getByRole("button", { name: "Confirm hours" }).click();
+    await page
+      .getByRole("group", { name: "Thursday" })
+      .getByRole("button", { name: /2:00/ })
+      .click();
+    await page.getByRole("button", { name: "Remove", exact: true }).click();
+    await page.getByRole("button", { name: "Save availability" }).click();
+    await page.getByText("Saving…").waitFor({ timeout: 2000 });
+  }
   await page.mouse.move(0, 0);
   await page.evaluate(async () => {
     await document.fonts.ready;

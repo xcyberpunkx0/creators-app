@@ -5,11 +5,13 @@ import { navigation } from "./navigation";
 import { useState } from "react";
 export function Sidebar({
   warm = false,
+  compact = false,
   current = "bookings",
   onReset,
   onLogout,
 }: {
   warm?: boolean;
+  compact?: boolean;
   current?: string;
   onReset?: () => void;
   onLogout?: () => void;
@@ -57,7 +59,7 @@ export function Sidebar({
             {items
               .filter(
                 (item) =>
-                  !warm ||
+                  !(warm || compact) ||
                   !["dm-automation", "learn-and-earn"].includes(item.slug),
               )
               .map(({ label, slug, icon, width, height }) => (
