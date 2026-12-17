@@ -844,7 +844,7 @@
   padding: 0 18px;
 }
 @media (max-width: 767px) {
-  .main dialog[open] {
+  .main .calendar[open] {
     width: 100%;
     height: 100dvh;
     max-width: 100%;
@@ -962,7 +962,7 @@
 @media (max-width: 767px) {
   .main .guard[open] {
     width: calc(100% - 32px);
-    height: auto;
+    height: fit-content;
     margin: auto;
     border-radius: 18px;
     padding: 24px;

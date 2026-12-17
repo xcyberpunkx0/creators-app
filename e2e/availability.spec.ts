@@ -210,3 +210,20 @@ test("booking link copies the same URL that opens in a new tab", async ({
   await expect(open).toHaveAttribute("href", url);
   await expect(open).toHaveAttribute("target", "_blank");
 });
+
+test("390px guards fit their contents and stay centered", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await sunday(page).check();
+  for (const trigger of [
+    button(page, "Pricing"),
+    page.getByRole("link", { name: "Bookings", exact: true }).last(),
+  ]) {
+    await trigger.click();
+    await expect(dialog(page)).toBeVisible();
+    const box = (await dialog(page).boundingBox())!;
+    expect(box.height).toBeLessThan(320);
+    expect(box.y + box.height / 2).toBeCloseTo(422, 0);
+    expect(box.x + box.width / 2).toBeCloseTo(195, 0);
+    await page.keyboard.press("Escape");
+  }
+});
