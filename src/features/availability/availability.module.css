@@ -331,7 +331,7 @@
 }
 @media (max-width: 767px) {
   .main {
-    padding: 20px 16px 100px;
+    padding: 20px 16px 24px;
   }
   .head {
     flex-wrap: wrap;
@@ -356,8 +356,8 @@
     padding: 16px;
   }
   .pill {
-    right: 50%;
-    transform: translateX(50%);
+    position: static;
+    margin: 24px auto 0;
     width: max-content;
     max-width: calc(100% - 16px);
     gap: 6px;

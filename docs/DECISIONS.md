@@ -102,3 +102,4 @@
 - Only the calendar fills the phone screen. The guard keeps its 16px outside margin, 24px padding and 14px gaps. Copy measures the open panel and uses the space above when needed. Off days require explicit choices.
 - C0 uses the three original SVG radii and token opacities so a fractional stroke survives at device scale 1.
 - The gallery uses a 1200px container, 16px gaps, 16px card corners and Geist. The time shortcuts are navigation links styled as buttons. Chrome encodes the preview routes at 576px wide using WebP.
+- At phone widths the booking link follows the last availability card in normal flow. Live call notices get their own row on pages with header controls. The fixed dashboard notification and desktop previews retain their original coordinates.
