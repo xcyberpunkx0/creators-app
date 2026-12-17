@@ -15,7 +15,7 @@ export function Weekly({
 }) {
   const { fixture } = useBookings();
   const [source, setSource] = useState<number | undefined>(
-    fixture === "C26" ? 0 : undefined,
+    fixture === "C26" ? 0 : fixture === "C26b" ? 1 : undefined,
   );
   const [edit, setEdit] = useState<{ day: number; slot?: number } | undefined>(
     fixture === "C25" ? { day: 0 } : undefined,

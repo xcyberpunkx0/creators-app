@@ -621,3 +621,28 @@
 .pop footer button:last-child {
   padding-inline: 15px;
 }
+
+.main[data-frame="C26b"] .pop {
+  top: 64px;
+}
+.matches {
+  padding: 8px 10px;
+  background: var(--color-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 8px;
+}
+.pop label:has(input:disabled) {
+  color: var(--color-dim);
+  cursor: default;
+}
+.pop input:disabled {
+  background-color: var(--color-warm);
+  border: 1px solid var(--color-time-line);
+  cursor: default;
+  opacity: 0.7;
+}
+.main[data-frame="C26b"] .rules button {
+  font-weight: 400;
+}

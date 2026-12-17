@@ -86,3 +86,4 @@
 - Availability belongs to each identity. Standard rule options surround the three recommended values. The saved timezone is the wall-clock zone for weekly hours. Save validates the complete schedule. Invalid stored records fall back to the starting schedule.
 - C25 uses 92px time controls, a 190px list with 31px rows and a 2px gap. The reference marks the 6 PM endpoint in use. Live slots can touch. The editor defaults to a two-hour block an hour after the last slot. Removing the final block disables its day.
 - C26 uses a 280px popover, 16px inset, 10px gaps and 18px checks. The exported popover sits below Monday. Live opens beside Copy. A disabled source copies its unavailable state.
+- C26b adds a 48px matched-day summary and uses Tuesday as the source after Monday is copied to four days. Reset is shortened only in this preview.

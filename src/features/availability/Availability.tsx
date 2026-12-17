@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useBookings } from "../bookings/Dashboard";
-import { initial, dirty, zones, type Schedule } from "./model";
+import { copyHours, initial, dirty, zones, type Schedule } from "./model";
 import { Weekly } from "./Weekly";
 import { Cards, BookingLink } from "./Cards";
 import s from "./availability.module.css";
@@ -11,7 +11,11 @@ import s from "./availability.module.css";
 export function Availability({ tabs = false }: { tabs?: boolean }) {
   const { saved, fixture } = useBookings();
   const [base] = useState(() => saved ?? initial());
-  const [draft, setDraft] = useState<Schedule>(base);
+  const [draft, setDraft] = useState<Schedule>(() =>
+    fixture === "C26b"
+      ? { ...base, weekly: copyHours(base.weekly, 0, [1, 2, 3, 4]) }
+      : base,
+  );
   function patch(changes: Partial<Schedule>) {
     setDraft((old) => ({ ...old, ...changes }));
   }

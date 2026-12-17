@@ -1,3 +1,4 @@
+import { useBookings } from "../bookings/Dashboard";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { type Schedule, rules, defaults } from "./model";
@@ -13,6 +14,7 @@ export function Cards({
   draft: Schedule;
   patch: (value: Partial<Schedule>) => void;
 }) {
+  const { fixture } = useBookings();
   return (
     <aside className={s.cards}>
       <section>
@@ -66,7 +68,9 @@ export function Cards({
             </select>
           </label>
         ))}
-        <button onClick={() => patch(defaults)}>Reset to recommended</button>
+        <button onClick={() => patch(defaults)}>
+          {fixture === "C26b" ? "Reset" : "Reset to recommended"}
+        </button>
       </section>
       <section className={s.barter}>
         <h2>Barter collaborations</h2>
