@@ -37,7 +37,7 @@
 - C23 uses a 500px panel, 28px inset, 20px gaps, 52px portrait and Geist 19/600 title. Its measured backdrop is 22% ink. Native dialogs handle focus and Escape. The C1 fixture retains the original sample values. The live seed adds Ananya’s competing request at Priya’s time. Upcoming handles use given names where no handle was supplied. Live totals count confirmed bookings including history, with zero streams and no previous-week activity in the seed.
 - Bookings use a single React context and a versioned Zod schema per account. A reset clears that account’s booking data and restarts the clock. Profiles are preserved. The shared assignment placeholder remains accessible from C1 previews. Availability is Phase 4.
 
-- C36 uses a 560px dialog at y=245, 28px padding, 18px gaps, 31px selected reason and 13px Geist labels. The message field receives focus. The optional message and link choice remain local to this mock. No refund or message is sent.
+- C36 uses a 560px dialog at y=245, 28px padding, 18px gaps, 31px selected reason and 13px Geist labels. The message field receives focus. The mock saves the selected reason, optional message and link choice with the declined request. Undo clears them. No refund or message is sent.
 
 - C32 has a 370 × 41 toast at y=951, 13px medium text, 12px gaps and a 1024px sidebar. Summary cards use 16px gaps and 24px totals. Live week totals count through Sunday IST. Earnings count ended calls. Only the latest decline can be undone and the original record keeps its list position.
 

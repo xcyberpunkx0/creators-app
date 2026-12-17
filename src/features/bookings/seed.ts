@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { minutesUntil } from "@/lib/clock";
+import { minutesUntil } from "../../lib/clock";
 const iso = z.iso.datetime({ offset: true });
 const booking = z.object({
   id: z.string().min(1),
@@ -12,6 +12,13 @@ const booking = z.object({
   price: z.number().nonnegative(),
   start: iso,
   deadline: iso.optional(),
+  decline: z
+    .object({
+      reason: z.string(),
+      message: z.string().max(300),
+      sendLink: z.boolean(),
+    })
+    .optional(),
   status: z.enum(["pending", "confirmed", "declined", "cancelled"]),
 });
 export type Booking = z.infer<typeof booking>;
@@ -141,6 +148,7 @@ export function respond(
   id: string,
   status: "confirmed" | "declined",
   now: number,
+  decline?: Booking["decline"],
 ) {
   const c = data.items.find((i) => i.id === id);
   if (
@@ -153,7 +161,7 @@ export function respond(
   return {
     ...data,
     responded: true,
-    items: data.items.map((i) => (i.id === id ? { ...i, status } : i)),
+    items: data.items.map((i) => (i.id === id ? { ...i, status, decline } : i)),
   };
 }
 export function expired(c: Booking, now: number) {

@@ -257,7 +257,7 @@
   height: 87px;
 }
 .callRow:first-child {
-  min-height: 86px;
+  height: 86px;
 }
 .callRow + .callRow {
   border-top: 1px solid var(--color-line);

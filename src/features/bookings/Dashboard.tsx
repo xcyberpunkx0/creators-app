@@ -65,6 +65,7 @@ export function Dashboard({
       }
       return;
     }
+    if (session) return;
     const identity = saved.email ?? saved.phone!;
     const key = "creators.bookings." + identity;
     const timer = setTimeout(() => {
@@ -73,7 +74,7 @@ export function Dashboard({
       setNow(liveClock(saved.startedAt).now());
     }, 0);
     return () => clearTimeout(timer);
-  }, [fixture, router]);
+  }, [fixture, router, path, session]);
   useEffect(() => {
     if (!session) return;
     const clock = liveClock(session.startedAt);
@@ -87,12 +88,16 @@ export function Dashboard({
     if (!session) return;
     beginSession(session.identity, sessionStorage);
     localStorage.removeItem(session.key);
-    location.assign("/bookings");
+    const startedAt = readSession(sessionStorage)!.startedAt;
+    setSession({ ...session, startedAt });
+    update(seed());
+    setNow(liveClock(startedAt).now());
+    router.replace("/bookings");
   }
   function logout() {
     sessionStorage.removeItem("creators.session");
     sessionStorage.removeItem("creators.pendingProfile");
-    location.assign("/auth");
+    router.replace("/auth");
   }
   if (
     !fixture &&
@@ -104,7 +109,11 @@ export function Dashboard({
     <BookingsContext
       value={{ ...lists(data, now), data, update, now, fixture }}
     >
-      <div data-preview={fixture} className={styles.bookings}>
+      <div
+        key={session?.startedAt}
+        data-preview={fixture}
+        className={styles.bookings}
+      >
         <Sidebar
           current={fixture ? "bookings" : path.split("/")[1]}
           onReset={session ? reset : undefined}

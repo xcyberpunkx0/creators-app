@@ -107,7 +107,9 @@ export function RequestCards({
             <button onClick={() => onDecline(request)}>Decline</button>
             <button
               disabled={blocked(data.items, request)}
-              onClick={() => onAccept(request)}
+              onClick={(event) => {
+                if (event.detail < 2) onAccept(request);
+              }}
               className={styles.accept}
             >
               {classic && <Icon name="accept-checkmark" width={11} />}

@@ -40,6 +40,7 @@ export function Dialog({
       className={panel ? styles.panel : styles.modal}
       onCancel={onClose}
       onClick={(e) => {
+        if (e.target !== e.currentTarget || !e.detail) return;
         const r = e.currentTarget.getBoundingClientRect();
         if (
           e.clientX < r.left ||

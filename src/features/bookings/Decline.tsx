@@ -16,10 +16,11 @@ export function Decline({
 }: {
   call: Booking;
   onClose: () => void;
-  confirm: () => void;
+  confirm: (details: NonNullable<Booking["decline"]>) => void;
 }) {
   const [reason, select] = useState(reasons[0]);
   const [message, setMessage] = useState("");
+  const [sendLink, setSendLink] = useState(true);
   const first = call.name.split(" ")[0];
   return (
     <Dialog onClose={onClose}>
@@ -59,7 +60,11 @@ export function Decline({
         </div>
       </label>
       <label className={styles.send}>
-        <input type="checkbox" defaultChecked />
+        <input
+          type="checkbox"
+          checked={sendLink}
+          onChange={(e) => setSendLink(e.target.checked)}
+        />
         <span>
           Send my booking link so {first} can pick another time
           <small>They’ll see your open times for the next 30 days.</small>
@@ -72,7 +77,9 @@ export function Decline({
       </p>
       <footer>
         <button onClick={onClose}>Cancel</button>
-        <button onClick={confirm}>Decline request</button>
+        <button onClick={() => confirm({ reason, message, sendLink })}>
+          Decline request
+        </button>
       </footer>
     </Dialog>
   );

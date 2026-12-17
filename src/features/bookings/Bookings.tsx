@@ -242,7 +242,7 @@ export function Bookings({ history = false }: { history?: boolean }) {
               ...old,
               items: old.items.map((c) =>
                 c.id === undo.id && c.status === "declined"
-                  ? { ...c, status: "pending" }
+                  ? { ...c, status: "pending", decline: undefined }
                   : c,
               ),
             }));
@@ -254,9 +254,9 @@ export function Bookings({ history = false }: { history?: boolean }) {
         <Decline
           call={target}
           onClose={() => setTarget(undefined)}
-          confirm={() => {
+          confirm={(details) => {
             setUndo(target);
-            update((old) => respond(old, target.id, "declined", now));
+            update((old) => respond(old, target.id, "declined", now, details));
             setTarget(undefined);
           }}
         />
