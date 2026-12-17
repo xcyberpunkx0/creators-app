@@ -11,7 +11,11 @@ const inter = localFont({
   weight: "100 900",
   variable: "--inter",
 });
-export const metadata = { title: "Creators.app" };
+export const metadata = {
+  title: { default: "Creators.app", template: "%s · Creators.app" },
+  description:
+    "Create your profile and website, manage booking requests and set your weekly call availability.",
+};
 export default function Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

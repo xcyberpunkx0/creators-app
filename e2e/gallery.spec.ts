@@ -34,3 +34,11 @@ test("gallery lists every preview and reflows without clipping", async ({
   await page.getByRole("link", { name: /Wrong password/ }).click();
   await expect(page).toHaveURL(/states\/3b-error$/);
 });
+test("unknown links show a way home", async ({ page }) => {
+  await page.goto("/missing-page");
+  await expect(
+    page.getByRole("heading", { name: "Page not found" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Go home" }).click();
+  await expect(page.getByText("Sign In", { exact: true })).toBeVisible();
+});

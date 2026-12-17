@@ -6,3 +6,5 @@ export default async function Page({
 }) {
   return <Availability tabs={(await searchParams).setup !== "1"} />;
 }
+
+export const metadata = { title: "Availability" };

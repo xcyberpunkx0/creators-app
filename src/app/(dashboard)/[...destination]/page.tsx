@@ -4,24 +4,20 @@ import Link from "next/link";
 import { navigation } from "@/components/layout/navigation";
 import styles from "@/features/bookings/bookings.module.css";
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ destination: string[] }>;
-}) {
-  const destination = (await params).destination.join("/");
+function titleFor(destination: string) {
   const item = navigation
     .flatMap((group) => group.items)
     .find((item) => item.slug === destination);
-  const title =
-    item?.label ??
-    (destination === "onboarding/website"
-      ? "Your website"
-      : destination === "bookings/availability"
-        ? "Availability"
-        : destination === "account"
-          ? "Account"
-          : undefined);
+  return item?.label ?? (destination === "account" ? "Account" : undefined);
+}
+type Props = { params: Promise<{ destination: string[] }> };
+export async function generateMetadata({ params }: Props) {
+  return {
+    title: titleFor((await params).destination.join("/")) ?? "Page not found",
+  };
+}
+export default async function Page({ params }: Props) {
+  const title = titleFor((await params).destination.join("/"));
   if (!title) notFound();
   return (
     <main className={styles.bookingMain}>

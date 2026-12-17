@@ -6,3 +6,5 @@ export default async function Page({
 }) {
   return <Join id={(await params).id} />;
 }
+
+export const metadata = { title: "Call lobby" };
