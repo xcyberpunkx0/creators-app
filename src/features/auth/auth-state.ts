@@ -18,7 +18,10 @@ export type AuthState =
       invalid?: boolean;
     }
   | { step: "recovery" | "recovery-inbox"; email: string }
-  | { step: "profile"; preview?: "required" | "taken" | "filled" | "empty" };
+  | {
+      step: "profile";
+      preview?: "large" | "required" | "taken" | "filled" | "empty";
+    };
 
 export const emptyEntry: AuthState = { step: "entry", email: "" };
 

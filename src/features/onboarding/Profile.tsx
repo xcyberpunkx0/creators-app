@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./profile.module.css";
+const tooLarge = "This file is too large. Please use a PNG or JPG under 5MB.";
 export function Profile({ preview }: { preview?: string; fixture: boolean }) {
   const populated = Boolean(preview && preview !== "empty");
   const [first, setFirst] = useState(populated ? "Aanya" : "");
@@ -25,7 +26,11 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
       ? [given + "." + family, given + "_" + family[0], "its" + given]
       : [];
   const [error, setError] = useState(
-    preview === "required" ? "A profile photo is required" : "",
+    preview === "large"
+      ? tooLarge
+      : preview === "required"
+        ? "A profile photo is required"
+        : "",
   );
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
@@ -42,6 +47,15 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
       <div className={styles.photo}>
         <input
           hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (!file) return;
+            if (file.size >= 5 * 1024 * 1024) setError(tooLarge);
+            else if (!["image/png", "image/jpeg"].includes(file.type))
+              setError("Please use a PNG or JPG under 5MB.");
+            else setError("");
+          }}
           ref={picker}
           type="file"
           accept="image/png,image/jpeg"
@@ -63,7 +77,14 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
       </div>
       {error && (
         <div className={styles.error} role="alert" id="photo-error">
-          <Icon name="profile-photo-required-warning" width={16} />
+          <Icon
+            name={
+              error === tooLarge
+                ? "profile-file-size-warning"
+                : "profile-photo-required-warning"
+            }
+            width={16}
+          />
           {error}
         </div>
       )}
