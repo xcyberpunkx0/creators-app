@@ -137,6 +137,9 @@ export const frames = {
   "3f-crop": () => (
     <AuthFlow fixture initial={{ step: "profile", preview: "crop" }} />
   ),
+  "3f-failed": () => (
+    <AuthFlow fixture initial={{ step: "profile", preview: "failed" }} />
+  ),
   C1: () => <Bookings fixture />,
 } satisfies Record<string, ComponentType>;
 

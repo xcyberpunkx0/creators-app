@@ -48,17 +48,53 @@ export function Profile({ preview }: { preview?: string; fixture: boolean }) {
   );
   const picker = useRef<HTMLInputElement>(null);
   const filled = first.trim() && last.trim() && username.trim();
+  const [retry, setRetry] = useState(
+    preview === "failed" ? "/assets/images/profile-crop-photo.png" : "",
+  );
+  function savePhoto(jpeg: string) {
+    if (!navigator.onLine) {
+      setRetry(jpeg);
+      return;
+    }
+    setPhoto(jpeg);
+    setRetry("");
+    setSource("");
+    setError("");
+  }
+  if (retry)
+    return (
+      <div data-crop className={styles.failed}>
+        <div className={styles.crop}>
+          <h1>Upload failed</h1>
+          <p>Check your connection and try again.</p>
+          <div role="alert" className={styles.failure}>
+            <span>
+              <Icon name="upload-failed-warning" width={24} />
+            </span>
+            Upload failed
+          </div>
+          <footer>
+            <button
+              type="button"
+              onClick={() => {
+                setRetry("");
+                setSource("");
+              }}
+            >
+              Cancel
+            </button>
+            <Button onClick={() => savePhoto(retry)}>Try Again</Button>
+          </footer>
+        </div>
+      </div>
+    );
   if (source)
     return (
       <div data-crop>
         <Crop
           source={source}
           onCancel={() => setSource("")}
-          onSave={(jpeg) => {
-            setPhoto(jpeg);
-            setSource("");
-            setError("");
-          }}
+          onSave={savePhoto}
         />
       </div>
     );

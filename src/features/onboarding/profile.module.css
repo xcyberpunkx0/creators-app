@@ -202,3 +202,29 @@
 .box img {
   filter: brightness(70%);
 }
+.failure {
+  display: grid;
+  padding-bottom: 6px;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  background: var(--color-summary);
+  border-radius: 12px;
+  aspect-ratio: 1;
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 14px;
+}
+.failure span {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+}
+.failed {
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: 0 12px 40px var(--color-crop-shadow);
+}

@@ -243,3 +243,9 @@
   border-radius: 20px;
   box-shadow: 0 12px 40px var(--color-crop-shadow);
 }
+
+.profile:has([data-crop]) .authCard:has([role="alert"]) {
+  box-shadow:
+    0 50px 0 var(--color-surface),
+    0 54px 16px var(--color-profile-shadow);
+}
