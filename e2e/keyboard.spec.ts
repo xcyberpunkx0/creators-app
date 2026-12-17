@@ -2,6 +2,7 @@ import { test, expect, type Locator, type Page } from "@playwright/test";
 test.use({ reducedMotion: "reduce", viewport: { width: 1440, height: 1024 } });
 async function tabTo(page: Page, target: Locator) {
   await expect(target).toBeVisible();
+  await expect(target).toBeEnabled();
   for (let i = 0; i < 80; i++) {
     if (await target.evaluate((el) => el === document.activeElement)) return;
     await page.keyboard.press("Tab");
@@ -65,8 +66,8 @@ test("keyboard signup through crop, website and first booking setup", async ({
   await tabTo(page, page.locator("#password"));
   await page.keyboard.type("Example@123");
   await enter();
-  await tabTo(page, page.getByRole("button", { name: "Add photo" }));
   const chooser = page.waitForEvent("filechooser");
+  await tabTo(page, page.getByRole("button", { name: "Add photo" }));
   await enter();
   await (await chooser).setFiles("public/assets/images/profile-crop-photo.png");
   await tabTo(page, page.getByLabel("Zoom"));
