@@ -395,3 +395,143 @@
 .note img {
   margin-top: 1px;
 }
+
+.main:is([data-frame="C25"], [data-frame="C26"], [data-frame="C26b"]) {
+  --color-line: var(--color-popover);
+  --color-soft: var(--color-warm-soft);
+}
+.editLine {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.editor {
+  display: flex;
+  align-items: center;
+  background: var(--color-soft);
+  border-radius: 10px;
+  padding: 5px 6px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.editor > button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-popover);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.editor .confirm {
+  background: var(--color-ink);
+  border: none;
+}
+.confirm:disabled {
+  opacity: 0.45;
+}
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.choice + .choice:before {
+  content: "–";
+  width: 8px;
+}
+.choice > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--color-popover);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  width: 92px;
+  padding: 0 10px;
+  height: 32px;
+  font-weight: 500;
+}
+.choice > button[aria-expanded="true"] {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 0.5px var(--color-ink);
+}
+.times {
+  position: absolute;
+  left: 0;
+  top: 38px;
+  width: 190px;
+  z-index: 2;
+  border-radius: 10px;
+  border: 1px solid var(--color-popover);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  padding: 6px 6px 10px;
+}
+.main[data-frame="C25"] .times {
+  top: 78px;
+}
+.times > div {
+  max-height: 198px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.times button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 31px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  padding: 0 10px;
+  color: var(--color-ink);
+}
+.times button[aria-pressed="true"] {
+  background: var(--color-soft);
+  font-weight: 600;
+}
+.times button img {
+  filter: brightness(0);
+}
+.times button:disabled {
+  color: var(--color-muted);
+}
+.times p {
+  font-size: 11px;
+  border-top: 1px solid var(--color-popover);
+  padding-top: 2px;
+  color: var(--color-dim);
+}
+.times small {
+  font-size: 10px;
+}
+.main button:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+@media (max-width: 767px) {
+  .choice + .choice .times {
+    left: auto;
+    right: 0;
+  }
+  .editor {
+    padding: 4px;
+    gap: 4px;
+  }
+  .choice > button {
+    width: 82px;
+    padding: 0 6px;
+  }
+  .choice + .choice {
+    gap: 4px;
+  }
+}
+
+.main[data-frame="C25"] .week > p {
+  margin-bottom: 17px;
+}
+.main:is([data-frame="C25"], [data-frame="C26"], [data-frame="C26b"]) .barter {
+  display: none;
+}

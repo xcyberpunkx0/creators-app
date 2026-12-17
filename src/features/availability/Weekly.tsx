@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { Editor } from "./Editor";
+import { useBookings } from "../bookings/Dashboard";
 import { Icon } from "@/components/ui/Icon";
 import { days, label, type Hours } from "./model";
 import s from "./availability.module.css";
@@ -8,6 +11,10 @@ export function Weekly({
   week: Hours[];
   change: (week: Hours[]) => void;
 }) {
+  const { fixture } = useBookings();
+  const [edit, setEdit] = useState<{ day: number; slot?: number } | undefined>(
+    fixture === "C25" ? { day: 0 } : undefined,
+  );
   function update(i: number, day: Hours) {
     change(week.map((d, index) => (index === i ? day : d)));
   }
@@ -26,24 +33,51 @@ export function Weekly({
               className={s.check}
               type="checkbox"
               checked={day.enabled}
-              onChange={() => update(i, { ...day, enabled: !day.enabled })}
+              onChange={() => {
+                setEdit(undefined);
+                update(i, { ...day, enabled: !day.enabled });
+              }}
             />
             {days[i]}
           </label>
           <div className={s.slots}>
             {day.enabled ? (
               <>
-                {day.slots.map((slot) => (
-                  <button className={s.slot} key={slot.start}>
+                {day.slots.map((slot, index) => (
+                  <button
+                    onClick={() => setEdit({ day: i, slot: index })}
+                    className={s.slot}
+                    key={slot.start}
+                  >
                     {label(slot)}
                   </button>
                 ))}
-                <button
-                  className={s.plus}
-                  aria-label={"Add hours for " + days[i]}
-                >
-                  <Icon name="availability-add-hours" width={8} />
-                </button>
+                {edit?.day === i ? (
+                  <Editor
+                    key={edit.slot ?? "new"}
+                    fixture={fixture === "C25"}
+                    slots={day.slots}
+                    index={edit.slot}
+                    close={() => setEdit(undefined)}
+                    save={(slots) => {
+                      update(
+                        i,
+                        slots.length
+                          ? { enabled: true, slots }
+                          : { ...day, enabled: false },
+                      );
+                      setEdit(undefined);
+                    }}
+                  />
+                ) : (
+                  <button
+                    onClick={() => setEdit({ day: i })}
+                    className={s.plus}
+                    aria-label={"Add hours for " + days[i]}
+                  >
+                    <Icon name="availability-add-hours" width={8} />
+                  </button>
+                )}
               </>
             ) : (
               "Unavailable"

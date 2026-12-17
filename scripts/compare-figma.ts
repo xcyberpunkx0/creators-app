@@ -45,6 +45,7 @@ async function compare() {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, (img) => img.decode()));
     });
+    if (id === "C25") await page.locator('[data-ready="true"]').waitFor();
     if (id === "3f-crop")
       await page
         .getByRole("button", { name: "Save Photo" })
@@ -104,7 +105,7 @@ async function compare() {
         ((100 * pixels) / (width * height)).toFixed(3) + "%",
       );
     }
-    if (["C5"].includes(id)) await liveAvailability(page, id, out);
+    if (["C25", "C5"].includes(id)) await liveAvailability(page, id, out);
   } finally {
     await browser.close();
   }

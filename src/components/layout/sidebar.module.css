@@ -161,3 +161,16 @@
     z-index: 4;
   }
 }
+
+.sidebar[data-warm="true"] {
+  background: var(--color-surface);
+}
+.sidebar[data-warm="true"] :is(.websiteBox, .accountBox) {
+  background: var(--color-social);
+  border-color: var(--color-popover);
+}
+.sidebar[data-warm="true"] .navItem[aria-current] {
+  height: 42px;
+  background: var(--color-warm);
+  border: none;
+}

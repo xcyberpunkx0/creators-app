@@ -5,6 +5,10 @@ export async function liveAvailability(page: Page, id: string, out: string) {
   await page.getByRole("link", { name: "2h 15m before" }).click();
   await page.getByRole("link", { name: /Manage availability/ }).click();
   await page.getByRole("heading", { name: "Weekly hours" }).waitFor();
+  if (id === "C25") {
+    await page.getByRole("button", { name: "Add hours for Monday" }).click();
+    await page.getByRole("button", { name: "Start time" }).click();
+  }
   await page.mouse.move(0, 0);
   await page.evaluate(async () => {
     await document.fonts.ready;

@@ -190,6 +190,11 @@ export const frames = {
       <Availability />
     </Dashboard>
   ),
+  C25: () => (
+    <Dashboard fixture="C25">
+      <Availability />
+    </Dashboard>
+  ),
   C1: () => (
     <Dashboard fixture="C1">
       <Bookings />

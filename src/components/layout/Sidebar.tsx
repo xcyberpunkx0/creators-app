@@ -4,10 +4,12 @@ import Link from "next/link";
 import { navigation } from "./navigation";
 import { useState } from "react";
 export function Sidebar({
+  warm = false,
   current = "bookings",
   onReset,
   onLogout,
 }: {
+  warm?: boolean;
   current?: string;
   onReset?: () => void;
   onLogout?: () => void;
@@ -30,6 +32,7 @@ export function Sidebar({
         </button>
       </header>
       <aside
+        data-warm={warm}
         data-open={drawer}
         className={styles.sidebar}
         onKeyDown={(e) => {
@@ -51,25 +54,31 @@ export function Sidebar({
         {navigation.map(({ title, items }) => (
           <section key={title}>
             <p className={styles.navLabel}>{title}</p>
-            {items.map(({ label, slug, icon, width, height }) => (
-              <Link
-                key={slug}
-                onClick={() => setDrawer(false)}
-                href={"/" + slug}
-                aria-current={slug === current ? "page" : undefined}
-                className={styles.navItem}
-              >
-                <span className={styles.navIcon}>
-                  <Icon
-                    name={"sidebar-" + icon}
-                    width={width}
-                    height={height}
-                  />
-                </span>
-                {label}
-                {label === "Brands & Work" && <small>3</small>}
-              </Link>
-            ))}
+            {items
+              .filter(
+                (item) =>
+                  !warm ||
+                  !["dm-automation", "learn-and-earn"].includes(item.slug),
+              )
+              .map(({ label, slug, icon, width, height }) => (
+                <Link
+                  key={slug}
+                  onClick={() => setDrawer(false)}
+                  href={"/" + slug}
+                  aria-current={slug === current ? "page" : undefined}
+                  className={styles.navItem}
+                >
+                  <span className={styles.navIcon}>
+                    <Icon
+                      name={"sidebar-" + icon}
+                      width={width}
+                      height={height}
+                    />
+                  </span>
+                  {label}
+                  {label === "Brands & Work" && <small>3</small>}
+                </Link>
+              ))}
           </section>
         ))}
         {open && (
