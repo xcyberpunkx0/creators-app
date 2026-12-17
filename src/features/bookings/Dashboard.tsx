@@ -47,7 +47,7 @@ export function Dashboard({
         ? 125
         : fixture === "C48"
           ? 127
-          : fixture === "C50"
+          : fixture === "C50" || fixture === "C51b"
             ? 137
             : 0) *
         60000,
@@ -111,7 +111,9 @@ export function Dashboard({
           onLogout={session ? logout : undefined}
         />
         {children}
-        {(!fixture || fixture === "C51") && <Notification />}
+        {(!fixture || fixture === "C51" || fixture === "C51b") && (
+          <Notification />
+        )}
       </div>
     </BookingsContext>
   );

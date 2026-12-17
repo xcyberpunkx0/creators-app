@@ -136,3 +136,14 @@
     max-width: calc(100% - 32px);
   }
 }
+
+.notice[data-live="true"] strong {
+  padding-left: 14px;
+  color: var(--color-live-text);
+}
+.notice[data-live="true"] footer a {
+  background: var(--color-decline);
+}
+.notice[data-live="true"] header h3 {
+  line-height: 20px;
+}

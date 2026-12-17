@@ -48,3 +48,5 @@
 - C50 uses the same 33px action height with a 107px red row button and 12px Live label. The separate live dot and white camera were unavailable. Elapsed minutes round down. Ended calls stay confirmed and appear only in history.
 
 - C51 uses 360px width, 24px top/right offsets, 16px padding, 40px initial, Geist 11/600 status and 15/600 heading. The dashboard shows four 110px placeholders and two 380px panels. Notifications reuse the exported close glyph. No white camera is available for Open lobby. A positive reminder value is the wake-up time, and −1 dismisses that stage.
+
+- C51b uses the same width and gaps, adding one 20px line for the live heading. The dot and white camera are unavailable here too. Notifications pick the earliest qualifying start time, so a live call takes precedence over a future one.

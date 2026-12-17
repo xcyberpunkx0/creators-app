@@ -10,11 +10,12 @@ export function Notification() {
     const phase = stage(c, now);
     const until = data.reminders[c.id + "." + phase];
     return (
-      phase === "joinable" &&
+      (phase === "joinable" || phase === "live") &&
       (until === undefined || (until >= 0 && until <= now))
     );
   });
   if (!call) return null;
+  const live = stage(call, now) === "live";
   const key = call.id + "." + stage(call, now);
   function hide(until: number) {
     update((old) => ({
@@ -24,6 +25,7 @@ export function Notification() {
   }
   return (
     <aside
+      data-live={live}
       className={styles.notice}
       aria-label="Call notification"
       aria-live="polite"
@@ -31,19 +33,39 @@ export function Notification() {
       <header>
         <b>{call.name[0]}</b>
         <div>
-          <strong>STARTS IN {minutesUntil(call.start, now)} MIN</strong>
-          <h3>Your call with {call.name.split(" ")[0]} is coming up</h3>
+          {live ? (
+            <>
+              <strong>LIVE NOW</strong>
+              <h3>
+                {call.name.split(" ")[0]} is waiting — your call has started
+              </h3>
+            </>
+          ) : (
+            <>
+              <strong>STARTS IN {minutesUntil(call.start, now)} MIN</strong>
+              <h3>Your call with {call.name.split(" ")[0]} is coming up</h3>
+            </>
+          )}
           <p>
             {call.name} · {call.kind} · {call.minutes} min
           </p>
         </div>
-        <button aria-label="Dismiss" onClick={() => hide(-1)}>
+        <button
+          aria-label={live ? "Close" : "Dismiss"}
+          onClick={() => hide(-1)}
+        >
           <Icon name="request-panel-close" width={10} />
         </button>
       </header>
       <footer>
-        <button onClick={() => hide(now + 300000)}>Remind me in 5 min</button>
-        <Link href={"/bookings/join/" + call.id}>Open lobby</Link>
+        {live ? (
+          <button onClick={() => hide(-1)}>Dismiss</button>
+        ) : (
+          <button onClick={() => hide(now + 300000)}>Remind me in 5 min</button>
+        )}
+        <Link href={"/bookings/join/" + call.id}>
+          {live ? "Join now" : "Open lobby"}
+        </Link>
       </footer>
     </aside>
   );
