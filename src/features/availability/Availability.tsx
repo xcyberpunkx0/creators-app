@@ -15,7 +15,8 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
   function patch(changes: Partial<Schedule>) {
     setDraft((old) => ({ ...old, ...changes }));
   }
-  const changed = fixture === "C25" || dirty(saved ?? base, draft);
+  const changed =
+    fixture === "C25" || fixture === "C26" || dirty(saved ?? base, draft);
   return (
     <main className={s.main} data-frame={fixture}>
       <Link className={s.back} href="/bookings">

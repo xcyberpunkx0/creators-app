@@ -85,3 +85,4 @@
 - C5 has 716px and 360px columns with a 24px gap. Geist 24/600 title, 16/600 weekly heading, 14/600 days, 13/500 hours, 58px rows and 33px slots. The booking pill opens the displayed HTTPS address. Live barter text wraps and the C5 fixture preserves the reference crop.
 - Availability belongs to each identity. Standard rule options surround the three recommended values. The saved timezone is the wall-clock zone for weekly hours. Save validates the complete schedule. Invalid stored records fall back to the starting schedule.
 - C25 uses 92px time controls, a 190px list with 31px rows and a 2px gap. The reference marks the 6 PM endpoint in use. Live slots can touch. The editor defaults to a two-hour block an hour after the last slot. Removing the final block disables its day.
+- C26 uses a 280px popover, 16px inset, 10px gaps and 18px checks. The exported popover sits below Monday. Live opens beside Copy. A disabled source copies its unavailable state.

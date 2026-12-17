@@ -132,7 +132,7 @@
     url(/assets/icons/availability-checkbox-checkmark.svg) center no-repeat;
   border: none;
 }
-.day label:has(:not(:checked)),
+.day > label:has(:not(:checked)),
 .slots,
 .copy {
   color: var(--color-dim);
@@ -534,4 +534,90 @@
 }
 .main:is([data-frame="C25"], [data-frame="C26"], [data-frame="C26b"]) .barter {
   display: none;
+}
+
+.anchor {
+  position: relative;
+}
+.copy[aria-expanded="true"] {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.pop {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 24px;
+  width: 280px;
+  border-radius: 12px;
+  border: 1px solid var(--color-popover);
+  background: var(--color-surface);
+  padding: 16px;
+  box-shadow: 0 8px 24px var(--color-drawer-shadow);
+  display: grid;
+  gap: 10px;
+}
+.main[data-frame="C26"] .pop {
+  top: 64px;
+}
+.pop h2 {
+  font-size: 14px;
+  line-height: 18px;
+}
+.pop p {
+  font-size: 12px;
+}
+.pop label {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-primary);
+  height: 26px;
+  gap: 10px;
+}
+.pop .check {
+  width: 18px;
+  height: 18px;
+}
+.pop small {
+  font-size: 11px;
+  color: var(--color-dim);
+  margin-left: auto;
+}
+.pop > small {
+  margin-left: 0;
+}
+.pop footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.pop footer button {
+  border-radius: 10px;
+  height: 35px;
+  border: 1px solid var(--color-popover);
+  padding: 0 14px;
+  font-weight: 600;
+}
+.pop footer button:last-child {
+  color: var(--color-surface);
+  background: var(--color-ink);
+  border: none;
+  height: 33px;
+}
+.pop footer button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 767px) {
+  .pop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 80dvh;
+    overflow: auto;
+    z-index: 5;
+  }
+}
+.pop footer button:last-child {
+  padding-inline: 15px;
 }

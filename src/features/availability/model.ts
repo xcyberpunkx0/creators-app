@@ -146,3 +146,33 @@ export function label({ start, end }: Slot) {
     b = clockLabel(end);
   return (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + " – " + b;
 }
+
+export function targets(week: Hours[], source: number) {
+  const from = week[source];
+  const same = week.map(
+    (d) =>
+      d.enabled === from.enabled &&
+      (!from.enabled ||
+        JSON.stringify(sorted(d.slots)) === JSON.stringify(sorted(from.slots))),
+  );
+  const candidates = week
+    .map((_, i) => i)
+    .filter((i) => i !== source && !same[i]);
+  const weekdays = candidates.filter((i) => i < 5);
+  return {
+    same,
+    selected: weekdays.length
+      ? weekdays
+      : candidates.filter((i) => week[i].enabled),
+  };
+}
+export function copyHours(week: Hours[], source: number, selected: number[]) {
+  return week.map((day, i) =>
+    selected.includes(i)
+      ? {
+          enabled: week[source].enabled,
+          slots: week[source].slots.map((slot) => ({ ...slot })),
+        }
+      : day,
+  );
+}

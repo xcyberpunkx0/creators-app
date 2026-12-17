@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { CopyHours } from "./CopyHours";
+import { copyHours } from "./model";
 import { Editor } from "./Editor";
 import { useBookings } from "../bookings/Dashboard";
 import { Icon } from "@/components/ui/Icon";
@@ -12,6 +14,9 @@ export function Weekly({
   change: (week: Hours[]) => void;
 }) {
   const { fixture } = useBookings();
+  const [source, setSource] = useState<number | undefined>(
+    fixture === "C26" ? 0 : undefined,
+  );
   const [edit, setEdit] = useState<{ day: number; slot?: number } | undefined>(
     fixture === "C25" ? { day: 0 } : undefined,
   );
@@ -83,12 +88,42 @@ export function Weekly({
               "Unavailable"
             )}
           </div>
-          <button
-            className={s.copy}
-            aria-label={"Copy " + days[i] + "’s hours"}
+          <div
+            className={s.anchor}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setSource(undefined);
+                e.currentTarget.querySelector("button")?.focus();
+              }
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget))
+                setSource(undefined);
+            }}
           >
-            Copy
-          </button>
+            <button
+              aria-expanded={source === i}
+              onClick={() => {
+                setEdit(undefined);
+                setSource(source === i ? undefined : i);
+              }}
+              className={s.copy}
+              aria-label={"Copy " + days[i] + "’s hours"}
+            >
+              Copy
+            </button>
+            {source === i && (
+              <CopyHours
+                source={i}
+                week={week}
+                close={() => setSource(undefined)}
+                apply={(selected) => {
+                  change(copyHours(week, i, selected));
+                  setSource(undefined);
+                }}
+              />
+            )}
+          </div>
         </div>
       ))}
       <div className={s.note}>
