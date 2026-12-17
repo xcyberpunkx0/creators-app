@@ -98,7 +98,7 @@
   font-weight: 600;
 }
 .week > p {
-  margin: 4px 0 16px;
+  margin: 5px 0 16px;
   line-height: 18px;
 }
 .day {
@@ -308,22 +308,6 @@
   gap: 10px;
   padding: 0 16px;
 }
-.tabs {
-  gap: 24px;
-  border-bottom: 1px solid var(--color-line);
-  margin-bottom: 24px;
-  font-size: 14px;
-  font-weight: 500;
-}
-.tabs button {
-  padding-bottom: 12px;
-}
-.tabs [aria-pressed="true"] {
-  border-bottom: 2px solid var(--color-ink);
-}
-.day:has(+ .note) {
-  min-height: 46px;
-}
 @media (max-width: 1279px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
@@ -371,9 +355,6 @@
   }
 }
 
-.week > p {
-  margin-top: 5px;
-}
 .day:has(+ .note) {
   min-height: 47px;
 }
@@ -559,7 +540,7 @@
   display: grid;
   gap: 10px;
 }
-.main[data-frame="C26"] .pop {
+.main:is([data-frame="C26"], [data-frame="C26b"]) .pop {
   top: 64px;
 }
 .pop h2 {
@@ -624,9 +605,6 @@
   padding-inline: 15px;
 }
 
-.main[data-frame="C26b"] .pop {
-  top: 64px;
-}
 .matches {
   padding: 8px 10px;
   background: var(--color-soft);
@@ -657,6 +635,8 @@
   display: none;
 }
 .tabs {
+  margin-bottom: 24px;
+  font-size: 14px;
   border: 1px solid var(--color-line);
   border-radius: 12px;
   gap: 4px;
