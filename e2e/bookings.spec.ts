@@ -166,9 +166,9 @@ test("clock drives dashboard reminder, snooze, live notification and history", a
   await page.getByText("Back to Bookings").click();
   await expect(page.getByText("UPCOMING 2")).toBeVisible();
   await page.getByText("Past calls", { exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Kabir Singh" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kabir Singh" })).toHaveCount(
+    2,
+  );
 });
 test("demo links and reminders follow dashboard navigation", async ({
   page,

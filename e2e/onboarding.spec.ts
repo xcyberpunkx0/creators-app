@@ -78,6 +78,28 @@ for (const phone of [false, true])
         })
         .click();
       await expect(page).toHaveURL(/\/bookings$/);
+      await expect(page.getByText("Set up bookings")).toBeVisible();
+      if (!phone) {
+        await page.getByText("Set hours & prices").click();
+        await expect(
+          page.getByRole("heading", { name: "Availability", exact: true }),
+        ).toBeVisible();
+        await expect(page.getByRole("button", { name: "Pricing" })).toHaveCount(
+          0,
+        );
+        await page.getByRole("checkbox", { name: "Sunday" }).check();
+        await page.getByText("Save availability").click();
+        await expect(page.getByRole("status")).toContainText(
+          "Availability saved",
+        );
+        await page
+          .getByRole("main")
+          .getByRole("link", { name: "Bookings" })
+          .click();
+        await expect(page.getByText("UPCOMING 3")).toBeVisible();
+        await page.reload();
+        await expect(page.getByText("UPCOMING 3")).toBeVisible();
+      }
       await page.getByRole("link", { name: /creators.app\/aanya/ }).click();
       await expect(
         page.getByRole("button", { name: "Urbanist" }),
