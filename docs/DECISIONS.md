@@ -91,3 +91,4 @@
 - C40 shows a 92px saving action. Wednesday ends at 2 PM and Thursday has one slot. The mock save waits 650ms and treats offline or storage errors as failures. The draft stays editable after failure.
 - C40b has a centered 41px status toast with 12px gaps. Live feedback clears after four seconds. The preview keeps it visible.
 - C41 is a 440px dialog with 24px padding, 14px gaps and Geist 18/600 heading. The guard adds a temporary entry while dirty unless doing so would erase a Forward destination. It restores the current location before prompting and removes the temporary entry when clean. Browser unload uses the native warning.
+- C42 reuses the 440px guard with the tab-specific copy. Pricing has no supplied design. It uses the weekly card to show the demo video and voice rates, without introducing price editing.

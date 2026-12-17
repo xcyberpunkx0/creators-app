@@ -51,6 +51,11 @@ export async function liveAvailability(page: Page, id: string, out: string) {
     await page.getByRole("link", { name: "Home", exact: true }).click();
     await page.getByRole("dialog").waitFor();
   }
+  if (id === "C42") {
+    await page.getByRole("checkbox", { name: "Sunday" }).click();
+    await page.getByRole("button", { name: "Pricing" }).click();
+    await page.getByRole("dialog").waitFor();
+  }
   await page.mouse.move(0, 0);
   await page.evaluate(async () => {
     await document.fonts.ready;

@@ -1,5 +1,6 @@
 "use client";
-import { useNavigationGuard } from "@/lib/navigation-guard";
+import { money } from "../bookings/seed";
+import { requestExit, useNavigationGuard } from "@/lib/navigation-guard";
 import { Leave } from "./Leave";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -19,7 +20,8 @@ import { Cards, BookingLink } from "./Cards";
 import s from "./availability.module.css";
 
 export function Availability({ tabs = false }: { tabs?: boolean }) {
-  const { saved, fixture, identity, setSaved } = useBookings();
+  const [pricing, setPricing] = useState(false);
+  const { saved, fixture, identity, setSaved, data } = useBookings();
   const [base] = useState(
     () => saved ?? (fixture === "C40b" ? revised() : initial()),
   );
@@ -62,6 +64,7 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
     setDraft((old) => ({ ...old, ...changes }));
   }
   const changed =
+    fixture === "C42" ||
     fixture === "C41" ||
     fixture === "C27" ||
     fixture === "C25" ||
@@ -69,7 +72,11 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
     dirty(saved ?? base, draft);
   const { pending, stay, proceed } = useNavigationGuard(
     !fixture && changed,
-    fixture === "C41" ? { run: () => {} } : undefined,
+    fixture === "C42"
+      ? { run: () => setPricing(true), tab: true }
+      : fixture === "C41"
+        ? { run: () => {} }
+        : undefined,
   );
   async function leave(persist: boolean) {
     if (saving) return;
@@ -117,22 +124,43 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
       </header>
       {tabs && (
         <nav className={s.tabs}>
-          <button aria-pressed>
+          <button aria-pressed={!pricing} onClick={() => setPricing(false)}>
             <Icon name="availability-calendar-white" width={14} />
             Availability
           </button>
-          <button>
+          <button
+            aria-pressed={pricing}
+            onClick={() => requestExit(() => setPricing(true), true)}
+          >
             <Icon name="pricing-circle-dollar" width={14} />
             Pricing
           </button>
         </nav>
       )}
-      <div className={s.columns} inert={saving}>
-        <Weekly week={draft.weekly} change={(weekly) => patch({ weekly })} />
-        <Cards draft={draft} patch={patch} />
-      </div>
+      {pricing ? (
+        <section className={s.week}>
+          <h2>Pricing</h2>
+          {["Video", "Voice"].map((kind) => {
+            const example = data.items.find((item) => item.kind === kind);
+            return (
+              example && (
+                <p key={kind}>
+                  {kind} · {example.minutes} min · {money(example.price)}
+                </p>
+              )
+            );
+          })}
+        </section>
+      ) : (
+        <div className={s.columns} inert={saving}>
+          <Weekly week={draft.weekly} change={(weekly) => patch({ weekly })} />
+          <Cards draft={draft} patch={patch} />
+        </div>
+      )}
       {fixture !== "C40b" && <BookingLink />}
-      {pending && <Leave stay={stay} saving={saving} leave={leave} />}
+      {pending && (
+        <Leave tab={pending.tab} stay={stay} saving={saving} leave={leave} />
+      )}
       {feedback === "saved" && (
         <div role="status" className={s.success}>
           <Icon name="decline-toast-checkmark" width={16} height={12} />

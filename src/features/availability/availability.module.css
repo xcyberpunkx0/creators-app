@@ -975,3 +975,11 @@
     padding: 0 8px;
   }
 }
+
+.main[data-frame="C42"] .barter {
+  display: none;
+}
+.tabs button:first-child[aria-pressed="false"] img,
+.tabs button:last-child[aria-pressed="true"] img {
+  filter: invert(1);
+}

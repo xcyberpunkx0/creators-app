@@ -1,10 +1,12 @@
 import { Dialog } from "./Dialog";
 import s from "./availability.module.css";
 export function Leave({
+  tab,
   stay,
   leave,
   saving,
 }: {
+  tab?: boolean;
   stay: () => void;
   leave: (save: boolean) => void;
   saving: boolean;
@@ -15,8 +17,10 @@ export function Leave({
         Save changes to availability?
       </h2>
       <p>
-        You changed your weekly hours. If you leave now, these changes won’t be
-        saved.
+        You changed your weekly hours.{" "}
+        {tab
+          ? "Save them before you switch to Pricing, or they’ll be lost."
+          : "If you leave now, these changes won’t be saved."}
       </p>
       <footer>
         <button disabled={saving} onClick={() => leave(false)}>
@@ -27,11 +31,11 @@ export function Leave({
           className={s.primary}
           onClick={() => leave(true)}
         >
-          {saving ? "Saving…" : "Save and leave"}
+          {saving ? "Saving…" : tab ? "Save availability" : "Save and leave"}
         </button>
       </footer>
       <button disabled={saving} onClick={stay}>
-        Keep editing
+        {tab ? "Stay on Availability" : "Keep editing"}
       </button>
     </Dialog>
   );
