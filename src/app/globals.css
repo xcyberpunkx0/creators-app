@@ -1,5 +1,8 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --color-ring-outer: rgb(255 255 255 / 7%);
+  --color-ring-middle: rgb(255 255 255 / 9%);
+  --color-ring-inner: rgb(255 255 255 / 12%);
   --color-range: #e2e0e6;
   --color-warm: #f0eeeb;
   --color-warm-soft: #f3f2f0;

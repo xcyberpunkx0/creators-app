@@ -108,9 +108,18 @@ async function compare() {
       );
     }
     if (
-      ["C25", "C26", "C26b", "C27", "C40", "C40b", "C41", "C42", "C5"].includes(
-        id,
-      )
+      [
+        "C25",
+        "C26",
+        "C26b",
+        "C27",
+        "C40",
+        "C40b",
+        "C41",
+        "C42",
+        "C0",
+        "C5",
+      ].includes(id)
     )
       await liveAvailability(page, id, out);
   } finally {

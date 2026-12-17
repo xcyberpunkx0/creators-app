@@ -92,3 +92,5 @@
 - C40b has a centered 41px status toast with 12px gaps. Live feedback clears after four seconds. The preview keeps it visible.
 - C41 is a 440px dialog with 24px padding, 14px gaps and Geist 18/600 heading. The guard adds a temporary entry while dirty unless doing so would erase a Forward destination. It restores the current location before prompting and removes the temporary entry when clean. Browser unload uses the native warning.
 - C42 reuses the 440px guard with the tab-specific copy. Pricing has no supplied design. It uses the weekly card to show the demo video and voice rates, without introducing price editing.
+- C0 uses the 1094 × 404 SVG hero, three concentric rings, a 260 × 109 example rotated 3 degrees and a 185 × 48 setup action. Both actions open setup without tabs. A saved record unlocks C1 for new identities. The example request is illustrative.
+- C0 keeps the literal lowercase s in “GET STARTED · 2 STEPS + 2 s OPTIONAL” from the reference.

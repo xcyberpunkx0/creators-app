@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { durationLabel, minutesUntil } from "@/lib/clock";
 import { useBookings } from "./Dashboard";
+import { demoEmail } from "../auth/auth-state";
+import { Intro } from "./Intro";
 import { Summary, Toast } from "./Response";
 import { Decline } from "./Decline";
 import { Details } from "./Details";
@@ -23,7 +25,8 @@ import { RequestCards } from "./RequestCards";
 import { Upcoming } from "./Upcoming";
 
 export function Bookings({ history = false }: { history?: boolean }) {
-  const { fixture, now, data, update, requests, upcoming } = useBookings();
+  const { saved, identity, fixture, now, data, update, requests, upcoming } =
+    useBookings();
   const [detail, setDetail] = useState<Booking | undefined>(() =>
     fixture === "C23" ? requests[0] : undefined,
   );
@@ -42,6 +45,11 @@ export function Bookings({ history = false }: { history?: boolean }) {
     setTarget(c);
     setDetail(undefined);
   }
+  if (
+    !history &&
+    (fixture === "C0" || (!fixture && !saved && identity !== demoEmail))
+  )
+    return <Intro />;
   const next = upcoming[0];
   const phase = next && stage(next, now);
   const remaining = next
