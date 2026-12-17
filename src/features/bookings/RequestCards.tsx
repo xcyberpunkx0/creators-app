@@ -9,7 +9,6 @@ import {
   historyLabel,
   hours,
   blocked,
-  overlaps,
   type Booking,
 } from "./seed";
 import { useBookings } from "./Dashboard";
@@ -85,12 +84,11 @@ export function RequestCards({
             <Icon name="booking-date-calendar" width={11} height={12} />
             {day(start(request))} · {range(request)}
           </p>
-          {(fixture
-            ? fixture !== "C48" && fixture !== "C50" && request.id === "priya"
-            : requests.some((r) => overlaps(r, request))) && (
+          {Boolean(request.competing) && (
             <small className={styles.overlap}>
-              <Icon name="booking-overlap-clock" width={9} />1 other request for
-              this time · the first one you accept gets the slot
+              <Icon name="booking-overlap-clock" width={9} />
+              {request.competing} other request for this time · the first one
+              you accept gets the slot
             </small>
           )}
           {classic && (

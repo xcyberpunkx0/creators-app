@@ -9,7 +9,6 @@ import {
   range,
   money,
   historyLabel,
-  overlaps,
   hours,
 } from "./seed";
 import { quote, type Actions } from "./RequestCards";
@@ -68,7 +67,7 @@ export function Details({
   onAccept,
   onDecline,
 }: Actions & { call: Booking; onClose: () => void }) {
-  const { fixture, requests, data, now } = useBookings();
+  const { fixture, data, now } = useBookings();
   const pending = c.status === "pending";
   const first = c.name.split(" ")[0];
   return (
@@ -119,15 +118,12 @@ export function Details({
             <strong>
               {day(start(c))} · {range(c)} IST
             </strong>
-            {pending &&
-              (fixture
-                ? c.id === "priya"
-                : requests.some((r) => overlaps(c, r))) && (
-                <p>
-                  1 other request for this time — the first one you accept gets
-                  the slot
-                </p>
-              )}
+            {pending && Boolean(c.competing) && (
+              <p>
+                {c.competing} other request for this time — the first one you
+                accept gets the slot
+              </p>
+            )}
           </div>
         </div>
         <div>

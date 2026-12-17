@@ -11,6 +11,7 @@ const booking = z.object({
   minutes: z.number().int().positive(),
   price: z.number().nonnegative(),
   start: iso,
+  competing: z.number().int().nonnegative().optional(),
   deadline: iso.optional(),
   decline: z
     .object({
@@ -36,6 +37,7 @@ export function seed(fixture?: string): Store {
   const items: Booking[] = [
     {
       id: "priya",
+      competing: fixture === "C48" || fixture === "C50" ? 0 : 1,
       name: "Priya Sharma",
       avatar: "priya-sharma",
       handle: "priya.wellness",
@@ -97,14 +99,6 @@ export function seed(fixture?: string): Store {
       status: "confirmed",
     },
   ];
-  if (!fixture)
-    items.push({
-      ...items[3],
-      id: "competing",
-      status: "pending",
-      start: items[0].start,
-      deadline: items[0].deadline,
-    });
   if (fixture === "C48" || fixture === "C50") {
     items[0].deadline = "2026-10-06T13:52:00+05:30";
     items[1].deadline = "2026-10-07T07:52:00+05:30";

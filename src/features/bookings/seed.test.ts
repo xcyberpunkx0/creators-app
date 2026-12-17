@@ -23,6 +23,7 @@ test("stage boundaries and history use the same instant", () => {
 test("overlap and double accept are rejected, touching is allowed", () => {
   const data = seed(),
     now = controlledClock().now();
+  data.items.push({ ...data.items[0], id: "competing" });
   const next = respond(data, "priya", "confirmed", now);
   expect(next).not.toBe(data);
   expect(respond(next, "priya", "confirmed", now)).toBe(next);

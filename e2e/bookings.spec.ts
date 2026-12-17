@@ -14,23 +14,20 @@ async function decline(page: Page, name: string) {
   await expect(dialog.getByRole("textbox")).toBeFocused();
   await dialog.getByRole("button", { name: "Decline request" }).click();
 }
-test("accept once, order by date, block the competing slot and persist", async ({
+test("accept once, order by date, update totals and persist", async ({
   page,
 }) => {
   await open(page);
   await request(page, "Priya")
     .getByRole("button", { name: "Accept" })
     .dblclick();
-  await expect(
-    request(page, "Ananya").getByRole("button", { name: "Accept" }),
-  ).toBeDisabled();
+  await expect(page.getByText("1,001", { exact: true })).toHaveCount(2);
   await page.reload();
   await expect(page.getByText("UPCOMING 4", { exact: true })).toBeVisible();
   await expect(
     page.locator("main section h3").filter({ hasNotText: "₹" }),
   ).toHaveText([
     "Rohan Mehta",
-    "Ananya Rao",
     "Kabir Singh",
     "Ananya Rao",
     "Priya Sharma",
