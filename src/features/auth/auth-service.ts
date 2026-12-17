@@ -14,6 +14,9 @@ const accountsSchema = z.object({
 const profileSchema = z.object({
   version: z.literal(1),
   identity: account.shape.identity,
+  draft: z
+    .object({ first: z.string(), last: z.string(), username: z.string() })
+    .optional(),
 });
 
 function readAccounts(storage: Storage) {
@@ -70,16 +73,24 @@ export function beginProfile(
   );
 }
 
-export function pendingIdentity(storage: Storage) {
+export function pendingProfile(storage: Storage) {
   try {
     return profileSchema.safeParse(
       JSON.parse(storage.getItem(profileKey) ?? "null"),
-    ).data?.identity;
+    ).data;
   } catch {
     return undefined;
   }
 }
 
+export function pendingIdentity(storage: Storage) {
+  return pendingProfile(storage)?.identity;
+}
+export function updateDraft(draft?: z.infer<typeof profileSchema>["draft"]) {
+  const current = pendingProfile(sessionStorage);
+  if (current)
+    sessionStorage.setItem(profileKey, JSON.stringify({ ...current, draft }));
+}
 export function accountComplete(identity: string) {
   return readAccounts(localStorage).some(
     (item) => item.identity === identity && item.hasProfile,
@@ -99,6 +110,7 @@ export function saveProfile(data: z.infer<typeof profile>) {
     "creators.profile." + identity,
     JSON.stringify(savedProfile.parse({ version: 1, profile: data })),
   );
+  updateDraft();
 }
 export function readProfile(identity: string) {
   try {

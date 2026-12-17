@@ -6,7 +6,7 @@ import { Icon } from "@/components/ui/Icon";
 import { validUsername, suggestUsernames } from "./username";
 import { Crop } from "./Crop";
 import { useRouter } from "next/navigation";
-import { saveProfile } from "../auth/auth-service";
+import { saveProfile, pendingProfile, updateDraft } from "../auth/auth-service";
 import Image from "next/image";
 import styles from "./profile.module.css";
 const tooLarge = "This file is too large. Please use a PNG or JPG under 5MB.";
@@ -18,10 +18,22 @@ export function Profile({
   fixture: boolean;
 }) {
   const router = useRouter();
+  const [draft] = useState(() =>
+    !fixture && typeof window !== "undefined"
+      ? pendingProfile(sessionStorage)?.draft
+      : undefined,
+  );
   const populated = Boolean(preview && preview !== "empty");
-  const [first, setFirst] = useState(populated ? "Aanya" : "");
-  const [last, setLast] = useState(populated ? "Kapoor" : "");
-  const [username, setUsername] = useState(populated ? "aanya" : "");
+  const [first, setFirst] = useState(
+    populated ? "Aanya" : (draft?.first ?? ""),
+  );
+  const [last, setLast] = useState(populated ? "Kapoor" : (draft?.last ?? ""));
+  const [username, setUsername] = useState(
+    populated ? "aanya" : (draft?.username ?? ""),
+  );
+  useEffect(() => {
+    if (!fixture) updateDraft({ first, last, username });
+  }, [first, last, username, fixture]);
   const [checked, setChecked] = useState(preview === "taken" ? "aanya" : "");
   const unavailable =
     username === "maya" || (preview === "taken" && username === "aanya");

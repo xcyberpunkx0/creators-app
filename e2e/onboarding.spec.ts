@@ -52,6 +52,14 @@ for (const phone of [false, true])
         )
         .toEqual([256, 256]);
       await page.getByRole("button", { name: "Continue" }).click();
+      expect(
+        await page.evaluate(
+          () =>
+            JSON.parse(
+              sessionStorage.getItem("creators.pendingProfile") ?? "{}",
+            ).draft,
+        ),
+      ).toBeUndefined();
       await page.getByRole("button", { name: "Orange" }).click();
       await page.getByRole("button", { name: "Urbanist" }).click();
       await page.reload();
@@ -169,4 +177,19 @@ test("all website styles apply inside the preview and fixtures leave storage alo
   expect(
     await page.evaluate(() => sessionStorage.length + localStorage.length),
   ).toBe(0);
+});
+
+test("profile draft restores normalized username and names", async ({
+  page,
+}) => {
+  await signup(page);
+  await fill(page);
+  const input = page.getByLabel("Username");
+  await input.fill("M!");
+  await expect(page.getByRole("alert")).toContainText("3–30");
+  await input.fill("Maya.C_1");
+  await page.reload();
+  await expect(input).toHaveValue("maya.c_1");
+  await expect(page.getByLabel("First Name")).toHaveValue("Maya");
+  await expect(page.getByLabel("Last Name")).toHaveValue("Chen");
 });
