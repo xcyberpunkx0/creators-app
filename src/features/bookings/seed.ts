@@ -98,7 +98,7 @@ export function seed(fixture?: string): Store {
       start: items[0].start,
       deadline: items[0].deadline,
     });
-  if (fixture === "C48") {
+  if (fixture === "C48" || fixture === "C50") {
     items[0].deadline = "2026-10-06T13:52:00+05:30";
     items[1].deadline = "2026-10-07T07:52:00+05:30";
   }

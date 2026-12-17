@@ -86,7 +86,7 @@ export function RequestCards({
             {day(start(request))} · {range(request)}
           </p>
           {(fixture
-            ? fixture !== "C48" && request.id === "priya"
+            ? fixture !== "C48" && fixture !== "C50" && request.id === "priya"
             : requests.some((r) => overlaps(r, request))) && (
             <small className={styles.overlap}>
               <Icon name="booking-overlap-clock" width={9} />1 other request for

@@ -138,10 +138,19 @@ export function Bookings({ history = false }: { history?: boolean }) {
                 {next && (
                   <article className={styles.nextCall}>
                     <div className={styles.nextMeta}>
-                      <span>Next call</span>in{" "}
-                      {phase === "joinable"
-                        ? minutesUntil(next.start, now) + " min"
-                        : remaining}
+                      {phase === "live" ? (
+                        <>
+                          <span>Live now</span>Started{" "}
+                          {-minutesUntil(next.start, now)} min ago
+                        </>
+                      ) : (
+                        <>
+                          <span>Next call</span>in{" "}
+                          {phase === "joinable"
+                            ? minutesUntil(next.start, now) + " min"
+                            : remaining}
+                        </>
+                      )}
                     </div>
                     <div className={styles.nextPerson}>
                       <b>{next.name[0]}</b>
@@ -153,7 +162,20 @@ export function Bookings({ history = false }: { history?: boolean }) {
                         </p>
                       </div>
                     </div>
-                    {phase === "joinable" ? (
+                    {phase === "live" ? (
+                      <>
+                        <Link
+                          className={styles.join}
+                          data-live
+                          href={"/bookings/join/" + next.id}
+                        >
+                          Join now
+                        </Link>
+                        <small>
+                          {next.name.split(" ")[0]} is waiting for you.
+                        </small>
+                      </>
+                    ) : phase === "joinable" ? (
                       <>
                         <Link
                           className={styles.join}

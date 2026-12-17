@@ -40,7 +40,9 @@ export function Dashboard({
   const [session, setSession] = useState<Session>();
   const [data, update] = useState(() => seed(fixture));
   const [now, setNow] = useState(
-    () => controlledClock().now() + (fixture === "C48" ? 127 : 0) * 60000,
+    () =>
+      controlledClock().now() +
+      (fixture === "C48" ? 127 : fixture === "C50" ? 137 : 0) * 60000,
   );
   useEffect(() => {
     if (fixture) return;

@@ -74,7 +74,18 @@ export function Upcoming({
               </p>
             </div>
             <div className={styles.callAction}>
-              {stage(call, now) === "joinable" ? (
+              {stage(call, now) === "live" ? (
+                <>
+                  <span className={styles.live}>Live</span>
+                  <Link
+                    data-live
+                    className={styles.join}
+                    href={"/bookings/join/" + call.id}
+                  >
+                    Join now
+                  </Link>
+                </>
+              ) : stage(call, now) === "joinable" ? (
                 <>
                   <span className={styles.starts}>
                     Starts in {minutesUntil(call.start, now)} min

@@ -1,5 +1,7 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --color-live-bg: #ffebeb;
+  --color-live-text: #be2828;
   --color-joinable: #eafaf0;
   --color-toast-alt: #1a9e58;
   --color-scrim: rgb(24 23 29 / 45%);

@@ -44,3 +44,5 @@
 - C49 uses the 1024px sidebar and no top stats. The exported 198 × 47 cancel button sits below the list. In live use it opens beside the invoking More button. Confirmation uses existing dialog controls. Cancellation keeps ended calls in history.
 
 - C48 has a 33px Join button, 28px starts-in chip, Geist 12/500, and a 16px gap. The green clock and white camera exports are missing. Fixture request deadlines move with the frame’s clock to preserve the drawn 22h and 40h. The three time links start an Aanya session at the selected offset without clearing bookings.
+
+- C50 uses the same 33px action height with a 107px red row button and 12px Live label. The separate live dot and white camera were unavailable. Elapsed minutes round down. Ended calls stay confirmed and appear only in history.
