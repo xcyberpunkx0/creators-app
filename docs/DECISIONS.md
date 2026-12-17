@@ -38,3 +38,5 @@
 - Bookings use a single React context and a versioned Zod schema per account. A reset clears that account’s booking data and restarts the clock. Profiles are preserved. The shared assignment placeholder remains accessible from C1 previews. Availability is Phase 4.
 
 - C36 uses a 560px dialog at y=245, 28px padding, 18px gaps, 31px selected reason and 13px Geist labels. The message field receives focus. The optional message and link choice remain local to this mock. No refund or message is sent.
+
+- C32 has a 370 × 41 toast at y=951, 13px medium text, 12px gaps and a 1024px sidebar. Summary cards use 16px gaps and 24px totals. Live week totals count through Sunday IST. Earnings count ended calls. Only the latest decline can be undone and the original record keeps its list position.

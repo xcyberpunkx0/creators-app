@@ -987,3 +987,115 @@
   display: flex;
   align-items: center;
 }
+
+.bookings[data-preview="C32"] > aside {
+  max-height: 1024px;
+}
+.bookingMain[data-frame="C32"] .stats {
+  margin-top: 26px;
+}
+.bookingMain[data-frame="C32"] .bookingColumns {
+  margin-top: 24px;
+}
+.bookingMain[data-frame="C32"] .listTitle {
+  margin-top: 20px;
+}
+.bookingMain[data-frame="C32"] .past {
+  font-size: 13px;
+  height: 17px;
+}
+.bookingMain[data-frame="C32"] .quote {
+  margin-top: 10px;
+}
+.bookingMain[data-frame="C32"] .dateTile {
+  width: 56px;
+}
+.bookingMain[data-frame="C32"] .callRow h3 {
+  font-size: 14px;
+}
+.bookingMain[data-frame="C32"] .callRow p {
+  margin-top: 4px;
+  gap: 9px;
+}
+.bookingMain[data-frame="C32"] .callRow:first-child {
+  height: 86px;
+}
+.bookingMain[data-frame="C32"] .details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.summary article {
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--color-dim);
+}
+.summary article:last-child {
+  grid-column: 1/-1;
+  padding: 20px;
+}
+.summary article div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+.summary article strong {
+  display: block;
+  font-weight: 600;
+  margin: 8px 0;
+  color: var(--color-ink);
+  font-size: 24px;
+}
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--color-success);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px var(--color-crop-shadow);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 3;
+}
+.toast button {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.bookings[data-preview="C32"] .toast {
+  bottom: max(32px, calc(100dvh - 992px));
+  background: var(--color-toast-alt);
+}
+
+.bookings[data-preview="C32"] .toast {
+  width: 370px;
+  justify-content: space-between;
+}
+.bookingMain[data-frame="C32"] .agent {
+  gap: 9px;
+}
+.bookingMain[data-frame="C32"] .agent span {
+  margin-left: 3px;
+}
+.bookingMain[data-frame="C32"] .accept {
+  gap: 10px;
+  height: 33px;
+}

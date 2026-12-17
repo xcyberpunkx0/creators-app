@@ -98,7 +98,14 @@ export function seed(fixture?: string): Store {
       start: items[0].start,
       deadline: items[0].deadline,
     });
-  return { version: 1, items, reminders: {}, streams: 0, responded: false };
+  if (fixture === "C32") items[0].status = "declined";
+  return {
+    version: 1,
+    items,
+    reminders: {},
+    streams: 0,
+    responded: fixture === "C32",
+  };
 }
 export function load(raw: string | null) {
   try {

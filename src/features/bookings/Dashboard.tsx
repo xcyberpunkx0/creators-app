@@ -92,7 +92,7 @@ export function Dashboard({
     <BookingsContext
       value={{ ...lists(data, now), data, update, now, fixture }}
     >
-      <div className={styles.bookings}>
+      <div data-preview={fixture} className={styles.bookings}>
         <Sidebar
           current={fixture ? "bookings" : path.split("/")[1]}
           onReset={session ? reset : undefined}

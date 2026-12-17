@@ -153,6 +153,11 @@ export const frames = {
       <Bookings />
     </Dashboard>
   ),
+  C32: () => (
+    <Dashboard fixture="C32">
+      <Bookings />
+    </Dashboard>
+  ),
   C1: () => (
     <Dashboard fixture="C1">
       <Bookings />

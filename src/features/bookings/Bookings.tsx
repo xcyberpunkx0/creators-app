@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { durationLabel, minutesUntil } from "@/lib/clock";
 import { useBookings } from "./Dashboard";
+import { Summary, Toast } from "./Response";
 import { Decline } from "./Decline";
 import { Details } from "./Details";
 import {
@@ -28,6 +29,9 @@ export function Bookings({ history = false }: { history?: boolean }) {
   const classic = fixture === "C23" || fixture === "C36";
   const [target, setTarget] = useState<Booking | undefined>(
     fixture === "C36" ? requests[0] : undefined,
+  );
+  const [undo, setUndo] = useState<Booking | undefined>(
+    fixture === "C32" ? data.items[0] : undefined,
   );
   function accept(c: Booking) {
     update((old) => respond(old, c.id, "confirmed", now));
@@ -126,6 +130,7 @@ export function Bookings({ history = false }: { history?: boolean }) {
                 <Upcoming onDetails={setDetail} />
               </section>
               <aside>
+                {data.responded && <Summary />}
                 {next && (
                   <article className={styles.nextCall}>
                     <div className={styles.nextMeta}>
@@ -180,11 +185,30 @@ export function Bookings({ history = false }: { history?: boolean }) {
           </>
         )}
       </main>
+      {undo && (
+        <Toast
+          key={undo.id}
+          call={undo}
+          dismiss={() => setUndo(undefined)}
+          onUndo={() => {
+            update((old) => ({
+              ...old,
+              items: old.items.map((c) =>
+                c.id === undo.id && c.status === "declined"
+                  ? { ...c, status: "pending" }
+                  : c,
+              ),
+            }));
+            setUndo(undefined);
+          }}
+        />
+      )}
       {target && (
         <Decline
           call={target}
           onClose={() => setTarget(undefined)}
           confirm={() => {
+            setUndo(target);
             update((old) => respond(old, target.id, "declined", now));
             setTarget(undefined);
           }}
