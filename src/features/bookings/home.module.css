@@ -121,7 +121,10 @@
   color: var(--color-surface);
   border: none;
   height: 33px;
-  padding-left: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
 }
 @media (max-width: 767px) {
   .home {
@@ -138,7 +141,9 @@
 }
 
 .notice[data-live="true"] strong {
-  padding-left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-live-text);
 }
 .notice[data-live="true"] footer a {
@@ -146,4 +151,11 @@
 }
 .notice[data-live="true"] header h3 {
   line-height: 20px;
+}
+.notice[data-live="true"] strong::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-decline);
 }

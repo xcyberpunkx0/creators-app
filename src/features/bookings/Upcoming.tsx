@@ -82,18 +82,21 @@ export function Upcoming({
                     className={styles.join}
                     href={"/bookings/join/" + call.id}
                   >
+                    <Icon name="join-camera" width={13} height={8} />
                     Join now
                   </Link>
                 </>
               ) : stage(call, now) === "joinable" ? (
                 <>
                   <span className={styles.starts}>
+                    <Icon name="starts-clock" width={10} />
                     Starts in {minutesUntil(call.start, now)} min
                   </span>
                   <Link
                     className={styles.join}
                     href={"/bookings/join/" + call.id}
                   >
+                    <Icon name="join-camera" width={13} height={8} />
                     Join
                   </Link>
                 </>

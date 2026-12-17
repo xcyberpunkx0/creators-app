@@ -64,6 +64,7 @@ export function Notification() {
           <button onClick={() => hide(now + 300000)}>Remind me in 5 min</button>
         )}
         <Link href={"/bookings/join/" + call.id}>
+          <Icon name="join-camera" width={13} height={8} />
           {live ? "Join now" : "Open lobby"}
         </Link>
       </footer>

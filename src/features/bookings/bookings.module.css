@@ -1236,17 +1236,25 @@
 }
 
 .starts {
-  padding-left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 .callAction .join {
-  padding-left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .live {
   color: var(--color-live-text);
   background: var(--color-live-bg);
   border-radius: 20px;
-  padding: 6px 10px 6px 22px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .join[data-live] {
   background: var(--color-decline);
@@ -1254,5 +1262,12 @@
 }
 .callAction .join[data-live] {
   width: 107px;
+  background: var(--color-decline);
+}
+.live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--color-decline);
 }
