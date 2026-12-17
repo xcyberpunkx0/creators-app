@@ -42,3 +42,30 @@ Production Chrome, device scale factor 1, at the reference dimensions. Pixelmatc
 | C1    | Sidebar 2.185%, stats 1.539%, first request 2.980%, second request 2.274%, next call 2.060%, upcoming 2.444%, AI agent 4.863% |
 
 C1 was 1.765% at the Phase 1 gate. Its stat region remains at 1.539%. The 360px browser test checks that all four trend lines stay inside their cards.
+
+## Phase 3 production comparisons
+
+The same Chrome configuration and 0.1 Pixelmatch threshold apply to the full frames and sampled regions. The crop column measures only the named component. Small text differences have a larger effect on the narrow toast.
+
+| Frame | Figma node | Route        | Full diff | Crop                 | Remaining differences                                          |
+| ----- | ---------- | ------------ | --------: | -------------------- | -------------------------------------------------------------- |
+| C23   | 3-4092     | /states/C23  |    1.318% | Panel 0.679%         | Type rendering and small calendar and wallet glyphs            |
+| C36   | 3-4641     | /states/C36  |    1.446% | Modal 1.413%         | Reason chips, placeholder and background text                  |
+| C32   | 3-4414     | /states/C32  |    1.371% | Toast 7.917%         | Toast text and checkmark spacing within the 370 × 41 bounds    |
+| C49   | 3-4941     | /states/C49  |    1.292% | Cancel action 2.848% | Label rasterization and rounded corners                        |
+| C48   | 3-5189     | /states/C48  |    1.338% | Next call 2.025%     | Row lacks green clock and white camera                         |
+| C50   | 3-5424     | /states/C50  |    1.336% | Next call 2.164%     | Row lacks live dot and white camera                            |
+| C51   | 3-5659     | /states/C51  |    0.515% | Notification 1.888%  | Open lobby lacks white camera. Reused the exported close glyph |
+| C51b  | 3-5774     | /states/C51b |    0.603% | Notification 4.406%  | Missing live dot and white camera. Footer sits 1px lower       |
+
+The three missing variants were absent from `design/icons`. No substitute artwork was drawn. The measured C49 button matches the reference bounds at (588, 926). C32’s summary and its request list intentionally disagree in the fixture. Live counts share the same source.
+
+### Rechecked frames
+
+| Frame    | Figma node | Route            | Full diff | Notes                                                                                                                                                     |
+| -------- | ---------- | ---------------- | --------: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1       | 3-3860     | /states/C1       |    1.647% | Sidebar 2.185%, stats 1.539%, requests 2.973% and 2.274%, upcoming 2.444%, next call 2.050%, AI agent 4.863%. Text and icons remain the main differences. |
+| 3g       | 1-1909     | /states/3g       |    1.608% | Small preview type, photo shading and controls remain visible in the diff.                                                                                |
+| 3f-photo | 1-1888     | /states/3f-photo |    0.132% | Portrait resampling                                                                                                                                       |
+| 3f-crop  | 1-2506     | /states/3f-crop  |    0.266% | Photo resampling and mask                                                                                                                                 |
+| 3f-taken | 1-2654     | /states/3f-taken |    0.165% | Suggestion text unchanged                                                                                                                                 |

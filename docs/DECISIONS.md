@@ -50,3 +50,23 @@
 - C51 uses 360px width, 24px top/right offsets, 16px padding, 40px initial, Geist 11/600 status and 15/600 heading. The dashboard shows four 110px placeholders and two 380px panels. Notifications reuse the exported close glyph. No white camera is available for Open lobby. A positive reminder value is the wake-up time, and −1 dismisses that stage.
 
 - C51b uses the same width and gaps, adding one 20px line for the live heading. The dot and white camera are unavailable here too. Notifications pick the earliest qualifying start time, so a live call takes precedence over a future one.
+
+### Design conflicts from PLAN section 8
+
+| Conflict                                                                                                         | Live app                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Sidebar: soft grey with white active item (C0, C1, C5, C40) or white with warm grey active item (C25, C26, C26b) | Soft grey version                                                                               |
+| DM Automation and Learn & Earn missing in some frames                                                            | Show both                                                                                       |
+| Title "Availability" without tabs (C5, C25, C26, C40) or "Availability & pricing" with tabs (C27, C41, C42)      | From C0: no tabs. From "Manage availability & Pricing": tabs. Every state stays reachable       |
+| Pricing tab has no design                                                                                        | Minimal panel from existing components. Flag in README                                          |
+| Brands/Fans tabs and "Schedule a brand call" appear in C23 and C36. Request quotes appear in C23, C32 and C36.   | The live app follows C1 and leaves them out. The corresponding `/states` fixtures show them.    |
+| Photo avatars in C1, initials elsewhere                                                                          | Photos, falling back to initials                                                                |
+| C32 adds three summary cards, with counts that do not match the list                                             | Show the cards after a response, with counts computed from state. Exact values in `/states/C32` |
+| C51 frame and copy say 10 minutes, its UX note says 30                                                           | 10 minutes, as one constant `NOTIFY_BEFORE_MIN`                                                 |
+| Barter card only in C5, with text running past its edge                                                          | Keep the card, let the text wrap                                                                |
+| `aanya` is both accepted and "taken"                                                                             | Accepted live. Taken in `/states/3f-taken`                                                      |
+| Calendar greys out dates to 11 Oct, but the bookings page is set on 5 Oct                                        | Grey out dates before the clock's today. The C27 fixture uses 12 Oct                            |
+| Names differ: Aanya, Karina Dang, creator.link/aisha                                                             | Keep verbatim                                                                                   |
+| C51 shows the home page with Bookings highlighted                                                                | Highlight the current page. Exact version in `/states/C51`                                      |
+| Two toast greens (C40b and C32)                                                                                  | `#2E9260` for both. Exact colour in `/states/C32`                                               |
+| Photo errors use a different red from field errors                                                               | Keep both, as drawn                                                                             |
