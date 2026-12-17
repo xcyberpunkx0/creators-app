@@ -87,3 +87,4 @@
 - C25 uses 92px time controls, a 190px list with 31px rows and a 2px gap. The reference marks the 6 PM endpoint in use. Live slots can touch. The editor defaults to a two-hour block an hour after the last slot. Removing the final block disables its day.
 - C26 uses a 280px popover, 16px inset, 10px gaps and 18px checks. The exported popover sits below Monday. Live opens beside Copy. A disabled source copies its unavailable state.
 - C26b adds a 48px matched-day summary and uses Tuesday as the source after Monday is copied to four days. Reset is shortened only in this preview.
+- C27 uses a 560px modal at y=60 with 28px padding, 18px gaps, 36px cells and 6px row gaps. Selecting one date allows a single-day block. The second endpoint can precede the first. Dates and warning times use the chosen timezone. The fixture uses October 12.

@@ -18,6 +18,15 @@ export async function liveAvailability(page: Page, id: string, out: string) {
     await page.getByRole("button", { name: /Copy Tuesday/ }).click();
     await page.getByText("Copy to Saturday").waitFor();
   }
+  if (id === "C27") {
+    await page.getByText("Add unavailable days", { exact: true }).click();
+    await page.getByRole("button", { name: "Tue, Oct 20" }).click();
+    await page.getByRole("button", { name: "Thu, Oct 22" }).click();
+    await page
+      .getByLabel("Note for yourself", { exact: false })
+      .fill("Goa shoot");
+    await page.getByText(/2 booked calls/).waitFor();
+  }
   await page.mouse.move(0, 0);
   await page.evaluate(async () => {
     await document.fonts.ready;

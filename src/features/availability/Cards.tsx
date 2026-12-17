@@ -1,3 +1,4 @@
+import { Calendar } from "./Calendar";
 import { useBookings } from "../bookings/Dashboard";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -15,6 +16,7 @@ export function Cards({
   patch: (value: Partial<Schedule>) => void;
 }) {
   const { fixture } = useBookings();
+  const [open, setOpen] = useState(fixture === "C27");
   return (
     <aside className={s.cards}>
       <section>
@@ -46,7 +48,23 @@ export function Cards({
             </button>
           </div>
         ))}
-        <button className={s.add}>Add unavailable days</button>
+        {open && (
+          <Calendar
+            draft={draft}
+            close={() => setOpen(false)}
+            add={(range) => {
+              patch({
+                ranges: [...draft.ranges, range].sort((a, b) =>
+                  a.start.localeCompare(b.start),
+                ),
+              });
+              setOpen(false);
+            }}
+          />
+        )}
+        <button onClick={() => setOpen(true)} className={s.add}>
+          Add unavailable days
+        </button>
       </section>
       <section className={s.rules}>
         <h2>Booking rules</h2>

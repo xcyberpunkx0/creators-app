@@ -27,3 +27,27 @@ export function durationLabel(minutes: number) {
       .join(" ") || "0m"
   );
 }
+
+export const dayMs = 86400000;
+export function calendarMonth(date: string, offset: number) {
+  const cursor = new Date(date.slice(0, 7) + "-01T00:00:00Z");
+  cursor.setUTCMonth(cursor.getUTCMonth() + offset);
+  const first = cursor.getTime();
+  const blanks = (cursor.getUTCDay() + 6) % 7;
+  cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  return {
+    first,
+    blanks,
+    dates: Array.from({ length: (cursor.getTime() - first) / dayMs }, (_, i) =>
+      new Date(first + i * dayMs).toISOString().slice(0, 10),
+    ),
+  };
+}
+export function dateKey(t: number, zone: string) {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: zone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(t);
+}

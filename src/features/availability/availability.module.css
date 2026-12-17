@@ -646,3 +646,226 @@
 .main[data-frame="C26b"] .rules button {
   font-weight: 400;
 }
+
+.main[data-frame="C27"] {
+  --color-line: var(--color-popover);
+  --color-soft: var(--color-warm-soft);
+}
+.main[data-frame="C27"] .barter {
+  display: none;
+}
+.tabs {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px;
+}
+.tabs button,
+.tabs [aria-pressed="true"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.tabs [aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+.main dialog {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px var(--color-modal-shadow);
+  max-height: calc(100dvh - 24px);
+  max-width: calc(100% - 24px);
+  font-size: 13px;
+}
+.main dialog::backdrop {
+  background: var(--color-scrim);
+}
+.calendar[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 560px;
+  padding: 28px;
+  margin: min(60px, 6dvh) auto auto;
+}
+.calendar > header,
+.month header,
+.main dialog footer,
+.selection,
+.warning strong,
+.warning div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.calendar > header,
+.month header {
+  justify-content: space-between;
+}
+.calendar > header button {
+  align-self: flex-start;
+  padding-top: 5px;
+}
+.main .calendar h2 {
+  font-size: 20px;
+  line-height: 26px;
+  margin-bottom: 4px;
+}
+.main .calendar p {
+  line-height: 17px;
+}
+.main dialog .month {
+  padding: 16px;
+  display: block;
+  border-color: var(--color-popover);
+  border-radius: 12px;
+}
+.month header {
+  font-size: 14px;
+  font-weight: 600;
+  height: 18px;
+}
+.month header button {
+  padding: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  row-gap: 6px;
+  margin: 11px 0 6px;
+}
+.grid span {
+  font-size: 11px;
+  color: var(--color-dim);
+  font-weight: 500;
+  height: 19px;
+}
+.grid button {
+  height: 36px;
+  font-size: 13px;
+}
+.grid button:disabled,
+.month small {
+  color: var(--color-dim);
+}
+.grid button[data-old="true"] {
+  color: var(--color-tile-muted);
+}
+.grid button[aria-pressed="true"] {
+  background: var(--color-line);
+  font-weight: 600;
+}
+.grid button:is([data-start="true"], [data-end="true"]) {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+.grid button[data-start="true"] {
+  border-radius: 8px 0 0 8px;
+}
+.grid button[data-end="true"] {
+  border-radius: 0 8px 8px 0;
+}
+.grid button[data-start="true"][data-end="true"] {
+  border-radius: 8px;
+}
+.month small {
+  display: block;
+  font-size: 11px;
+}
+.selection {
+  font-weight: 600;
+  background: var(--color-warm-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.calendar label {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--color-primary);
+}
+.calendar input {
+  margin-top: 6px;
+  border: 1px solid var(--color-popover);
+  border-radius: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+.main dialog .warning {
+  padding: 14px 16px;
+  border: none;
+  background: var(--color-warning-bg);
+  gap: 10px;
+  border-radius: 12px;
+  color: var(--color-secondary);
+}
+.warning strong,
+.warning b {
+  font-weight: 600;
+  font-size: 13px;
+}
+.warning b {
+  color: var(--color-ink);
+}
+.warning strong,
+.main .warning p {
+  color: var(--color-warning);
+}
+.main .warning p {
+  font-size: 13px;
+  line-height: 19px;
+}
+.warning div,
+.warning strong {
+  gap: 8px;
+}
+.main dialog footer {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.main dialog footer button:not(.primary) {
+  border: 1px solid var(--color-popover);
+  height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 18px;
+}
+@media (max-width: 767px) {
+  .main dialog[open] {
+    width: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 20px 16px;
+    border-radius: 0;
+  }
+  .main dialog footer {
+    flex-wrap: wrap;
+  }
+  .warning div {
+    flex-wrap: wrap;
+  }
+}
+.main dialog h2:focus {
+  outline: none;
+}
+.main .calendar {
+  --color-line: var(--color-range);
+}
+.main dialog footer button:not(.primary) {
+  min-width: 85px;
+}

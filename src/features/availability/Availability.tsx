@@ -20,7 +20,10 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
     setDraft((old) => ({ ...old, ...changes }));
   }
   const changed =
-    fixture === "C25" || fixture === "C26" || dirty(saved ?? base, draft);
+    fixture === "C27" ||
+    fixture === "C25" ||
+    fixture === "C26" ||
+    dirty(saved ?? base, draft);
   return (
     <main className={s.main} data-frame={fixture}>
       <Link className={s.back} href="/bookings">
@@ -53,8 +56,14 @@ export function Availability({ tabs = false }: { tabs?: boolean }) {
       </header>
       {tabs && (
         <nav className={s.tabs}>
-          <button aria-pressed>Availability</button>
-          <button>Pricing</button>
+          <button aria-pressed>
+            <Icon name="availability-calendar-white" width={14} />
+            Availability
+          </button>
+          <button>
+            <Icon name="pricing-circle-dollar" width={14} />
+            Pricing
+          </button>
         </nav>
       )}
       <div className={s.columns}>
