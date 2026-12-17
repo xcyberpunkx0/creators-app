@@ -98,6 +98,10 @@ export function seed(fixture?: string): Store {
       start: items[0].start,
       deadline: items[0].deadline,
     });
+  if (fixture === "C48") {
+    items[0].deadline = "2026-10-06T13:52:00+05:30";
+    items[1].deadline = "2026-10-07T07:52:00+05:30";
+  }
   if (fixture === "C32") items[0].status = "declined";
   return {
     version: 1,

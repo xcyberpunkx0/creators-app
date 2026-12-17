@@ -39,7 +39,9 @@ export function Dashboard({
   const router = useRouter();
   const [session, setSession] = useState<Session>();
   const [data, update] = useState(() => seed(fixture));
-  const [now, setNow] = useState(() => controlledClock().now());
+  const [now, setNow] = useState(
+    () => controlledClock().now() + (fixture === "C48" ? 127 : 0) * 60000,
+  );
   useEffect(() => {
     if (fixture) return;
     const saved = readSession(sessionStorage);

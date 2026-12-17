@@ -14,6 +14,7 @@ import {
   time,
   respond,
   NOTIFY_BEFORE_MIN,
+  stage,
   type Booking,
 } from "./seed";
 import { Icon } from "@/components/ui/Icon";
@@ -42,6 +43,7 @@ export function Bookings({ history = false }: { history?: boolean }) {
     setDetail(undefined);
   }
   const next = upcoming[0];
+  const phase = next && stage(next, now);
   const remaining = next
     ? durationLabel(Math.max(0, minutesUntil(next.start, now)))
     : "";
@@ -136,7 +138,10 @@ export function Bookings({ history = false }: { history?: boolean }) {
                 {next && (
                   <article className={styles.nextCall}>
                     <div className={styles.nextMeta}>
-                      <span>Next call</span>in {remaining}
+                      <span>Next call</span>in{" "}
+                      {phase === "joinable"
+                        ? minutesUntil(next.start, now) + " min"
+                        : remaining}
                     </div>
                     <div className={styles.nextPerson}>
                       <b>{next.name[0]}</b>
@@ -148,10 +153,28 @@ export function Bookings({ history = false }: { history?: boolean }) {
                         </p>
                       </div>
                     </div>
-                    <button disabled>
-                      Opens at {time(start(next) - NOTIFY_BEFORE_MIN * 60000)}
-                    </button>
-                    <small>You can join 10 minutes before the call.</small>
+                    {phase === "joinable" ? (
+                      <>
+                        <Link
+                          className={styles.join}
+                          href={"/bookings/join/" + next.id}
+                        >
+                          Join call
+                        </Link>
+                        <small>
+                          Check your camera and mic in the lobby before{" "}
+                          {next.name.split(" ")[0]} joins.
+                        </small>
+                      </>
+                    ) : (
+                      <>
+                        <button disabled>
+                          Opens at{" "}
+                          {time(start(next) - NOTIFY_BEFORE_MIN * 60000)}
+                        </button>
+                        <small>You can join 10 minutes before the call.</small>
+                      </>
+                    )}
                   </article>
                 )}
                 <div className={styles.agent}>

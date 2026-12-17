@@ -1122,7 +1122,7 @@
   font-weight: 500;
   z-index: 1;
 }
-.bookings[data-preview="C49"] > aside {
+.bookings:is([data-preview="C49"], [data-preview="C48"]) > aside {
   max-height: 1024px;
 }
 .bookingMain[data-frame="C49"] .popover {
@@ -1135,41 +1135,41 @@
 .bookingMain[data-frame="C49"] .listTitle {
   margin-top: 20px;
 }
-.bookingMain[data-frame="C49"] .past {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .past {
   font-size: 13px;
   height: 17px;
 }
-.bookingMain[data-frame="C49"] .dateTile {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .dateTile {
   width: 56px;
 }
-.bookingMain[data-frame="C49"] .callRow h3 {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .callRow h3 {
   font-size: 14px;
 }
-.bookingMain[data-frame="C49"] .callRow p {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .callRow p {
   margin-top: 4px;
   gap: 9px;
 }
-.bookingMain[data-frame="C49"] .callRow:first-child {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .callRow:first-child {
   height: 86px;
 }
-.bookingMain[data-frame="C49"] .details {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .details {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.bookingMain[data-frame="C49"] .agent {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .agent {
   gap: 9px;
 }
-.bookingMain[data-frame="C49"] .agent span {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .agent span {
   margin-left: 3px;
 }
-.bookingMain[data-frame="C49"] .accept {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .accept {
   height: 33px;
 }
 .bookingMain[data-frame="C49"] .overlap {
   background: transparent;
 }
-.bookingMain[data-frame="C49"] .requestDate {
+.bookingMain:is([data-frame="C49"], [data-frame="C48"]) .requestDate {
   padding-left: 2px;
 }
 .bookingMain[data-frame="C49"] .requestCard footer {
@@ -1191,4 +1191,39 @@
   .agent {
     gap: 6px;
   }
+}
+
+.join {
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.callAction .join {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  width: 78px;
+}
+.starts {
+  background: var(--color-joinable);
+  color: var(--color-success);
+  padding: 6px 10px;
+  text-align: center;
+  min-width: 120px;
+  border-radius: 20px;
+}
+.callRow .callAction:has(.join) {
+  margin-right: 16px;
+  gap: 16px;
+}
+
+.starts {
+  padding-left: 26px;
+}
+.callAction .join {
+  padding-left: 20px;
 }

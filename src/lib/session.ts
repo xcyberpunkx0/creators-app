@@ -23,6 +23,7 @@ export function readSession(storage: Pick<Storage, "getItem">) {
 export function beginSession(
   identity: string,
   storage: Pick<Storage, "setItem">,
+  elapsedMinutes = 0,
 ) {
   storage.setItem(
     key,
@@ -32,7 +33,7 @@ export function beginSession(
         ...(identity.startsWith("+")
           ? { phone: identity }
           : { email: identity }),
-        startedAt: sessionStart(),
+        startedAt: sessionStart() - elapsedMinutes * 60000,
       }),
     ),
   );

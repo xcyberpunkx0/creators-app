@@ -3,7 +3,8 @@ import { Dialog } from "./Details";
 import styles from "./bookings.module.css";
 import { Portrait } from "./RequestCards";
 import { Icon } from "@/components/ui/Icon";
-import { money, start, today, day, range, type Booking } from "./seed";
+import Link from "next/link";
+import { stage, money, start, today, day, range, type Booking } from "./seed";
 import { durationLabel, minutesUntil } from "@/lib/clock";
 import { useBookings } from "./Dashboard";
 export function Upcoming({
@@ -73,7 +74,19 @@ export function Upcoming({
               </p>
             </div>
             <div className={styles.callAction}>
-              {!history && index === 0 ? (
+              {stage(call, now) === "joinable" ? (
+                <>
+                  <span className={styles.starts}>
+                    Starts in {minutesUntil(call.start, now)} min
+                  </span>
+                  <Link
+                    className={styles.join}
+                    href={"/bookings/join/" + call.id}
+                  >
+                    Join
+                  </Link>
+                </>
+              ) : !history && index === 0 ? (
                 <>
                   <Icon name="upcoming-clock" width={10} />
                   Starts in {durationLabel(minutesUntil(call.start, now))}

@@ -1,5 +1,6 @@
 @import "tailwindcss" source("../");
 @theme static {
+  --color-joinable: #eafaf0;
   --color-toast-alt: #1a9e58;
   --color-scrim: rgb(24 23 29 / 45%);
   --color-modal-shadow: rgb(0 0 0 / 20%);
