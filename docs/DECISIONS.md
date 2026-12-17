@@ -96,3 +96,8 @@
 - C0 keeps the literal lowercase s in “GET STARTED · 2 STEPS + 2 s OPTIONAL” from the reference.
 
 - The browser listener registers before router hydration. A guarded history traversal must be handled before the router can unmount the editor, especially when Forward points to another page.
+
+## Phase 5
+
+- Only the calendar fills the phone screen. The guard keeps its 16px outside margin, 24px padding and 14px gaps. Copy measures the open panel and uses the space above when needed. Off days require explicit choices.
+- C0 uses the three original SVG radii and token opacities so a fractional stroke survives at device scale 1.

@@ -5,11 +5,22 @@ const setup = "/bookings/availability?setup=1";
 function Example() {
   return (
     <div className={s.art} aria-hidden="true">
-      <div className={s.rings}>
-        <div>
-          <div />
-        </div>
-      </div>
+      <svg
+        className={s.rings}
+        width="420"
+        height="420"
+        fill="none"
+        strokeWidth="1.5"
+      >
+        <circle cx="210" cy="210" r="209.25" stroke="var(--color-ring-outer)" />
+        <circle
+          cx="210"
+          cy="210"
+          r="149.25"
+          stroke="var(--color-ring-middle)"
+        />
+        <circle cx="210" cy="210" r="89.25" stroke="var(--color-ring-inner)" />
+      </svg>
       <div className={s.example}>
         <div>
           <b>P</b>

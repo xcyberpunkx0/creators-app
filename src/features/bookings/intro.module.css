@@ -85,24 +85,8 @@
 .art > * {
   grid-area: 1/1;
 }
-.rings,
-.rings div {
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--color-ring-outer);
-  border-radius: 50%;
-  width: 420px;
-  height: 420px;
-}
-.rings > div {
-  width: 300px;
-  height: 300px;
-  border-color: var(--color-ring-middle);
-}
-.rings > div > div {
-  width: 180px;
-  height: 180px;
-  border-color: var(--color-ring-inner);
+.rings {
+  max-width: none;
 }
 .brand,
 .example {
