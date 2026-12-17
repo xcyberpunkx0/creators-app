@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Icon } from "@/components/ui/Icon";
+import { validUsername, suggestUsernames } from "./username";
 import { Crop } from "./Crop";
 import { useRouter } from "next/navigation";
 import { saveProfile } from "../auth/auth-service";
@@ -23,19 +24,14 @@ export function Profile({
   const [username, setUsername] = useState(populated ? "aanya" : "");
   const [checked, setChecked] = useState(preview === "taken" ? "aanya" : "");
   const unavailable =
-    username.trim().toLowerCase() === "maya" ||
-    (preview === "taken" && username === "aanya");
+    username === "maya" || (preview === "taken" && username === "aanya");
   useEffect(() => {
     const timer = window.setTimeout(() => setChecked(username), 250);
     return () => window.clearTimeout(timer);
   }, [username]);
   const taken = unavailable && checked === username;
-  const given = first.toLowerCase().replace(/\s/g, "");
-  const family = last.toLowerCase().replace(/\s/g, "");
-  const suggestions =
-    given && family
-      ? [given + "." + family, given + "_" + family[0], "its" + given]
-      : [];
+  const invalid = username.length > 0 && !validUsername(username);
+  const suggestions = suggestUsernames(first, last);
   const [error, setError] = useState(
     preview === "large"
       ? tooLarge
@@ -112,7 +108,7 @@ export function Profile({
       className={styles.body}
       onSubmit={(event) => {
         event.preventDefault();
-        if (!filled || unavailable) return;
+        if (!filled || invalid || unavailable) return;
         if (!photo) return setError("A profile photo is required");
         if (!fixture) {
           saveProfile({
@@ -224,21 +220,23 @@ export function Profile({
         <label>
           Username
           <TextField
-            aria-invalid={taken}
-            aria-describedby={taken ? "taken" : undefined}
+            aria-invalid={invalid || taken}
+            aria-describedby={invalid || taken ? "taken" : undefined}
             autoComplete="username"
             placeholder="Choose a username"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => setUsername(e.target.value.toLowerCase())}
           />
         </label>
-        {taken && (
+        {(invalid || taken) && (
           <>
             <p id="taken" role="alert">
               <Icon name="warning-email" width={14} />
-              This username is already taken.
+              {invalid
+                ? "Use 3–30 characters (a–z, 0–9, dot or underscore)."
+                : "This username is already taken."}
             </p>
-            {suggestions.length > 0 && (
+            {taken && suggestions.length > 0 && (
               <div>
                 Try:{" "}
                 {suggestions.map((name) => (
@@ -258,7 +256,7 @@ export function Profile({
       <small>creators.app/{username || "username"}</small>
       <Button
         className={error ? styles.muted : photo ? styles.ready : undefined}
-        disabled={!filled}
+        disabled={!filled || invalid}
       >
         Continue
       </Button>
