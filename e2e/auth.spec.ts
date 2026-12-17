@@ -65,7 +65,7 @@ test("wrong password shows feedback and a correct password signs in", async ({
   await expect(page).toHaveURL(/\/bookings$/);
 });
 
-test("new email creates a demo account and resumes the temporary profile on refresh", async ({
+test("new email creates a demo account and resumes the profile on refresh", async ({
   page,
 }) => {
   const email = "first.creator@example.com";
